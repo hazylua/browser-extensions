@@ -1,0 +1,70 @@
+---
+import { appUrl } from "../shared/app-url";
+import Button from "../shared/self/Button.astro";
+import NavItem from "../shared/self/NavItem.astro";
+import Wordmark from "../shared/self/Wordmark.astro";
+import { t } from "./i18n";
+import "../../vendor/self-web/self-web.css";
+import "./frame.css";
+// The faces the app draws, preloaded so a cold visit paints in SELF's faces at once: SELF Web's
+// fonts are font-display optional, which keeps the fallback for the visit when a face is late.
+import plexSans400 from "../../vendor/self-web/fonts/ibm-plex-sans-latin-400-normal.woff2?url";
+import plexSans500 from "../../vendor/self-web/fonts/ibm-plex-sans-latin-500-normal.woff2?url";
+import plexSans600 from "../../vendor/self-web/fonts/ibm-plex-sans-latin-600-normal.woff2?url";
+import lilex400 from "../../vendor/self-web/fonts/lilex-latin-400-normal.woff2?url";
+import ubuntu500 from "../../vendor/self-web/fonts/ubuntu-latin-500-normal.woff2?url";
+
+type Props = {
+  /** The page's name, for the tab. */
+  title: string;
+  /** Path of the page inside the app, to mark its place as current. */
+  current?: "/" | "/keys";
+  /** False on the sign-in page, which shows the wordmark and the page alone. */
+  navigation?: boolean;
+};
+
+const { title, current, navigation = true } = Astro.props;
+const fonts = [plexSans400, plexSans500, plexSans600, lilex400, ubuntu500];
+const places = [
+  { href: "/", label: t("app.nav.log") },
+  { href: "/keys", label: t("app.nav.keys") },
+] as const;
+---
+
+<!doctype html>
+<html lang="en" data-mode="system" data-density="compact">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex" />
+    {fonts.map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+    ))}
+    <title>{`${title} · ${t("app.title")}`}</title>
+  </head>
+  <body>
+    <header class="frame-header">
+      <Wordmark href={appUrl("/")} name={t("app.name")} />
+      {navigation ? (
+        <>
+          <nav class="frame-nav" aria-label="Main">
+            {places.map((place) => (
+              <NavItem href={appUrl(place.href)} current={place.href === current}>
+                {place.label}
+              </NavItem>
+            ))}
+          </nav>
+          <form method="post" action={appUrl("/logout")}>
+            <Button type="submit" variant="ghost" size="sm" icon="log-out">
+              {t("app.signOut")}
+            </Button>
+          </form>
+        </>
+      ) : null}
+    </header>
+    <main class="frame-main stack gap-section" data-narrow={navigation ? undefined : "yes"}>
+      <slot />
+    </main>
+  </body>
+</html>

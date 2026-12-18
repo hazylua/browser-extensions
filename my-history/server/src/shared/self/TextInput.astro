@@ -1,0 +1,14 @@
+---
+/** A SELF Text control around a native input, which carries the value part. */
+import type { HTMLAttributes } from "astro/types";
+
+type Props = {
+  content?: "text" | "technical";
+  held?: string;
+} & HTMLAttributes<"input">;
+const { content, held = "field.control", ...input } = Astro.props;
+---
+
+<div data-scope="text-control" data-part="container" data-content={content} data-held={held}>
+  <input data-scope="text-control" data-part="value" {...input} />
+</div>

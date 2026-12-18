@@ -1,0 +1,3 @@
+cd my-history
+pnpm exec lint-staged
+pnpm -r --if-present run lint:boundaries

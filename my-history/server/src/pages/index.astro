@@ -1,0 +1,208 @@
+---
+import AppLayout from "../app/AppLayout.astro";
+import { database } from "../app/database";
+import { LOCALE, t } from "../app/i18n";
+import { appUrl } from "../shared/app-url";
+import Button from "../shared/self/Button.astro";
+import EmptyState from "../shared/self/EmptyState.astro";
+import Field from "../shared/self/Field.astro";
+import Panel from "../shared/self/Panel.astro";
+import Select from "../shared/self/Select.astro";
+import TextInput from "../shared/self/TextInput.astro";
+import { z } from "../shared/zod";
+import {
+  countVisits,
+  groupByDay,
+  isKnownTimeZone,
+  listFilterOptions,
+  listVisits,
+  type Visit,
+} from "../visits";
+
+const PAGE_SIZE = 100;
+
+const querySchema = z.object({
+  q: z.string().trim().max(200).optional().catch(undefined),
+  account: z.string().max(200).optional().catch(undefined),
+  device: z.string().max(100).optional().catch(undefined),
+  before: z.coerce.number().int().positive().optional().catch(undefined),
+});
+const query = querySchema.parse(Object.fromEntries(Astro.url.searchParams));
+const filter = {
+  search: query.q || undefined,
+  account: query.account || undefined,
+  deviceId: query.device || undefined,
+};
+const isFiltered = Object.values(filter).some((value) => value !== undefined);
+
+// One more than a page tells whether an older page exists.
+const [rows, total, options] = await Promise.all([
+  listVisits(database, { ...filter, beforeId: query.before }, PAGE_SIZE + 1),
+  countVisits(database),
+  listFilterOptions(database),
+]);
+const visits = rows.slice(0, PAGE_SIZE);
+const olderId = rows.length > PAGE_SIZE ? visits.at(-1)?.id : undefined;
+
+/** A visit's time in its own time zone, with the zone's short name, such as "14:02:11 GMT-3". */
+function localTime(visit: Visit): string {
+  const timeZone = isKnownTimeZone(visit.timeZone) ? visit.timeZone : "UTC";
+  return new Intl.DateTimeFormat(LOCALE, {
+    timeZone,
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+    timeZoneName: "short",
+  }).format(visit.visitedAt);
+}
+
+function dayHeading(day: string): string {
+  // The day is a calendar date; formatting it at noon UTC keeps it on that date everywhere.
+  return new Intl.DateTimeFormat(LOCALE, { dateStyle: "full", timeZone: "UTC" }).format(
+    new Date(`${day}T12:00:00Z`),
+  );
+}
+
+function details(visit: Visit): string {
+  return [
+    `${visit.browser} ${visit.browserVersion}`.trim(),
+    visit.account ?? t("visits.noAccount"),
+    visit.ip ?? t("visits.noIp"),
+    t("visits.deviceShort", { id: visit.deviceId.slice(0, 8) }),
+  ].join(" · ");
+}
+
+function pageUrl(before: number | undefined): string {
+  const params = new URLSearchParams();
+  if (filter.search) params.set("q", filter.search);
+  if (filter.account) params.set("account", filter.account);
+  if (filter.deviceId) params.set("device", filter.deviceId);
+  if (before !== undefined) params.set("before", String(before));
+  const search = params.toString();
+  return appUrl(search === "" ? "/" : `/?${search}`);
+}
+---
+
+<AppLayout title={t("visits.title")} current="/">
+  <header class="stack gap-2">
+    <h1 class="page-title">{t("visits.title")}</h1>
+    <p>{t("visits.description", { count: total, formatParams: { count: { locale: LOCALE } } })}</p>
+  </header>
+
+  <Panel title={t("visits.filters")} titleId="filters-heading">
+    <form method="get" action={appUrl("/")} class="filters">
+      <Field for="q" label={t("visits.search")}>
+        <TextInput id="q" name="q" type="search" value={filter.search ?? ""} maxlength={200} />
+      </Field>
+      <Field for="account" label={t("visits.account")}>
+        <Select id="account" name="account">
+          <option value="">{t("visits.any")}</option>
+          {options.accounts.map((account) => (
+            <option value={account} selected={account === filter.account}>
+              {account}
+            </option>
+          ))}
+        </Select>
+      </Field>
+      <Field for="device" label={t("visits.device")}>
+        <Select id="device" name="device">
+          <option value="">{t("visits.any")}</option>
+          {options.devices.map((device) => (
+            <option value={device.deviceId} selected={device.deviceId === filter.deviceId}>
+              {`${device.browser} · ${device.deviceId.slice(0, 8)}`}
+            </option>
+          ))}
+        </Select>
+      </Field>
+      <Button type="submit" variant="secondary" icon="search">
+        {t("visits.apply")}
+      </Button>
+      {isFiltered ? (
+        <Button href={appUrl("/")} variant="ghost">
+          {t("visits.clear")}
+        </Button>
+      ) : null}
+    </form>
+  </Panel>
+
+  {visits.length === 0 ? (
+    <EmptyState
+      icon="info"
+      title={isFiltered ? t("visits.noMatchTitle") : t("visits.emptyTitle")}
+      message={isFiltered ? t("visits.noMatchMessage") : t("visits.emptyMessage")}
+    />
+  ) : (
+    groupByDay(visits).map((group, index) => (
+      <Panel title={dayHeading(group.day)} titleId={`day-${index}`} level={2}>
+        <div
+          data-scope="timeline"
+          data-part="container"
+          role="list"
+          aria-labelledby={`day-${index}`}
+        >
+          {group.visits.map((visit) => (
+            <div data-scope="timeline" data-part="event" role="listitem" data-visit>
+              <div data-scope="timeline" data-part="track">
+                <div
+                  data-scope="dot"
+                  data-part="container"
+                  data-word="hidden"
+                  data-held="timeline.marker"
+                  role="img"
+                  aria-label={t("visits.marker")}
+                >
+                  <div data-scope="dot" data-part="mark" />
+                  <span data-scope="dot" data-part="label">
+                    {t("visits.marker")}
+                  </span>
+                </div>
+                <div data-scope="timeline" data-part="line" />
+              </div>
+              <div data-scope="timeline" data-part="body">
+                <time
+                  data-scope="timeline"
+                  data-part="time"
+                  dir="ltr"
+                  datetime={visit.visitedAt.toISOString()}
+                >
+                  {localTime(visit)}
+                </time>
+                <span data-scope="timeline" data-part="name">
+                  <a
+                    class="visit-url"
+                    href={visit.url}
+                    title={visit.url}
+                    rel="noreferrer noopener"
+                    target="_blank"
+                    dir="ltr"
+                  >
+                    {visit.url}
+                  </a>
+                </span>
+                <span data-scope="timeline" data-part="detail">
+                  {details(visit)}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Panel>
+    ))
+  )}
+
+  {query.before !== undefined || olderId !== undefined ? (
+    <nav class="pager" aria-label="Pages">
+      {query.before !== undefined ? (
+        <Button href={pageUrl(undefined)} variant="ghost">
+          {t("visits.newest")}
+        </Button>
+      ) : null}
+      {olderId !== undefined ? (
+        <Button href={pageUrl(olderId)} variant="secondary">
+          {t("visits.older")}
+        </Button>
+      ) : null}
+    </nav>
+  ) : null}
+</AppLayout>

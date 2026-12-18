@@ -1,0 +1,92 @@
+---
+import AppLayout from "../app/AppLayout.astro";
+import { database } from "../app/database";
+import { t } from "../app/i18n";
+import { passwordHash, SESSION_COOKIE, setSessionCookie } from "../app/session";
+import { authenticate, redirectAfterSignIn, signIn } from "../auth";
+import { appUrl } from "../shared/app-url";
+import { readBodyWithLimit } from "../shared/http";
+import Button from "../shared/self/Button.astro";
+import Field from "../shared/self/Field.astro";
+import Notice from "../shared/self/Notice.astro";
+import Panel from "../shared/self/Panel.astro";
+import TextInput from "../shared/self/TextInput.astro";
+import { z } from "../shared/zod";
+
+const signInFormSchema = z.object({
+  // A bound on the length keeps a huge field from reaching the hash.
+  password: z.string().min(1).max(1024),
+});
+
+const destination = redirectAfterSignIn(Astro.url.searchParams.get("next"));
+
+/** The client's IP address. Missing when the adapter can't tell, which only loosens throttling. */
+function clientAddress(): string | undefined {
+  try {
+    return Astro.clientAddress;
+  } catch {
+    return undefined;
+  }
+}
+
+let message: string | undefined;
+
+if (Astro.request.method === "POST") {
+  const body = await readBodyWithLimit(Astro.request, 64 * 1024);
+  const form = body === undefined ? undefined : new URLSearchParams(body);
+  const parsed = signInFormSchema.safeParse({ password: form?.get("password") ?? undefined });
+  if (!parsed.success) {
+    Astro.response.status = 400;
+    message = t("auth.missingPassword");
+  } else {
+    const now = new Date();
+    const result = await signIn(database, {
+      password: parsed.data.password,
+      address: clientAddress(),
+      passwordHash,
+      now,
+    });
+    if (result.ok) {
+      setSessionCookie(Astro.cookies, result.value.token, result.value.session.expiresAt);
+      return Astro.redirect(appUrl(destination), 303);
+    }
+    if (result.error.kind === "throttled") {
+      const seconds = Math.ceil((result.error.retryAt.getTime() - now.getTime()) / 1000);
+      Astro.response.status = 429;
+      Astro.response.headers.set("Retry-After", String(seconds));
+      message = t("auth.throttled", { count: Math.ceil(seconds / 60) });
+    } else {
+      Astro.response.status = 401;
+      message = t("auth.wrongPassword");
+    }
+  }
+} else {
+  // Already signed in: skip the form.
+  const token = Astro.cookies.get(SESSION_COOKIE)?.value;
+  if (token !== undefined && (await authenticate(database, token, new Date())) !== undefined) {
+    return Astro.redirect(appUrl(destination), 303);
+  }
+}
+---
+
+<AppLayout title={t("auth.title")} navigation={false}>
+  <Panel level={1} title={t("auth.title")} titleId="sign-in-heading">
+    <form method="post" class="stack gap-section">
+      {message === undefined ? null : <Notice kind="failure">{message}</Notice>}
+      <Field for="password" label={t("auth.password")}>
+        <TextInput
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          required
+          maxlength={1024}
+          autofocus
+        />
+      </Field>
+      <Button variant="primary" type="submit">
+        {t("auth.submit")}
+      </Button>
+    </form>
+  </Panel>
+</AppLayout>

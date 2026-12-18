@@ -1,0 +1,53 @@
+{
+  "name": "my-history-server",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "cf:types": "wrangler types -c tools/cloudflare/wrangler.jsonc",
+    "lint": "oxlint && depcruise src",
+    "lint:boundaries": "depcruise src",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local -c tools/cloudflare/wrangler.jsonc",
+    "auth:hash-password": "tsx scripts/hash-password.ts",
+    "verify": "pnpm check && pnpm lint && pnpm format:check && pnpm test"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^14.4.11",
+    "astro": "^7.5.2",
+    "drizzle-orm": "^0.45.4",
+    "i18next": "^27.2.15",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@emnapi/core": "2.0.0-beta.3",
+    "@emnapi/runtime": "2.0.0-beta.3",
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.20.8",
+    "dependency-cruiser": "^18.9.1",
+    "drizzle-kit": "^0.31.11",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "tsx": "^4.23.16",
+    "typescript": "6.0.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,mjs,cjs,json,jsonc,css,md}": [
+      "oxfmt --no-error-on-unmatched-pattern"
+    ],
+    "*.{ts,tsx,js,mjs,cjs,astro}": [
+      "oxlint"
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-message="optionsTitle">myHistory settings</title>
+    <meta name="manifest.open_in_tab" content="true" />
+  </head>
+  <body>
+    <main>
+      <h1 data-message="optionsTitle"></h1>
+      <p data-message="optionsIntro"></p>
+      <form id="settings" novalidate>
+        <p>
+          <label for="server" data-message="serverLabel"></label><br />
+          <input
+            id="server"
+            name="server"
+            type="url"
+            required
+            size="48"
+            aria-describedby="server-hint server-error"
+          />
+          <br /><small id="server-hint" data-message="serverHint"></small> <br /><strong
+            id="server-error"
+            role="alert"
+          ></strong>
+        </p>
+        <p>
+          <label for="key" data-message="keyLabel"></label><br />
+          <input
+            id="key"
+            name="key"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            size="48"
+            aria-describedby="key-hint"
+          />
+          <br /><small id="key-hint" data-message="keyHint"></small>
+        </p>
+        <p>
+          <label for="account" data-message="accountLabel"></label><br />
+          <input
+            id="account"
+            name="account"
+            type="text"
+            maxlength="200"
+            size="48"
+            aria-describedby="account-hint"
+          />
+          <br /><small id="account-hint"></small>
+        </p>
+        <p><button type="submit" data-message="saveButton"></button></p>
+        <p id="result" role="status"></p>
+      </form>
+      <h2 data-message="statusHeading"></h2>
+      <dl>
+        <dt data-message="statusBrowser"></dt>
+        <dd id="status-browser"></dd>
+        <dt data-message="statusDevice"></dt>
+        <dd id="status-device"></dd>
+        <dt data-message="statusQueued"></dt>
+        <dd id="status-queued"></dd>
+        <dt data-message="statusLastSent"></dt>
+        <dd id="status-last-sent"></dd>
+        <dt data-message="statusLastResult"></dt>
+        <dd id="status-last-result"></dd>
+      </dl>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

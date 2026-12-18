@@ -1,0 +1,110 @@
+/*
+  The app's frame around SELF's components: a header with the wordmark, the places and sign
+  out, and one column of content. Values come from SELF's tokens only.
+*/
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+}
+
+.frame-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--size-space) * 4);
+  padding: calc(var(--size-space) * 3) calc(var(--size-space) * 6);
+  border-block-end: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.frame-nav {
+  display: flex;
+  gap: var(--size-space);
+  flex: 1 1 auto;
+}
+/* SELF draws a Nav item for a sidebar, as wide as its column; in the header each fits its words. */
+.frame-nav > [data-scope="nav-item"] {
+  inline-size: auto;
+}
+
+.frame-main {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: calc(var(--size-space) * 6);
+}
+.frame-main[data-narrow] {
+  max-inline-size: 28rem;
+  padding-block-start: calc(var(--size-space) * 16);
+}
+
+main :where(p) {
+  margin: 0;
+}
+
+/* Native controls carrying SELF's value part fill their drawn box and leave the outline to it. */
+:is(input, select)[data-scope="text-control"][data-part="value"] {
+  flex: 1 1 auto;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 100%;
+  outline: none;
+}
+
+/* The filter form: fields side by side, wrapping on narrow windows, buttons on their baseline. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: calc(var(--size-space) * 3);
+}
+.filters > [data-scope="field"] {
+  flex: 1 1 12rem;
+}
+
+/* A visit's address: one line, cut at the end, the whole of it in the link's title. */
+.visit-url {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: inherit;
+  text-decoration: none;
+}
+.visit-url:hover,
+.visit-url:focus-visible {
+  text-decoration: underline;
+}
+
+/* A key shown once: mono, selectable whole, wrapping anywhere so it never overflows. */
+.issued-key {
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.pager {
+  display: flex;
+  gap: calc(var(--size-space) * 2);
+  justify-content: end;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.page-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--size-type-display);
+  font-weight: 400;
+  line-height: 1.1;
+}

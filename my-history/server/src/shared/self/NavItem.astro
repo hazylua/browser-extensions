@@ -1,0 +1,18 @@
+---
+/** A SELF Nav item as a link to one place in the app. */
+type Props = { href: string; current?: boolean };
+const { href, current = false } = Astro.props;
+---
+
+<a
+  data-scope="nav-item"
+  data-part="container"
+  href={href}
+  aria-current={current ? "page" : undefined}
+>
+  <span data-scope="nav-item" data-part="lead">
+    <span data-scope="nav-item" data-part="name">
+      <slot />
+    </span>
+  </span>
+</a>

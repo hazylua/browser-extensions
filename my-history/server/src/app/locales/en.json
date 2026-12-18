@@ -1,0 +1,65 @@
+{
+  "app": {
+    "name": "logs",
+    "title": "Browsing log",
+    "nav": { "log": "Log", "keys": "Keys" },
+    "signOut": "Sign out"
+  },
+  "auth": {
+    "title": "Sign in",
+    "password": "Password",
+    "submit": "Sign in",
+    "missingPassword": "Enter the password.",
+    "wrongPassword": "That password is not right.",
+    "throttled_one": "Too many failed attempts. Try again in {{count}} minute.",
+    "throttled_other": "Too many failed attempts. Try again in {{count}} minutes."
+  },
+  "visits": {
+    "title": "Log",
+    "description_one": "{{count}} visit logged.",
+    "description_other": "{{count}} visits logged.",
+    "filters": "Filters",
+    "search": "Address contains",
+    "account": "Account",
+    "device": "Device",
+    "any": "Any",
+    "apply": "Filter",
+    "clear": "Clear",
+    "emptyTitle": "No visits yet",
+    "emptyMessage": "Issue a key on the Keys page and paste it into the extension's settings.",
+    "noMatchTitle": "No visits match",
+    "noMatchMessage": "Change or clear the filters.",
+    "older": "Older visits",
+    "newest": "Newest visits",
+    "noAccount": "no account",
+    "noIp": "IP unknown",
+    "deviceShort": "device {{id}}",
+    "marker": "Visit"
+  },
+  "keys": {
+    "title": "Keys",
+    "description": "One key per browser. The extension sends it with every batch of visits; revoking it stops that browser.",
+    "issueTitle": "Issue a key",
+    "label": "Browser",
+    "labelHint": "A name you'll recognize, such as Firefox on the desktop.",
+    "missingLabel": "Name the browser this key is for.",
+    "issue": "Issue key",
+    "issuedTitle": "Copy this key now",
+    "issuedMessage": "It is shown only once. Paste it into the extension's settings in {{label}}.",
+    "listTitle": "Issued keys",
+    "created": "Issued",
+    "lastUsed": "Last used",
+    "status": "Status",
+    "never": "Never",
+    "active": "Active",
+    "revoked": "Revoked {{date}}",
+    "revoke": "Revoke",
+    "revokeLabel": "Revoke the key for {{label}}",
+    "revokedNotice": "Revoked. That browser's visits are refused from now on; the ones already logged stay.",
+    "emptyTitle": "No keys yet",
+    "emptyMessage": "Issue one above for each browser you want to log."
+  },
+  "errors": {
+    "notFound": "Nothing here."
+  }
+}

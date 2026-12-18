@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "vitest"],
+  "categories": { "correctness": "error", "suspicious": "error" },
+  "rules": {
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/consistent-type-imports": "error",
+    "import/no-cycle": "error",
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "zod",
+            "message": "Import z from src/shared/zod, which turns off Zod's eval before any schema is made."
+          }
+        ]
+      }
+    ]
+  },
+  "ignorePatterns": ["dist/**", ".astro/**", "drizzle/**", "vendor/**"],
+  "overrides": [{ "files": ["src/shared/zod.ts"], "rules": { "no-restricted-imports": "off" } }]
+}
