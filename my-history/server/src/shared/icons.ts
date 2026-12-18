@@ -4,6 +4,12 @@
  * elements on a 24 grid; SELF sets the stroke width with --size-icon-stroke.
  */
 export const GLYPHS = {
+  "chevron-left": [["path", { d: "m15 18-6-6 6-6" }]],
+  "chevron-right": [["path", { d: "m9 18 6-6-6-6" }]],
+  x: [
+    ["path", { d: "M18 6 6 18" }],
+    ["path", { d: "m6 6 12 12" }],
+  ],
   "chevron-down": [["path", { d: "m6 9 6 6 6-6" }]],
   "circle-alert": [
     ["circle", { cx: 12, cy: 12, r: 10 }],

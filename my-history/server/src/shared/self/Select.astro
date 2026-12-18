@@ -4,11 +4,21 @@ import type { HTMLAttributes } from "astro/types";
 
 import Icon from "./Icon.astro";
 
-type Props = { held?: string } & HTMLAttributes<"select">;
-const { held = "field.control", ...select } = Astro.props;
+type Props = {
+  held?: string;
+  /** "hug" fits a short choice instead of filling the row. */
+  width?: "hug";
+} & HTMLAttributes<"select">;
+const { held = "field.control", width, ...select } = Astro.props;
 ---
 
-<div data-scope="text-control" data-part="container" data-kind="select" data-held={held}>
+<div
+  data-scope="text-control"
+  data-part="container"
+  data-kind="select"
+  data-width={width}
+  data-held={held}
+>
   <select data-scope="text-control" data-part="value" {...select}>
     <slot />
   </select>

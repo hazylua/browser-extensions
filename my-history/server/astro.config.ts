@@ -28,6 +28,11 @@ export default defineConfig({
         "form-action 'self'",
         "frame-ancestors 'none'",
       ],
+      // SELF's markup carries values in style attributes: a table's column count and each
+      // icon's stroke width. Scripts get no such allowance.
+      styleDirective: {
+        resources: ["'self'", { resource: "'unsafe-inline'", kind: "attribute" }],
+      },
     },
   },
   env: {

@@ -2,7 +2,10 @@
   "app": {
     "name": "logs",
     "title": "Browsing log",
-    "nav": { "log": "Log", "keys": "Keys" },
+    "nav": {
+      "log": "Log",
+      "keys": "Keys"
+    },
     "signOut": "Sign out"
   },
   "auth": {
@@ -18,23 +21,36 @@
     "title": "Log",
     "description_one": "{{count}} visit logged.",
     "description_other": "{{count}} visits logged.",
-    "filters": "Filters",
     "search": "Address contains",
     "account": "Account",
     "device": "Device",
     "any": "Any",
-    "apply": "Filter",
     "clear": "Clear",
     "emptyTitle": "No visits yet",
     "emptyMessage": "Issue a key on the Keys page and paste it into the extension's settings.",
     "noMatchTitle": "No visits match",
     "noMatchMessage": "Change or clear the filters.",
-    "older": "Older visits",
-    "newest": "Newest visits",
     "noAccount": "no account",
     "noIp": "IP unknown",
     "deviceShort": "device {{id}}",
-    "marker": "Visit"
+    "tableTitle": "Visits",
+    "searchLabel": "Search addresses",
+    "searchPlaceholder": "Search addresses",
+    "filter": "Filter",
+    "removeFilter": "Remove filter",
+    "columnAddress": "Address",
+    "columnTime": "Time",
+    "columnBrowser": "Browser",
+    "columnAccount": "Account",
+    "columnIp": "IP",
+    "count_one": "{{count}} visit",
+    "count_other": "{{count}} visits",
+    "showing": "{{count}} on this page, newest first",
+    "pages": "Pages",
+    "previous": "Newest visits",
+    "next": "Older visits",
+    "anyAccount": "Any account",
+    "anyDevice": "Any device"
   },
   "keys": {
     "title": "Keys",
@@ -57,7 +73,10 @@
     "revokeLabel": "Revoke the key for {{label}}",
     "revokedNotice": "Revoked. That browser's visits are refused from now on; the ones already logged stay.",
     "emptyTitle": "No keys yet",
-    "emptyMessage": "Issue one above for each browser you want to log."
+    "emptyMessage": "Issue one above for each browser you want to log.",
+    "count_one": "{{count}} key",
+    "count_other": "{{count}} keys",
+    "activeCount": "{{count}} active"
   },
   "errors": {
     "notFound": "Nothing here."

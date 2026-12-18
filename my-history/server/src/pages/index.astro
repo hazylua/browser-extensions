@@ -5,9 +5,13 @@ import { LOCALE, t } from "../app/i18n";
 import { appUrl } from "../shared/app-url";
 import Button from "../shared/self/Button.astro";
 import EmptyState from "../shared/self/EmptyState.astro";
-import Field from "../shared/self/Field.astro";
+import FilterChip from "../shared/self/FilterChip.astro";
+import Pagination from "../shared/self/Pagination.astro";
 import Panel from "../shared/self/Panel.astro";
 import Select from "../shared/self/Select.astro";
+import Table from "../shared/self/Table.astro";
+import TableCell from "../shared/self/TableCell.astro";
+import TableRow from "../shared/self/TableRow.astro";
 import TextInput from "../shared/self/TextInput.astro";
 import { z } from "../shared/zod";
 import {
@@ -17,6 +21,7 @@ import {
   listFilterOptions,
   listVisits,
   type Visit,
+  type VisitFilter,
 } from "../visits";
 
 const PAGE_SIZE = 100;
@@ -28,12 +33,11 @@ const querySchema = z.object({
   before: z.coerce.number().int().positive().optional().catch(undefined),
 });
 const query = querySchema.parse(Object.fromEntries(Astro.url.searchParams));
-const filter = {
+const filter: VisitFilter = {
   search: query.q || undefined,
   account: query.account || undefined,
   deviceId: query.device || undefined,
 };
-const isFiltered = Object.values(filter).some((value) => value !== undefined);
 
 // One more than a page tells whether an older page exists.
 const [rows, total, options] = await Promise.all([
@@ -43,6 +47,26 @@ const [rows, total, options] = await Promise.all([
 ]);
 const visits = rows.slice(0, PAGE_SIZE);
 const olderId = rows.length > PAGE_SIZE ? visits.at(-1)?.id : undefined;
+const device = options.devices.find((candidate) => candidate.deviceId === filter.deviceId);
+
+/** The log's URL with the filter changed, back on its first page. */
+function logUrl(
+  change: Partial<{ q: string; account: string; device: string; before: number }>,
+): string {
+  const values = {
+    q: filter.search,
+    account: filter.account,
+    device: filter.deviceId,
+    before: undefined as number | undefined,
+    ...change,
+  };
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(values)) {
+    if (value !== undefined && value !== "") params.set(key, String(value));
+  }
+  const search = params.toString();
+  return appUrl(search === "" ? "/" : `/?${search}`);
+}
 
 /** A visit's time in its own time zone, with the zone's short name, such as "14:02:11 GMT-3". */
 function localTime(visit: Visit): string {
@@ -64,145 +88,173 @@ function dayHeading(day: string): string {
   );
 }
 
-function details(visit: Visit): string {
-  return [
-    `${visit.browser} ${visit.browserVersion}`.trim(),
-    visit.account ?? t("visits.noAccount"),
-    visit.ip ?? t("visits.noIp"),
-    t("visits.deviceShort", { id: visit.deviceId.slice(0, 8) }),
-  ].join(" · ");
-}
-
-function pageUrl(before: number | undefined): string {
-  const params = new URLSearchParams();
-  if (filter.search) params.set("q", filter.search);
-  if (filter.account) params.set("account", filter.account);
-  if (filter.deviceId) params.set("device", filter.deviceId);
-  if (before !== undefined) params.set("before", String(before));
-  const search = params.toString();
-  return appUrl(search === "" ? "/" : `/?${search}`);
-}
+const isFiltered = Object.values(filter).some((value) => value !== undefined);
+const columns = [
+  { label: t("visits.columnTime") },
+  { label: t("visits.columnBrowser") },
+  { label: t("visits.columnAccount") },
+  { label: t("visits.columnIp"), align: "end" },
+] as const;
 ---
 
 <AppLayout title={t("visits.title")} current="/">
   <header class="stack gap-2">
     <h1 class="page-title">{t("visits.title")}</h1>
-    <p>{t("visits.description", { count: total, formatParams: { count: { locale: LOCALE } } })}</p>
+    <p>{t("visits.description", { count: total })}</p>
   </header>
 
-  <Panel title={t("visits.filters")} titleId="filters-heading">
-    <form method="get" action={appUrl("/")} class="filters">
-      <Field for="q" label={t("visits.search")}>
-        <TextInput id="q" name="q" type="search" value={filter.search ?? ""} maxlength={200} />
-      </Field>
-      <Field for="account" label={t("visits.account")}>
-        <Select id="account" name="account">
-          <option value="">{t("visits.any")}</option>
-          {options.accounts.map((account) => (
-            <option value={account} selected={account === filter.account}>
-              {account}
-            </option>
-          ))}
-        </Select>
-      </Field>
-      <Field for="device" label={t("visits.device")}>
-        <Select id="device" name="device">
-          <option value="">{t("visits.any")}</option>
-          {options.devices.map((device) => (
-            <option value={device.deviceId} selected={device.deviceId === filter.deviceId}>
-              {`${device.browser} · ${device.deviceId.slice(0, 8)}`}
-            </option>
-          ))}
-        </Select>
-      </Field>
-      <Button type="submit" variant="secondary" icon="search">
-        {t("visits.apply")}
-      </Button>
-      {isFiltered ? (
-        <Button href={appUrl("/")} variant="ghost">
-          {t("visits.clear")}
-        </Button>
-      ) : null}
-    </form>
-  </Panel>
-
-  {visits.length === 0 ? (
-    <EmptyState
-      icon="info"
-      title={isFiltered ? t("visits.noMatchTitle") : t("visits.emptyTitle")}
-      message={isFiltered ? t("visits.noMatchMessage") : t("visits.emptyMessage")}
-    />
-  ) : (
-    groupByDay(visits).map((group, index) => (
-      <Panel title={dayHeading(group.day)} titleId={`day-${index}`} level={2}>
-        <div
-          data-scope="timeline"
-          data-part="container"
-          role="list"
-          aria-labelledby={`day-${index}`}
-        >
-          {group.visits.map((visit) => (
-            <div data-scope="timeline" data-part="event" role="listitem" data-visit>
-              <div data-scope="timeline" data-part="track">
-                <div
-                  data-scope="dot"
-                  data-part="container"
-                  data-word="hidden"
-                  data-held="timeline.marker"
-                  role="img"
-                  aria-label={t("visits.marker")}
-                >
-                  <div data-scope="dot" data-part="mark" />
-                  <span data-scope="dot" data-part="label">
-                    {t("visits.marker")}
-                  </span>
-                </div>
-                <div data-scope="timeline" data-part="line" />
-              </div>
-              <div data-scope="timeline" data-part="body">
-                <time
-                  data-scope="timeline"
-                  data-part="time"
-                  dir="ltr"
-                  datetime={visit.visitedAt.toISOString()}
-                >
-                  {localTime(visit)}
-                </time>
-                <span data-scope="timeline" data-part="name">
-                  <a
-                    class="visit-url"
-                    href={visit.url}
-                    title={visit.url}
-                    rel="noreferrer noopener"
-                    target="_blank"
-                    dir="ltr"
-                  >
-                    {visit.url}
-                  </a>
-                </span>
-                <span data-scope="timeline" data-part="detail">
-                  {details(visit)}
-                </span>
-              </div>
-            </div>
-          ))}
+  <Panel title={t("visits.tableTitle")} titleId="visits-heading" body="flush">
+    <Table
+      name={t("visits.columnAddress")}
+      columns={columns}
+      frame="in-panel"
+      labelledby="visits-heading"
+    >
+      <div data-scope="table-toolbar" data-part="container" role="group" slot="toolbar">
+        <div data-scope="table-toolbar" data-part="main">
+          <form data-scope="table-toolbar" data-part="start" method="get" action={appUrl("/")}>
+            <TextInput
+              kind="search"
+              held="table-toolbar.search"
+              name="q"
+              type="search"
+              value={filter.search ?? ""}
+              maxlength={200}
+              placeholder={t("visits.searchPlaceholder")}
+              aria-label={t("visits.searchLabel")}
+            />
+            <Select
+              name="account"
+              width="hug"
+              held="table-toolbar.filter"
+              aria-label={t("visits.account")}
+            >
+              <option value="">{t("visits.anyAccount")}</option>
+              {options.accounts.map((account) => (
+                <option value={account} selected={account === filter.account}>
+                  {account}
+                </option>
+              ))}
+            </Select>
+            <Select
+              name="device"
+              width="hug"
+              held="table-toolbar.filter"
+              aria-label={t("visits.device")}
+            >
+              <option value="">{t("visits.anyDevice")}</option>
+              {options.devices.map((option) => (
+                <option value={option.deviceId} selected={option.deviceId === filter.deviceId}>
+                  {`${option.browser} · ${option.deviceId.slice(0, 8)}`}
+                </option>
+              ))}
+            </Select>
+            <Button type="submit" size="sm" variant="secondary">
+              {t("visits.filter")}
+            </Button>
+          </form>
+          <div data-scope="table-toolbar" data-part="end">
+            <span data-scope="table-toolbar" data-part="count">
+              {t("visits.count", { count: visits.length })}
+            </span>
+          </div>
         </div>
-      </Panel>
-    ))
-  )}
+        {isFiltered ? (
+          <div data-scope="table-toolbar" data-part="filters">
+            <div data-scope="table-toolbar" data-part="filters-content">
+              {filter.search === undefined ? null : (
+                <FilterChip
+                  href={logUrl({ q: "" })}
+                  name={t("visits.columnAddress")}
+                  value={filter.search}
+                  removeWord={t("visits.removeFilter")}
+                />
+              )}
+              {filter.account === undefined ? null : (
+                <FilterChip
+                  href={logUrl({ account: "" })}
+                  name={t("visits.account")}
+                  value={filter.account}
+                  removeWord={t("visits.removeFilter")}
+                />
+              )}
+              {filter.deviceId === undefined ? null : (
+                <FilterChip
+                  href={logUrl({ device: "" })}
+                  name={t("visits.device")}
+                  value={
+                    device === undefined
+                      ? filter.deviceId.slice(0, 8)
+                      : `${device.browser} · ${device.deviceId.slice(0, 8)}`
+                  }
+                  removeWord={t("visits.removeFilter")}
+                />
+              )}
+              <Button href={appUrl("/")} size="sm" variant="ghost">
+                {t("visits.clear")}
+              </Button>
+            </div>
+          </div>
+        ) : null}
+      </div>
 
-  {query.before !== undefined || olderId !== undefined ? (
-    <nav class="pager" aria-label="Pages">
-      {query.before !== undefined ? (
-        <Button href={pageUrl(undefined)} variant="ghost">
-          {t("visits.newest")}
-        </Button>
-      ) : null}
-      {olderId !== undefined ? (
-        <Button href={pageUrl(olderId)} variant="secondary">
-          {t("visits.older")}
-        </Button>
-      ) : null}
-    </nav>
-  ) : null}
+      {groupByDay(visits).map((group) => (
+        <>
+          <TableRow kind="group">
+            <Fragment slot="name">{dayHeading(group.day)}</Fragment>
+          </TableRow>
+          {group.visits.map((visit) => (
+            <TableRow detail={t("visits.deviceShort", { id: visit.deviceId.slice(0, 8) })}>
+              <a
+                slot="name"
+                class="visit-url"
+                href={visit.url}
+                title={visit.url}
+                rel="noreferrer noopener"
+                target="_blank"
+                dir="ltr"
+                data-visit
+              >
+                {visit.url}
+              </a>
+              <TableCell content="technical">
+                <time datetime={visit.visitedAt.toISOString()}>{localTime(visit)}</time>
+              </TableCell>
+              <TableCell>{`${visit.browser} ${visit.browserVersion}`.trim()}</TableCell>
+              <TableCell content="secondary">{visit.account ?? t("visits.noAccount")}</TableCell>
+              <TableCell align="end" content="technical">
+                {visit.ip ?? t("visits.noIp")}
+              </TableCell>
+            </TableRow>
+          ))}
+        </>
+      ))}
+
+      <div data-scope="table-footer" data-part="container" role="group" slot="footer">
+        <div data-scope="table-footer" data-part="start">
+          <div data-scope="table-footer" data-part="start-content">
+            {t("visits.showing", { count: visits.length })}
+          </div>
+        </div>
+        <div data-scope="table-footer" data-part="end">
+          <div data-scope="table-footer" data-part="end-content">
+            <Pagination
+              label={t("visits.pages")}
+              previous={query.before === undefined ? undefined : logUrl({})}
+              next={olderId === undefined ? undefined : logUrl({ before: olderId })}
+              previousLabel={t("visits.previous")}
+              nextLabel={t("visits.next")}
+            />
+          </div>
+        </div>
+      </div>
+    </Table>
+    {visits.length === 0 ? (
+      <EmptyState
+        icon="info"
+        title={isFiltered ? t("visits.noMatchTitle") : t("visits.emptyTitle")}
+        message={isFiltered ? t("visits.noMatchMessage") : t("visits.emptyMessage")}
+      />
+    ) : null}
+  </Panel>
 </AppLayout>

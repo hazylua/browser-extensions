@@ -9,6 +9,9 @@ import EmptyState from "../shared/self/EmptyState.astro";
 import Field from "../shared/self/Field.astro";
 import Notice from "../shared/self/Notice.astro";
 import Panel from "../shared/self/Panel.astro";
+import Table from "../shared/self/Table.astro";
+import TableCell from "../shared/self/TableCell.astro";
+import TableRow from "../shared/self/TableRow.astro";
 import TextInput from "../shared/self/TextInput.astro";
 import { z } from "../shared/zod";
 
@@ -38,6 +41,12 @@ if (Astro.request.method === "POST") {
 }
 
 const keys = await listKeys(database);
+const activeCount = keys.filter((key) => key.revokedAt === null).length;
+const columns = [
+  { label: t("keys.created") },
+  { label: t("keys.lastUsed") },
+  { label: t("keys.status") },
+];
 const dateTime = new Intl.DateTimeFormat(LOCALE, { dateStyle: "medium", timeStyle: "short" });
 ---
 
@@ -85,95 +94,59 @@ const dateTime = new Intl.DateTimeFormat(LOCALE, { dateStyle: "medium", timeStyl
     </form>
   </Panel>
 
-  <Panel title={t("keys.listTitle")} titleId="keys-heading" body="flush">
+  <Panel
+    title={t("keys.listTitle")}
+    titleId="keys-heading"
+    description={`${t("keys.count", { count: keys.length })} · ${t("keys.activeCount", { count: activeCount })}`}
+    body="flush"
+  >
     {keys.length === 0 ? (
       <EmptyState icon="info" title={t("keys.emptyTitle")} message={t("keys.emptyMessage")} />
     ) : (
-      <div
-        data-scope="table"
-        data-part="container"
-        data-frame="in-panel"
-        data-end="actions"
-        role="table"
-        aria-labelledby="keys-heading"
-        style="--columns-count: 3"
+      <Table
+        name={t("keys.label")}
+        columns={columns}
+        frame="in-panel"
+        end="actions"
+        labelledby="keys-heading"
       >
-        <div data-scope="table" data-part="grid">
-          <div data-scope="table" data-part="head" role="row">
-            <div data-scope="table" data-part="head-lead" />
-            <div data-scope="table" data-part="head-name" role="columnheader">
-              <div data-scope="table" data-part="head-name-label">
-                <span data-scope="table" data-part="head-name-text">
-                  {t("keys.label")}
+        {keys.map((key) => (
+          <TableRow>
+            <Fragment slot="name">{key.label}</Fragment>
+            <TableCell>{dateTime.format(key.createdAt)}</TableCell>
+            <TableCell content="secondary">
+              {key.lastUsedAt === null ? t("keys.never") : dateTime.format(key.lastUsedAt)}
+            </TableCell>
+            <TableCell>
+              <span
+                data-scope="chip"
+                data-part="container"
+                data-tone={key.revokedAt === null ? "success" : "neutral"}
+              >
+                <span data-scope="chip" data-part="label">
+                  {key.revokedAt === null
+                    ? t("keys.active")
+                    : t("keys.revoked", { date: dateTime.format(key.revokedAt) })}
                 </span>
-              </div>
-            </div>
-            {[t("keys.created"), t("keys.lastUsed"), t("keys.status")].map((heading) => (
-              <div data-scope="table" data-part="head-cell" role="columnheader">
-                <div data-scope="table" data-part="head-label">
-                  <span data-scope="table" data-part="head-text">
-                    {heading}
-                  </span>
-                </div>
-              </div>
-            ))}
-            <div data-scope="table" data-part="head-end" />
-          </div>
-          {keys.map((key) => (
-            <div data-scope="table" data-part="row" role="row">
-              <div data-scope="table" data-part="lead" />
-              <div data-scope="table" data-part="name" role="rowheader">
-                <div data-scope="table" data-part="name-stack">
-                  <span data-scope="table" data-part="name-text">
-                    {key.label}
-                  </span>
-                </div>
-              </div>
-              <div data-scope="table" data-part="cell" role="cell">
-                <div data-scope="table" data-part="cell-value">
-                  {dateTime.format(key.createdAt)}
-                </div>
-              </div>
-              <div data-scope="table" data-part="cell" role="cell" data-content="secondary">
-                <div data-scope="table" data-part="cell-value">
-                  {key.lastUsedAt === null ? t("keys.never") : dateTime.format(key.lastUsedAt)}
-                </div>
-              </div>
-              <div data-scope="table" data-part="cell" role="cell">
-                <div data-scope="table" data-part="cell-value">
-                  <span
-                    data-scope="chip"
-                    data-part="container"
-                    data-tone={key.revokedAt === null ? "success" : "neutral"}
-                  >
-                    <span data-scope="chip" data-part="label">
-                      {key.revokedAt === null
-                        ? t("keys.active")
-                        : t("keys.revoked", { date: dateTime.format(key.revokedAt) })}
-                    </span>
-                  </span>
-                </div>
-              </div>
-              <div data-scope="table" data-part="end" role="cell">
-                {key.revokedAt === null ? (
-                  <form method="post">
-                    <input type="hidden" name="action" value="revoke" />
-                    <input type="hidden" name="id" value={key.id} />
-                    <Button
-                      type="submit"
-                      variant="danger"
-                      size="sm"
-                      aria-label={t("keys.revokeLabel", { label: key.label })}
-                    >
-                      {t("keys.revoke")}
-                    </Button>
-                  </form>
-                ) : null}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+              </span>
+            </TableCell>
+            {key.revokedAt === null ? (
+              <form method="post" slot="end">
+                <input type="hidden" name="action" value="revoke" />
+                <input type="hidden" name="id" value={key.id} />
+                <Button
+                  type="submit"
+                  variant="danger"
+                  size="sm"
+                  aria-label={t("keys.revokeLabel", { label: key.label })}
+                >
+                  {t("keys.revoke")}
+                </Button>
+              </form>
+            ) : null}
+          </TableRow>
+        ))}
+      </Table>
     )}
   </Panel>
 </AppLayout>
