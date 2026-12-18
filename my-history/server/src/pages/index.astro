@@ -97,12 +97,11 @@ const columns = [
 ] as const;
 ---
 
-<AppLayout title={t("visits.title")} current="/">
-  <header class="stack gap-2">
-    <h1 class="page-title">{t("visits.title")}</h1>
-    <p>{t("visits.description", { count: total })}</p>
-  </header>
-
+<AppLayout
+  title={t("visits.title")}
+  description={t("visits.description", { count: total })}
+  current="/"
+>
   <Panel title={t("visits.tableTitle")} titleId="visits-heading" body="flush">
     <Table
       name={t("visits.columnAddress")}

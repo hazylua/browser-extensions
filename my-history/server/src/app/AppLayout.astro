@@ -1,41 +1,47 @@
 ---
 import { appUrl } from "../shared/app-url";
+import type { Glyph } from "../shared/icons";
 import Button from "../shared/self/Button.astro";
 import NavItem from "../shared/self/NavItem.astro";
+import TabBarItem from "../shared/self/TabBarItem.astro";
 import Wordmark from "../shared/self/Wordmark.astro";
 import { t } from "./i18n";
 import "../../vendor/self-web/self-web.css";
-import "./frame.css";
+import "./app.css";
 // The faces the app draws, preloaded so a cold visit paints in SELF's faces at once: SELF Web's
 // fonts are font-display optional, which keeps the fallback for the visit when a face is late.
 import plexSans400 from "../../vendor/self-web/fonts/ibm-plex-sans-latin-400-normal.woff2?url";
 import plexSans500 from "../../vendor/self-web/fonts/ibm-plex-sans-latin-500-normal.woff2?url";
 import plexSans600 from "../../vendor/self-web/fonts/ibm-plex-sans-latin-600-normal.woff2?url";
+import plexSerif400 from "../../vendor/self-web/fonts/ibm-plex-serif-latin-400-normal.woff2?url";
 import lilex400 from "../../vendor/self-web/fonts/lilex-latin-400-normal.woff2?url";
 import ubuntu500 from "../../vendor/self-web/fonts/ubuntu-latin-500-normal.woff2?url";
 
 type Props = {
-  /** The page's name, for the tab. */
+  /** The screen's title: the tab's name and, signed in, the page's one h1. */
   title: string;
+  /** One line under the title. */
+  description?: string | undefined;
   /** Path of the page inside the app, to mark its place as current. */
   current?: "/" | "/keys";
   /** False on the sign-in page, which shows the wordmark and the page alone. */
   navigation?: boolean;
 };
 
-const { title, current, navigation = true } = Astro.props;
-const fonts = [plexSans400, plexSans500, plexSans600, lilex400, ubuntu500];
-const places = [
-  { href: "/", label: t("app.nav.log") },
-  { href: "/keys", label: t("app.nav.keys") },
-] as const;
+const { title, description, current, navigation = true } = Astro.props;
+const fonts = [plexSans400, plexSans500, plexSans600, plexSerif400, lilex400, ubuntu500];
+const places: { href: "/" | "/keys"; label: string; icon: Glyph }[] = [
+  { href: "/", label: t("app.nav.log"), icon: "history" },
+  { href: "/keys", label: t("app.nav.keys"), icon: "key-round" },
+];
+const name = t("app.name");
 ---
 
 <!doctype html>
 <html lang="en" data-mode="system" data-density="compact">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="robots" content="noindex" />
     {fonts.map((href) => (
@@ -44,27 +50,108 @@ const places = [
     <title>{`${title} · ${t("app.title")}`}</title>
   </head>
   <body>
-    <header class="frame-header">
-      <Wordmark href={appUrl("/")} name={t("app.name")} />
-      {navigation ? (
-        <>
-          <nav class="frame-nav" aria-label="Main">
+    {navigation ? (
+      <div data-scope="workbench-frame" data-part="frame">
+        {/* A popover, so the phone's More opens it as a drawer without scripts (SELF Web). */}
+        <aside
+          data-scope="workbench-frame"
+          data-part="sidebar"
+          id="frame-sidebar"
+          popover
+          aria-label={t("app.places")}
+        >
+          <div data-scope="workbench-frame" data-part="side-top">
+            <div data-scope="workbench-frame" data-part="side-head">
+              <Wordmark href={appUrl("/")} name={name} held="workbench-frame.wordmark" />
+              <Button
+                variant="icon"
+                held="workbench-frame.close"
+                popovertarget="frame-sidebar"
+                popovertargetaction="hide"
+                aria-label={t("app.close")}
+                title={t("app.close")}
+                icon="x"
+              />
+            </div>
+            <nav data-scope="workbench-frame" data-part="nav" aria-label={t("app.main")}>
+              <div data-scope="workbench-frame" data-part="nav-group">
+                {places.map((place) => (
+                  <NavItem
+                    href={appUrl(place.href)}
+                    icon={place.icon}
+                    current={place.href === current}
+                  >
+                    {place.label}
+                  </NavItem>
+                ))}
+              </div>
+            </nav>
+          </div>
+          <div data-scope="workbench-frame" data-part="side-foot">
+            <div data-scope="workbench-frame" data-part="foot-nav">
+              <form method="post" action={appUrl("/logout")}>
+                <NavItem icon="log-out">{t("app.signOut")}</NavItem>
+              </form>
+            </div>
+          </div>
+        </aside>
+        <header data-scope="workbench-frame" data-part="phone-bar">
+          <Wordmark
+            href={appUrl("/")}
+            name={name}
+            held="workbench-frame.phone-wordmark"
+            label={t("app.home")}
+          />
+        </header>
+        <main data-scope="workbench-frame" data-part="main">
+          <div data-scope="workbench-frame" data-part="page-head">
+            <div data-scope="workbench-frame" data-part="heading">
+              <h1 data-scope="workbench-frame" data-part="title">
+                {title}
+              </h1>
+              {description === undefined ? null : (
+                <p data-scope="workbench-frame" data-part="description">
+                  {description}
+                </p>
+              )}
+            </div>
+            {Astro.slots.has("actions") ? (
+              <div data-scope="workbench-frame" data-part="page-actions">
+                <slot name="actions" />
+              </div>
+            ) : null}
+          </div>
+          <slot />
+        </main>
+        <nav
+          data-scope="tab-bar"
+          data-part="container"
+          data-held="workbench-frame.tab-bar"
+          aria-label={t("app.places")}
+        >
+          <div data-scope="tab-bar" data-part="items">
             {places.map((place) => (
-              <NavItem href={appUrl(place.href)} current={place.href === current}>
+              <TabBarItem
+                href={appUrl(place.href)}
+                icon={place.icon}
+                current={place.href === current}
+              >
                 {place.label}
-              </NavItem>
+              </TabBarItem>
             ))}
-          </nav>
-          <form method="post" action={appUrl("/logout")}>
-            <Button type="submit" variant="ghost" size="sm" icon="log-out">
-              {t("app.signOut")}
-            </Button>
-          </form>
-        </>
-      ) : null}
-    </header>
-    <main class="frame-main stack gap-section" data-narrow={navigation ? undefined : "yes"}>
-      <slot />
-    </main>
+            <TabBarItem opens="frame-sidebar" icon="ellipsis">
+              {t("app.more")}
+            </TabBarItem>
+          </div>
+        </nav>
+      </div>
+    ) : (
+      <main data-scope="sign-in" data-part="screen">
+        <Wordmark href={appUrl("/")} name={name} held="sign-in.wordmark" />
+        <div data-scope="sign-in" data-part="card">
+          <slot />
+        </div>
+      </main>
+    )}
   </body>
 </html>

@@ -1,18 +1,27 @@
 ---
-/** A SELF Nav item as a link to one place in the app. */
-type Props = { href: string; current?: boolean };
-const { href, current = false } = Astro.props;
+/**
+ * A SELF Nav item: a link to one place in the app, or, without `href`, a submit button for an
+ * action that leaves the app's places, such as signing out (put it in a form).
+ */
+import type { Glyph } from "../icons";
+import Icon from "./Icon.astro";
+
+type Props = { href?: string; icon?: Glyph; current?: boolean };
+const { href, icon, current = false } = Astro.props;
+const Element = href === undefined ? "button" : "a";
 ---
 
-<a
+<Element
   data-scope="nav-item"
   data-part="container"
   href={href}
+  type={href === undefined ? "submit" : undefined}
   aria-current={current ? "page" : undefined}
 >
   <span data-scope="nav-item" data-part="lead">
+    {icon === undefined ? null : <Icon scope="nav-item" name="icon" glyph={icon} />}
     <span data-scope="nav-item" data-part="name">
       <slot />
     </span>
   </span>
-</a>
+</Element>

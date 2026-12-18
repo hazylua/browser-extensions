@@ -1,10 +1,11 @@
-/* SELF 29.0.0: tokens, fonts, base, components and utilities in their layers
+/* SELF 30.0.0: tokens, fonts, base, components, frames and utilities in their layers
    Written by tools/generate.mjs from SELF's definition. Do not edit: change the definition and write it again. */
 /* Link this file. An app's own styles, outside any layer, come after SELF's. */
-@layer self.tokens, self.base, self.components, self.utilities;
+@layer self.tokens, self.base, self.components, self.patterns, self.utilities;
 
 @import url("fonts.css");
 @import url("tokens.css");
 @import url("base.css");
 @import url("components.css");
+@import url("patterns.css");
 @import url("utilities.css");

@@ -39,6 +39,25 @@ export const GLYPHS = {
     ["path", { d: "m21 21-4.34-4.34" }],
     ["circle", { cx: 11, cy: 11, r: 8 }],
   ],
+  ellipsis: [
+    ["circle", { cx: 12, cy: 12, r: 1 }],
+    ["circle", { cx: 19, cy: 12, r: 1 }],
+    ["circle", { cx: 5, cy: 12, r: 1 }],
+  ],
+  history: [
+    ["path", { d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" }],
+    ["path", { d: "M3 3v5h5" }],
+    ["path", { d: "M12 7v5l4 2" }],
+  ],
+  "key-round": [
+    [
+      "path",
+      {
+        d: "M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z",
+      },
+    ],
+    ["circle", { cx: 16.5, cy: 7.5, r: ".5", fill: "currentColor" }],
+  ],
 } as const satisfies Record<
   string,
   readonly (readonly [string, Record<string, string | number>])[]

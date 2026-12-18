@@ -50,12 +50,7 @@ const columns = [
 const dateTime = new Intl.DateTimeFormat(LOCALE, { dateStyle: "medium", timeStyle: "short" });
 ---
 
-<AppLayout title={t("keys.title")} current="/keys">
-  <header class="stack gap-2">
-    <h1 class="page-title">{t("keys.title")}</h1>
-    <p>{t("keys.description")}</p>
-  </header>
-
+<AppLayout title={t("keys.title")} description={t("keys.description")} current="/keys">
   {issued === undefined ? null : (
     <Notice tone="success" title={t("keys.issuedTitle")}>
       <span class="stack gap-2">

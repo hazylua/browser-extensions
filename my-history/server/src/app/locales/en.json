@@ -6,7 +6,12 @@
       "log": "Log",
       "keys": "Keys"
     },
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "places": "Places",
+    "main": "Main",
+    "close": "Close",
+    "more": "More",
+    "home": "Log, home"
   },
   "auth": {
     "title": "Sign in",

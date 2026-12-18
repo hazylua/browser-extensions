@@ -4,7 +4,7 @@
 #
 #   scripts/update-self-web.sh <path to a designs checkout>
 #
-# Check out the release tag first (git -C ../designs checkout v29.0.0), then read SELF's
+# Check out the release tag first (git -C ../designs checkout v30.0.0), then read SELF's
 # CHANGELOG.md from the version in DESIGN_SYSTEM_VERSION on and apply what changed to the
 # components in src/shared/self/ before committing.
 #
@@ -29,7 +29,8 @@ fi
 rm -rf "$target_dir"
 mkdir -p "$target_dir/fonts"
 cp "$source_dir"/self-web.css "$source_dir"/tokens.css "$source_dir"/fonts.css \
-  "$source_dir"/base.css "$source_dir"/components.css "$source_dir"/utilities.css "$target_dir/"
+  "$source_dir"/base.css "$source_dir"/components.css "$source_dir"/patterns.css \
+  "$source_dir"/utilities.css "$target_dir/"
 cp "$source_dir"/fonts/* "$target_dir/fonts/"
 cp "$1/LICENSE" "$1/LICENSE-CONTENT" "$target_dir/"
 cp "$source_dir/DESIGN_SYSTEM_VERSION" "$root_dir/DESIGN_SYSTEM_VERSION"

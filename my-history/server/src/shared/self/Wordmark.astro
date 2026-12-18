@@ -1,10 +1,17 @@
 ---
 /** SELF's Wordmark: hazylua:// and the app's name, linking to the app's start. */
-type Props = { href: string; name: string };
-const { href, name } = Astro.props;
+type Props = { href: string; name: string; held?: string; label?: string };
+const { href, name, held, label } = Astro.props;
 ---
 
-<a data-scope="wordmark" data-part="container" data-size="title" href={href}>
+<a
+  data-scope="wordmark"
+  data-part="container"
+  data-size="title"
+  data-held={held}
+  href={href}
+  aria-label={label}
+>
   <span data-scope="wordmark" data-part="hazy" dir="ltr">
     hazy
   </span>
