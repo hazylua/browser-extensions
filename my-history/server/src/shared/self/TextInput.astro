@@ -1,0 +1,25 @@
+---
+/** A SELF Text control around a native input, which carries the value part. */
+import type { HTMLAttributes } from "astro/types";
+
+import Icon from "./Icon.astro";
+
+type Props = {
+  content?: "text" | "technical";
+  /** "search" draws the magnifier before the value. */
+  kind?: "search";
+  held?: string;
+} & HTMLAttributes<"input">;
+const { content, kind, held = "field.control", ...input } = Astro.props;
+---
+
+<div
+  data-scope="text-control"
+  data-part="container"
+  data-content={content}
+  data-kind={kind}
+  data-held={held}
+>
+  {kind === "search" ? <Icon scope="text-control" name="icon" glyph="search" /> : null}
+  <input data-scope="text-control" data-part="value" {...input} />
+</div>

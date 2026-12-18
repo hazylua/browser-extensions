@@ -1,0 +1,26 @@
+---
+/**
+ * A SELF Tab bar item: a link to one place, or, with `opens`, a button that opens the popover
+ * with that id (the workbench frame's More opens the sidebar as a drawer).
+ */
+import type { Glyph } from "../icons";
+import Icon from "./Icon.astro";
+
+type Props = { href?: string; opens?: string; icon: Glyph; current?: boolean };
+const { href, opens, icon, current = false } = Astro.props;
+const Element = href === undefined ? "button" : "a";
+---
+
+<Element
+  data-scope="tab-bar-item"
+  data-part="container"
+  href={href}
+  type={href === undefined ? "button" : undefined}
+  popovertarget={opens}
+  aria-current={current ? "page" : undefined}
+>
+  <Icon scope="tab-bar-item" name="icon" glyph={icon} />
+  <span data-scope="tab-bar-item" data-part="label">
+    <slot />
+  </span>
+</Element>

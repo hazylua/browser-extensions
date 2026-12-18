@@ -1,0 +1,41 @@
+---
+/** A SELF Notice: a message in a tone, announced as an alert for failures and as a status otherwise. */
+import type { Glyph } from "../icons";
+import Icon from "./Icon.astro";
+
+type Tone = "neutral" | "accent" | "success" | "warning" | "danger";
+type Props = { tone?: Tone; kind?: "failure"; title?: string | undefined; id?: string };
+
+const GLYPH: Record<Tone, Glyph> = {
+  neutral: "info",
+  accent: "info",
+  success: "circle-check",
+  warning: "triangle-alert",
+  danger: "circle-alert",
+};
+const { kind, title, id } = Astro.props;
+const tone = Astro.props.tone ?? (kind === "failure" ? "danger" : "neutral");
+---
+
+<div
+  data-scope="notice"
+  data-part="container"
+  data-tone={tone}
+  data-kind={kind}
+  role={kind === "failure" ? "alert" : "status"}
+  id={id}
+>
+  <Icon scope="notice" name="icon" glyph={GLYPH[tone]} />
+  <div data-scope="notice" data-part="body">
+    {title === undefined ? null : (
+      <div data-scope="notice" data-part="head">
+        <span data-scope="notice" data-part="title">
+          {title}
+        </span>
+      </div>
+    )}
+    <span data-scope="notice" data-part="message">
+      <slot />
+    </span>
+  </div>
+</div>

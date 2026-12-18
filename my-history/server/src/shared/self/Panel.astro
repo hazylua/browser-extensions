@@ -1,0 +1,46 @@
+---
+/** A SELF Panel: a titled region, as a section with a real heading. */
+type Props = {
+  title: string;
+  /** The id of the title, which names the region. */
+  titleId: string;
+  description?: string | undefined;
+  level?: 1 | 2 | 3;
+  /** "flush" for a body that holds a table, which the panel frames. */
+  body?: "padded" | "flush";
+  class?: string;
+};
+const { title, titleId, description, level = 2, body, class: className } = Astro.props;
+const Heading = level === 1 ? "h1" : level === 2 ? "h2" : "h3";
+---
+
+<section
+  data-scope="panel"
+  data-part="container"
+  data-body={body}
+  aria-labelledby={titleId}
+  class={className}
+>
+  <div data-scope="panel" data-part="head">
+    <div data-scope="panel" data-part="heading">
+      <Heading data-scope="panel" data-part="title" id={titleId}>
+        {title}
+      </Heading>
+      {description === undefined ? null : (
+        <p data-scope="panel" data-part="description">
+          {description}
+        </p>
+      )}
+    </div>
+    {Astro.slots.has("actions") ? (
+      <div data-scope="panel" data-part="actions">
+        <slot name="actions" />
+      </div>
+    ) : null}
+  </div>
+  <div data-scope="panel" data-part="body">
+    <div data-scope="panel" data-part="content">
+      <slot />
+    </div>
+  </div>
+</section>

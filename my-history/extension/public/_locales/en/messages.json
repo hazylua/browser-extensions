@@ -1,0 +1,86 @@
+{
+  "extensionName": {
+    "message": "myHistory"
+  },
+  "extensionDescription": {
+    "message": "Logs every page you visit to a server you choose, with the time, browser and account."
+  },
+  "optionsTitle": {
+    "message": "myHistory settings"
+  },
+  "optionsIntro": {
+    "message": "Every page you open in this browser is sent to the server below. Get a key from the server's Keys page and paste it here."
+  },
+  "serverLabel": {
+    "message": "Server"
+  },
+  "serverHint": {
+    "message": "The address of the log, without /api."
+  },
+  "keyLabel": {
+    "message": "Key"
+  },
+  "keyHint": {
+    "message": "Issued once per browser. Revoke it on the server to stop this browser."
+  },
+  "accountLabel": {
+    "message": "Account"
+  },
+  "accountHintChrome": {
+    "message": "Leave empty to use the Google account signed in to this profile."
+  },
+  "accountHintFirefox": {
+    "message": "Firefox doesn't tell extensions which account is signed in, so name it here."
+  },
+  "saveButton": {
+    "message": "Save and send"
+  },
+  "statusHeading": {
+    "message": "This browser"
+  },
+  "statusBrowser": {
+    "message": "Browser"
+  },
+  "statusDevice": {
+    "message": "Device ID"
+  },
+  "statusQueued": {
+    "message": "Waiting to send"
+  },
+  "statusLastSent": {
+    "message": "Last sent"
+  },
+  "statusNever": {
+    "message": "Never"
+  },
+  "errorServerInvalid": {
+    "message": "Enter the server's full address, starting with https://."
+  },
+  "errorServerInsecure": {
+    "message": "Use https. Plain http is only allowed for localhost."
+  },
+  "errorPermission": {
+    "message": "The extension needs permission to reach that server. Save again and allow it."
+  },
+  "resultSaved": {
+    "message": "Saved."
+  },
+  "resultSent": {
+    "message": "The server accepted the key."
+  },
+  "resultRefused": {
+    "message": "The server refused the key. Check it, or issue a new one."
+  },
+  "resultRejected": {
+    "message": "The server couldn't read what was sent. Update the extension or the server."
+  },
+  "resultRetry": {
+    "message": "Saved, but the server couldn't be reached. Visits wait here and are sent when it answers."
+  },
+  "resultNoKey": {
+    "message": "Saved. Nothing is sent until a key is set."
+  },
+  "statusLastResult": {
+    "message": "Last answer from the server"
+  }
+}

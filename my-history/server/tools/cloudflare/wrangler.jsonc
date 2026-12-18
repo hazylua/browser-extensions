@@ -1,0 +1,22 @@
+// The Worker that serves hazylua.dev/logs/browsing/. The gateway Worker forwards /logs/ to it
+// through a service binding, so it has no route or address of its own. Astro's build points
+// `main` and the static assets at its own output.
+{
+  "name": "hazylua-logs",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": true } },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hazylua-logs",
+      // From `wrangler d1 create hazylua-logs`. Not a secret: it only names the database inside
+      // the account, and the deploy token is what grants access.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "../../drizzle",
+    },
+  ],
+}

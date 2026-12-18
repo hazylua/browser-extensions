@@ -1,0 +1,26 @@
+---
+/** A SELF Text control of the select kind around a native select; the options are the slot. */
+import type { HTMLAttributes } from "astro/types";
+
+import Icon from "./Icon.astro";
+
+type Props = {
+  held?: string;
+  /** "hug" fits a short choice instead of filling the row. */
+  width?: "hug";
+} & HTMLAttributes<"select">;
+const { held = "field.control", width, ...select } = Astro.props;
+---
+
+<div
+  data-scope="text-control"
+  data-part="container"
+  data-kind="select"
+  data-width={width}
+  data-held={held}
+>
+  <select data-scope="text-control" data-part="value" {...select}>
+    <slot />
+  </select>
+  <Icon scope="text-control" name="chevron" glyph="chevron-down" />
+</div>

@@ -1,0 +1,40 @@
+# Checks myHistory's extension and server on every pull request and push to main that touches
+# them: types, lint, bucket boundaries, format and tests, then both extension builds and
+# Mozilla's linter on the Firefox one.
+name: myHistory checks
+
+on:
+  pull_request:
+    paths: ["my-history/**", ".github/workflows/my-history-*.yml"]
+  push:
+    branches: [main]
+    paths: ["my-history/**", ".github/workflows/my-history-*.yml"]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: my-history
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: my-history/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm verify
+        env:
+          WRANGLER_SEND_METRICS: "false"
+          ASTRO_TELEMETRY_DISABLED: "1"
+      - run: pnpm --filter my-history-extension build
+      - run: pnpm --filter my-history-extension build:firefox
+      - run: pnpm dlx web-ext@10 lint --self-hosted -s extension/.output/firefox-mv3
