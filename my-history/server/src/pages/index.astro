@@ -6,9 +6,9 @@ import { appUrl } from "../shared/app-url";
 import Button from "../shared/self/Button.astro";
 import EmptyState from "../shared/self/EmptyState.astro";
 import FilterChip from "../shared/self/FilterChip.astro";
+import MenuSelect from "../shared/self/MenuSelect.astro";
 import Pagination from "../shared/self/Pagination.astro";
 import Panel from "../shared/self/Panel.astro";
-import Select from "../shared/self/Select.astro";
 import Table from "../shared/self/Table.astro";
 import TableCell from "../shared/self/TableCell.astro";
 import TableRow from "../shared/self/TableRow.astro";
@@ -107,51 +107,66 @@ const columns = [
       name={t("visits.columnAddress")}
       columns={columns}
       frame="in-panel"
+      nameFit="truncate"
       labelledby="visits-heading"
     >
       <div data-scope="table-toolbar" data-part="container" role="group" slot="toolbar">
         <div data-scope="table-toolbar" data-part="main">
-          <form data-scope="table-toolbar" data-part="start" method="get" action={appUrl("/")}>
-            <TextInput
-              kind="search"
-              held="table-toolbar.search"
-              name="q"
-              type="search"
-              value={filter.search ?? ""}
-              maxlength={200}
-              placeholder={t("visits.searchPlaceholder")}
-              aria-label={t("visits.searchLabel")}
+          <div data-scope="table-toolbar" data-part="start">
+            <form class="toolbar-search" method="get" action={appUrl("/")} role="search">
+              <TextInput
+                kind="search"
+                held="table-toolbar.search"
+                name="q"
+                type="search"
+                value={filter.search ?? ""}
+                maxlength={200}
+                placeholder={t("visits.searchPlaceholder")}
+                aria-label={t("visits.searchLabel")}
+              />
+              {filter.account === undefined ? null : (
+                <input type="hidden" name="account" value={filter.account} />
+              )}
+              {filter.deviceId === undefined ? null : (
+                <input type="hidden" name="device" value={filter.deviceId} />
+              )}
+              <Button type="submit" variant="secondary">
+                {t("visits.searchButton")}
+              </Button>
+            </form>
+            <MenuSelect
+              held="table-toolbar.filter"
+              label={t("visits.account")}
+              options={[
+                {
+                  label: t("visits.anyAccount"),
+                  href: logUrl({ account: "" }),
+                  chosen: filter.account === undefined,
+                },
+                ...options.accounts.map((account) => ({
+                  label: account,
+                  href: logUrl({ account }),
+                  chosen: account === filter.account,
+                })),
+              ]}
             />
-            <Select
-              name="account"
-              width="hug"
+            <MenuSelect
               held="table-toolbar.filter"
-              aria-label={t("visits.account")}
-            >
-              <option value="">{t("visits.anyAccount")}</option>
-              {options.accounts.map((account) => (
-                <option value={account} selected={account === filter.account}>
-                  {account}
-                </option>
-              ))}
-            </Select>
-            <Select
-              name="device"
-              width="hug"
-              held="table-toolbar.filter"
-              aria-label={t("visits.device")}
-            >
-              <option value="">{t("visits.anyDevice")}</option>
-              {options.devices.map((option) => (
-                <option value={option.deviceId} selected={option.deviceId === filter.deviceId}>
-                  {`${option.browser} · ${option.deviceId.slice(0, 8)}`}
-                </option>
-              ))}
-            </Select>
-            <Button type="submit" size="sm" variant="secondary">
-              {t("visits.filter")}
-            </Button>
-          </form>
+              label={t("visits.device")}
+              options={[
+                {
+                  label: t("visits.anyDevice"),
+                  href: logUrl({ device: "" }),
+                  chosen: filter.deviceId === undefined,
+                },
+                ...options.devices.map((option) => ({
+                  label: `${option.browser} · ${option.deviceId.slice(0, 8)}`,
+                  href: logUrl({ device: option.deviceId }),
+                  chosen: option.deviceId === filter.deviceId,
+                })),
+              ]}
+            />
+          </div>
           <div data-scope="table-toolbar" data-part="end">
             <span data-scope="table-toolbar" data-part="count">
               {t("visits.count", { count: visits.length })}

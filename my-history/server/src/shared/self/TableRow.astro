@@ -1,7 +1,8 @@
 ---
 /**
- * One row of a SELF Table: an empty lead, the name (with an optional detail line), then the
- * cells in the default slot and the row's actions in the `end` slot. `kind: "group"` draws a
+ * One row of a SELF Table: the lead (the `lead` slot, such as a Category tile), the name (with a
+ * detail line from `detail` or the `detail` slot), then the cells in the default slot and the
+ * row's actions in the `end` slot. `kind: "group"` draws a
  * group's heading band.
  */
 type Props = {
@@ -13,13 +14,23 @@ const { kind, detail } = Astro.props;
 ---
 
 <div data-scope="table" data-part="row" data-kind={kind} role="row">
-  <div data-scope="table" data-part="lead"></div>
+  <div data-scope="table" data-part="lead">
+    {Astro.slots.has("lead") ? (
+      <div data-scope="table" data-part="lead-mark">
+        <slot name="lead" />
+      </div>
+    ) : null}
+  </div>
   <div data-scope="table" data-part="name" role="rowheader">
     <div data-scope="table" data-part="name-stack">
       <span data-scope="table" data-part="name-text">
         <slot name="name" />
       </span>
-      {detail === undefined ? null : (
+      {Astro.slots.has("detail") ? (
+        <span data-scope="table" data-part="name-detail">
+          <slot name="detail" />
+        </span>
+      ) : detail === undefined ? null : (
         <span data-scope="table" data-part="name-detail">
           {detail}
         </span>

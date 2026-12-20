@@ -18,7 +18,8 @@ const PLACES = [
 
 /** Draws a page of the extension in SELF's workbench frame. */
 export function mountPage(options: {
-  current: "/history.html" | "/options.html";
+  /** The place to mark current; a page outside the places marks none. */
+  current?: "/history.html" | "/options.html";
   title: string;
   description?: Child;
   actions?: Child;

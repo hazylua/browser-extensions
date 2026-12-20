@@ -23,10 +23,23 @@ export const GLYPHS = {
     ],
     ["circle", { cx: "12", cy: "12", r: "3" }],
   ],
+  monitor: [
+    ["rect", { width: 20, height: 14, x: 2, y: 3, rx: 2 }],
+    ["line", { x1: 8, x2: 16, y1: 21, y2: 21 }],
+    ["line", { x1: 12, x2: 12, y1: 17, y2: 21 }],
+  ],
+  "trash-2": [
+    ["path", { d: "M10 11v6" }],
+    ["path", { d: "M14 11v6" }],
+    ["path", { d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" }],
+    ["path", { d: "M3 6h18" }],
+    ["path", { d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" }],
+  ],
   x: [
     ["path", { d: "M18 6 6 18" }],
     ["path", { d: "m6 6 12 12" }],
   ],
+  check: [["path", { d: "M20 6 9 17l-5-5" }]],
   "chevron-down": [["path", { d: "m6 9 6 6 6-6" }]],
   "circle-alert": [
     ["circle", { cx: 12, cy: 12, r: 10 }],

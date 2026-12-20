@@ -18,6 +18,7 @@ import {
   descriptionList,
   el,
   field,
+  link,
   noticeSlot,
   panel,
   setFieldError,
@@ -25,7 +26,6 @@ import {
   type Tone,
 } from "../../shared/self";
 import {
-  DEFAULT_SERVER_URL,
   originPattern,
   parseServerUrl,
   readDeviceId,
@@ -149,14 +149,19 @@ const server = textInput({
   name: "server",
   type: "url",
   required: true,
-  placeholder: DEFAULT_SERVER_URL,
+  placeholder: "https://example.com/logs",
   "aria-describedby": "server-hint",
 });
 const serverField = field(
   {
     for: "server",
     label: message("serverLabel"),
-    description: message("serverHint"),
+    description: el(
+      "span",
+      {},
+      `${message("serverHint")} `,
+      link(message("serverGuide"), browser.runtime.getURL("/guide.html"), true),
+    ),
     descriptionId: "server-hint",
   },
   server.container,
@@ -241,7 +246,7 @@ mountPage({
   content: [
     panel({ title: message("logHeading"), id: "log-heading" }, logForm),
     panel(
-      { title: message("syncHeading"), id: "sync-heading", description: message("syncIntro") },
+      { title: message("syncHeading"), id: "sync-heading" },
       el(
         "div",
         { class: "stack" },
@@ -336,9 +341,7 @@ browserForm.addEventListener("submit", (event) => {
 connectForm.addEventListener("submit", (event) => {
   event.preventDefault();
   syncResult.clear();
-  const parsed = parseServerUrl(
-    server.input.value === "" ? DEFAULT_SERVER_URL : server.input.value,
-  );
+  const parsed = parseServerUrl(server.input.value);
   if (!parsed.ok) {
     setFieldError(serverField, message(SERVER_ERRORS[parsed.error]));
     return;

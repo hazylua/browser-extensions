@@ -150,3 +150,137 @@ main :where(p) {
 [data-scope="table-toolbar"][data-part="end"] {
   flex: 1 0 auto;
 }
+
+/* A table whose names are addresses: the name column starts at 16rem and takes the room the other
+   columns leave, and a longer address ends in an ellipsis. SELF sizes the name column to its
+   content (minmax(min-content, 2fr)), so one long address pushed every other column out of view. */
+[data-scope="table"][data-part="container"][data-name-fit="truncate"]
+  > [data-scope="table"][data-part="grid"] {
+  grid-template-columns:
+    max-content minmax(16rem, 3fr) repeat(var(--columns-count, 3), minmax(max-content, 1fr))
+    max-content;
+}
+[data-name-fit="truncate"] [data-scope="table"]:is([data-part="name"], [data-part="name-stack"]) {
+  min-inline-size: 0;
+}
+[data-name-fit="truncate"]
+  [data-scope="table"]:is([data-part="name-stack"], [data-part="name-text"]) {
+  max-inline-size: 100%;
+  overflow: hidden;
+}
+
+/* A select's chevron lies over the native select: let a press on it reach the select. */
+[data-scope="text-control"][data-part="chevron"] {
+  pointer-events: none;
+}
+
+/* Guide text from Markdown (shared/markdown.ts). SELF Web has no prose styles yet, so the flow
+   here uses its type tokens: body text, title-size headings, mono code on the second surface. */
+.prose {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: var(--size-type-body);
+  line-height: var(--line-height-type-prose);
+}
+.prose :is(p, ul, ol, pre, table) {
+  margin: 0;
+}
+/* Text keeps a readable measure; code and tables take the panel's width. */
+.prose > :is(p, ul, ol, h3, h4) {
+  max-inline-size: 72ch;
+}
+.prose :is(h3, h4) {
+  margin-block: 12px 0;
+  font-size: var(--size-type-title);
+  line-height: var(--line-height-type-title);
+  font-weight: 600;
+}
+.prose h4 {
+  font-size: var(--size-type-body);
+}
+.prose :is(ul, ol) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-inline-start: 1.5em;
+}
+.prose :is(p, li) code,
+.prose td code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding-inline: 0.25em;
+  border-radius: 4px;
+  background-color: var(--color-surface-2);
+}
+.prose-code {
+  position: relative;
+}
+.prose-copy {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 6px;
+  background-color: var(--color-surface-2);
+}
+.prose pre {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  /* Room at the end for the copy button. */
+  padding: 12px 48px 12px 16px;
+  border-radius: 6px;
+  background-color: var(--color-surface-2);
+  font-family: var(--font-mono);
+  font-size: var(--size-type-small);
+  line-height: var(--line-height-type-small);
+}
+/* Code tokens take SELF's chart series, pulled toward the text color so they read as text
+   (series colors alone are made for marks, not for 4.5:1 type). */
+.prose pre [data-token] {
+  --token: var(--color-text);
+  color: color-mix(in oklab, var(--token), var(--color-text) 25%);
+}
+.prose pre [data-token="comment"] {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+.prose pre [data-token="keyword"] {
+  --token: var(--color-series-3);
+}
+.prose pre [data-token="string"] {
+  --token: var(--color-series-1);
+}
+.prose pre [data-token="property"] {
+  --token: var(--color-series-5);
+}
+.prose pre :is([data-token="number"], [data-token="boolean"]) {
+  --token: var(--color-series-2);
+}
+.prose pre :is([data-token="function"], [data-token="class-name"], [data-token="builtin"]) {
+  --token: var(--color-series-6);
+}
+.prose pre [data-token="regex"] {
+  --token: var(--color-series-4);
+}
+.prose pre :is([data-token="operator"], [data-token="punctuation"]) {
+  color: var(--color-text-muted);
+}
+.prose-table {
+  overflow-x: auto;
+}
+.prose table {
+  border-collapse: collapse;
+  font-size: var(--size-type-small);
+}
+.prose :is(th, td) {
+  padding: 8px 16px 8px 0;
+  border-block-end: 1px solid var(--color-border);
+  text-align: start;
+  vertical-align: top;
+}
+.prose td code {
+  white-space: nowrap;
+}
+.prose th {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}

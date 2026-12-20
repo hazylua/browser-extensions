@@ -54,6 +54,7 @@ const table = el(
   part("table", "container", {
     "data-frame": "in-panel",
     "data-end": "actions",
+    "data-name-fit": "truncate",
     role: "table",
     "aria-labelledby": "visits-heading",
     style: "--columns-count: 1",

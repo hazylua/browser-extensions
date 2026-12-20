@@ -33,7 +33,7 @@ Two limits in the settings keep it from growing without end: how many days to ke
 
 ## Sync to a backend
 
-A backend is any server that implements the [sync API](api/sync.md). In the extension's settings, enter its https address and press Connect:
+A backend is any server that implements the [sync API](api/sync.md); [api/backend-guide.md](api/backend-guide.md) is a short guide to building one, also shown in the extension. In the extension's settings, enter its https address and press Connect:
 
 1. The extension checks the address answers the sync API (`GET /api/v1`).
 2. It makes a key pair for this browser, with a private key the browser can't export. Then it registers the public key with the backend and shows a pairing code, such as `7F3K-Q2MD-9XAB`.

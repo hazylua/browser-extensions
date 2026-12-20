@@ -21,10 +21,13 @@
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
+    "@types/prismjs": "^1.26.6",
     "dependency-cruiser": "^18.9.1",
     "fake-indexeddb": "^6.2.9",
+    "marked": "^18.4.2",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
+    "prismjs": "^1.30.0",
     "typescript": "6.0.3",
     "vitest": "^5.1.2",
     "wxt": "^0.21.5"

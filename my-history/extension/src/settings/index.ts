@@ -1,5 +1,4 @@
 export {
-  DEFAULT_SERVER_URL,
   DEFAULT_SETTINGS,
   normalizeSettings,
   originPattern,

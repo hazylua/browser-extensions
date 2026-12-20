@@ -57,6 +57,7 @@ export function icon(scope: string, name: string, glyph: Glyph): SVGSVGElement {
   return svg;
 }
 
+/** SELF's Wordmark with only the scheme and the name: "://name". */
 export function wordmark(href: string, name: string, held?: string, label?: string) {
   return el(
     "a",
@@ -66,8 +67,6 @@ export function wordmark(href: string, name: string, held?: string, label?: stri
       href,
       "aria-label": label,
     }),
-    el("span", part("wordmark", "hazy", { dir: "ltr" }), "hazy"),
-    el("span", part("wordmark", "lua", { dir: "ltr" }), "lua"),
     el("span", part("wordmark", "scheme", { dir: "ltr" }), "://"),
     el("span", part("wordmark", "name", { dir: "ltr" }), name),
   );
@@ -153,9 +152,27 @@ export function panel(
   );
 }
 
+/**
+ * A SELF Link. One that leaves the extension shows the external glyph; it and any link marked
+ * `newTab` open in a new tab.
+ */
+export function link(label: Child, href: string, newTab = false) {
+  const external = /^https?:/.test(href);
+  return el(
+    "a",
+    part("link", "container", {
+      href,
+      target: external || newTab ? "_blank" : undefined,
+      rel: external || newTab ? "noopener noreferrer" : undefined,
+    }),
+    el("span", part("link", "label"), label),
+    external ? icon("link", "icon", "external-link") : null,
+  );
+}
+
 /** A SELF Field: a label above its control, an optional description and an error line. */
 export function field(
-  options: { for: string; label: string; description?: string; descriptionId?: string },
+  options: { for: string; label: string; description?: Child; descriptionId?: string },
   control: Node,
 ) {
   const error = el("span", part("field", "error", { id: `${options.for}-error` }));

@@ -1,0 +1,15 @@
+---
+/** A SELF Dot: a status's color and its word, such as "Syncing". */
+type Props = {
+  tone: "neutral" | "accent" | "success" | "warning" | "danger";
+  word: string;
+};
+const { tone, word } = Astro.props;
+---
+
+<div data-scope="dot" data-part="container" data-tone={tone}>
+  <div data-scope="dot" data-part="mark"></div>
+  <span data-scope="dot" data-part="label">
+    {word}
+  </span>
+</div>

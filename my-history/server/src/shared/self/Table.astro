@@ -10,22 +10,29 @@ type Props = {
   /** The headings of the value columns, in order; `end` aligns a column of numbers. */
   columns: readonly { label: string; align?: "start" | "end" }[];
   look?: "ledger" | "grid" | "desk";
+  /** "tile" when each row leads with a Category tile. */
+  lead?: "none" | "tile";
   /** "in-panel" inside a Panel's body, which frames it. */
   frame?: "framed" | "in-panel";
   /** "actions" when rows end with buttons. */
   end?: "none" | "actions";
   /** The id of the heading that names the table. */
   labelledby: string;
+  /** "truncate" lets a long name (an address) shrink and end in an ellipsis instead of widening
+   * its column until the other columns leave the view. */
+  nameFit?: "content" | "truncate";
 };
-const { name, columns, look, frame, end, labelledby } = Astro.props;
+const { name, columns, look, lead, frame, end, labelledby, nameFit } = Astro.props;
 ---
 
 <div
   data-scope="table"
   data-part="container"
   data-look={look}
+  data-lead={lead}
   data-frame={frame}
   data-end={end}
+  data-name-fit={nameFit}
   role="table"
   aria-labelledby={labelledby}
   style={`--columns-count: ${columns.length}`}
