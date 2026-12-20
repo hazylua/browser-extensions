@@ -1,6 +1,12 @@
 import { describe, expect, test } from "vitest";
 
-import { originPattern, parseServerUrl, visitsEndpoint } from "./rules";
+import {
+  accountShare,
+  DEFAULT_SETTINGS,
+  normalizeSettings,
+  originPattern,
+  parseServerUrl,
+} from "./rules";
 
 describe("parseServerUrl", () => {
   test.each([
@@ -30,8 +36,29 @@ test("originPattern covers the whole origin", () => {
   expect(originPattern("https://hazylua.dev/logs/browsing")).toBe("https://hazylua.dev/*");
 });
 
-test("visitsEndpoint sits under the server's path", () => {
-  expect(visitsEndpoint("https://hazylua.dev/logs/browsing")).toBe(
-    "https://hazylua.dev/logs/browsing/api/visits",
+describe("normalizeSettings", () => {
+  test("fills in defaults", () => {
+    expect(normalizeSettings(undefined)).toEqual(DEFAULT_SETTINGS);
+  });
+  test("keeps valid values and drops bad ones", () => {
+    expect(
+      normalizeSettings({
+        retention: { days: 30, maxVisits: 5 },
+        accountLabel: "me",
+        keepSentLocally: false,
+        followAccount: "yes" as unknown as boolean,
+      }),
+    ).toEqual({
+      retention: { days: 30, maxVisits: DEFAULT_SETTINGS.retention.maxVisits },
+      accountLabel: "me",
+      keepSentLocally: false,
+      followAccount: false,
+    });
+  });
+});
+
+test("accountShare leaves followAccount with the browser", () => {
+  expect(accountShare({ ...DEFAULT_SETTINGS, followAccount: true })).not.toHaveProperty(
+    "followAccount",
   );
 });

@@ -3,25 +3,96 @@
     "message": "myHistory"
   },
   "extensionDescription": {
-    "message": "Logs every page you visit to a server you choose, with the time, browser and account."
+    "message": "Keeps its own log of the pages you visit, apart from the browser's history, and can sync it to a backend you choose."
   },
   "optionsTitle": {
     "message": "myHistory settings"
   },
   "optionsIntro": {
-    "message": "Every page you open in this browser is sent to the server below. Get a key from the server's Keys page and paste it here."
+    "message": "myHistory keeps a log of every page you open in this browser, separate from the browser's own history. It stays on this computer unless you connect a backend below."
+  },
+  "openHistory": {
+    "message": "Open the log"
+  },
+  "logHeading": {
+    "message": "Log on this computer"
+  },
+  "daysLabel": {
+    "message": "Keep visits for (days)"
+  },
+  "daysHint": {
+    "message": "0 keeps visits whatever their age."
+  },
+  "maxVisitsLabel": {
+    "message": "Keep at most (visits)"
+  },
+  "maxVisitsHint": {
+    "message": "Between $MIN$ and $MAX$. 100,000 visits take about 20 MB. Past either limit the oldest visits are deleted, once an hour.",
+    "placeholders": {
+      "min": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "followAccountLabel": {
+    "message": "Use these settings in my other browsers"
+  },
+  "followAccountHint": {
+    "message": "Shares the limits, account name and local copy choice through your browser account (Firefox Sync or Chrome sync). The log itself is never put there."
+  },
+  "saveButton": {
+    "message": "Save"
+  },
+  "statusStored": {
+    "message": "Visits stored"
+  },
+  "statusSpace": {
+    "message": "Space used by the extension"
+  },
+  "statusUnknown": {
+    "message": "Unknown"
+  },
+  "syncHeading": {
+    "message": "Sync to a backend"
+  },
+  "syncIntro": {
+    "message": "A backend is a server that follows myHistory's sync API, such as the myHistory server. The extension sends visits only to the https address you enter here."
   },
   "serverLabel": {
-    "message": "Server"
+    "message": "Backend address"
   },
   "serverHint": {
-    "message": "The address of the log, without /api."
+    "message": "Leave empty for hazylua.dev's. Use your own to keep the log on your server."
   },
-  "keyLabel": {
-    "message": "Key"
+  "connectButton": {
+    "message": "Connect"
   },
-  "keyHint": {
-    "message": "Issued once per browser. Revoke it on the server to stop this browser."
+  "statusServer": {
+    "message": "Backend"
+  },
+  "statusPairing": {
+    "message": "State"
+  },
+  "pairingPending": {
+    "message": "Waiting for you to add this browser on the backend"
+  },
+  "pairingApproved": {
+    "message": "Syncing"
+  },
+  "pairingRevoked": {
+    "message": "Removed on the backend. Disconnect, then connect again to get a new code."
+  },
+  "codeIntro": {
+    "message": "Open the backend's Devices page and add this code. Visits start syncing within a minute."
+  },
+  "syncNowButton": {
+    "message": "Sync now"
+  },
+  "disconnectButton": {
+    "message": "Disconnect"
   },
   "accountLabel": {
     "message": "Account"
@@ -32,8 +103,11 @@
   "accountHintFirefox": {
     "message": "Firefox doesn't tell extensions which account is signed in, so name it here."
   },
-  "saveButton": {
-    "message": "Save and send"
+  "keepLocalLabel": {
+    "message": "Keep visits here after the backend has them"
+  },
+  "keepLocalHint": {
+    "message": "Turn off to move the log to the backend: each visit is deleted here once it is synced."
   },
   "statusHeading": {
     "message": "This browser"
@@ -45,42 +119,119 @@
     "message": "Device ID"
   },
   "statusQueued": {
-    "message": "Waiting to send"
+    "message": "Waiting to sync"
   },
   "statusLastSent": {
-    "message": "Last sent"
+    "message": "Last synced"
+  },
+  "statusLastResult": {
+    "message": "Last answer from the backend"
   },
   "statusNever": {
     "message": "Never"
   },
   "errorServerInvalid": {
-    "message": "Enter the server's full address, starting with https://."
+    "message": "Enter the backend's full address, starting with https://."
   },
   "errorServerInsecure": {
     "message": "Use https. Plain http is only allowed for localhost."
   },
   "errorPermission": {
-    "message": "The extension needs permission to reach that server. Save again and allow it."
+    "message": "The extension needs permission to reach that backend. Connect again and allow it."
+  },
+  "errorRetention": {
+    "message": "Enter whole numbers inside the limits shown."
+  },
+  "errorUnreachable": {
+    "message": "That address didn't answer. Check it and try again."
+  },
+  "errorNotBackend": {
+    "message": "That address isn't a myHistory backend: it has no sync API at /api/v1."
   },
   "resultSaved": {
     "message": "Saved."
   },
+  "resultConnecting": {
+    "message": "Connecting…"
+  },
   "resultSent": {
-    "message": "The server accepted the key."
+    "message": "The backend has this browser's visits."
+  },
+  "resultPending": {
+    "message": "Connected. Add the code below on the backend to start syncing."
   },
   "resultRefused": {
-    "message": "The server refused the key. Check it, or issue a new one."
+    "message": "The backend refused this browser. It may have been removed there."
   },
   "resultRejected": {
-    "message": "The server couldn't read what was sent. Update the extension or the server."
+    "message": "The backend couldn't read what was sent. Update the extension or the backend."
   },
   "resultRetry": {
-    "message": "Saved, but the server couldn't be reached. Visits wait here and are sent when it answers."
+    "message": "The backend couldn't be reached. Visits wait here and sync when it answers."
   },
-  "resultNoKey": {
-    "message": "Saved. Nothing is sent until a key is set."
+  "resultNothingToSend": {
+    "message": "Nothing to sync."
   },
-  "statusLastResult": {
-    "message": "Last answer from the server"
+  "resultDisconnected": {
+    "message": "Disconnected. The log here and the backend's copy both stay. Connecting again shows a new code."
+  },
+  "historyTitle": {
+    "message": "myHistory log"
+  },
+  "historySearch": {
+    "message": "Search addresses"
+  },
+  "historySearchButton": {
+    "message": "Search"
+  },
+  "historyTime": {
+    "message": "Time"
+  },
+  "historyAddress": {
+    "message": "Address"
+  },
+  "historyDelete": {
+    "message": "Delete"
+  },
+  "historyDeleteLabel": {
+    "message": "Delete the visit to $URL$",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyMore": {
+    "message": "Show older"
+  },
+  "historyEmpty": {
+    "message": "No visits stored."
+  },
+  "historyNoMatch": {
+    "message": "No visits match."
+  },
+  "historyExport": {
+    "message": "Export as JSON"
+  },
+  "historyClear": {
+    "message": "Delete everything"
+  },
+  "historyClearConfirm": {
+    "message": "Delete every visit stored here? A backend's copy stays."
+  },
+  "historyCleared": {
+    "message": "Every visit stored here was deleted."
+  },
+  "historyOffloaded": {
+    "message": "Visits a backend has are deleted here (see settings), so older ones are only on the backend."
+  },
+  "openSettings": {
+    "message": "Settings"
+  },
+  "cancelButton": {
+    "message": "Cancel"
+  },
+  "actionTitle": {
+    "message": "Open the myHistory log"
   }
 }

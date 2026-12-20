@@ -12,7 +12,8 @@ export type Visit = {
   deviceId: string;
   /** The address the batch came from, as Cloudflare saw it; null when unknown. */
   ip: string | null;
-  keyId: number;
+  /** The devices row whose key sent it. */
+  deviceRef: number;
   receivedAt: Date;
 };
 

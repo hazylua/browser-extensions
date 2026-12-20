@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "490c1476-52d0-4984-b528-5ff7a71232c5",
+  "id": "ceae9b4a-df7a-4881-8370-941cc873e92a",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "sessions": {
@@ -81,8 +81,8 @@
       "uniqueConstraints": {},
       "checkConstraints": {}
     },
-    "keys": {
-      "name": "keys",
+    "devices": {
+      "name": "devices",
       "columns": {
         "id": {
           "name": "id",
@@ -91,15 +91,64 @@
           "notNull": true,
           "autoincrement": true
         },
-        "label": {
-          "name": "label",
+        "key_id": {
+          "name": "key_id",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
         },
-        "hash": {
-          "name": "hash",
+        "public_key": {
+          "name": "public_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "label": {
+          "name": "label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "device_id": {
+          "name": "device_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "browser": {
+          "name": "browser",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "browser_version": {
+          "name": "browser_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "account": {
+          "name": "account",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
@@ -110,6 +159,13 @@
           "type": "integer",
           "primaryKey": false,
           "notNull": true,
+          "autoincrement": false
+        },
+        "approved_at": {
+          "name": "approved_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
           "autoincrement": false
         },
         "last_used_at": {
@@ -128,12 +184,27 @@
         }
       },
       "indexes": {
-        "keys_hash_unique": {
-          "name": "keys_hash_unique",
+        "devices_keyId_unique": {
+          "name": "devices_keyId_unique",
           "columns": [
-            "hash"
+            "key_id"
           ],
           "isUnique": true
+        },
+        "devices_code_unique": {
+          "name": "devices_code_unique",
+          "columns": [
+            "code"
+          ],
+          "isUnique": true
+        },
+        "devices_status_created_idx": {
+          "name": "devices_status_created_idx",
+          "columns": [
+            "status",
+            "created_at"
+          ],
+          "isUnique": false
         }
       },
       "foreignKeys": {},
@@ -207,8 +278,8 @@
           "notNull": false,
           "autoincrement": false
         },
-        "key_id": {
-          "name": "key_id",
+        "device_ref": {
+          "name": "device_ref",
           "type": "integer",
           "primaryKey": false,
           "notNull": true,
@@ -244,6 +315,15 @@
             "account"
           ],
           "isUnique": false
+        },
+        "visits_device_time_url_unique": {
+          "name": "visits_device_time_url_unique",
+          "columns": [
+            "device_ref",
+            "visited_at",
+            "url"
+          ],
+          "isUnique": true
         }
       },
       "foreignKeys": {},

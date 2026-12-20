@@ -36,7 +36,7 @@ export async function createTestDatabase(): Promise<{
 
 /** Empties every table, so each test starts from nothing. */
 export async function resetDatabase(db: Database): Promise<void> {
-  for (const table of ["visits", "keys", "sessions", "sign_in_attempts"]) {
+  for (const table of ["visits", "devices", "sessions", "sign_in_attempts"]) {
     await db.run(sql.raw(`DELETE FROM ${table}`));
   }
 }

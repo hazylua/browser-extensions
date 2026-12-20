@@ -4,7 +4,7 @@ import type { VisitBatch } from "./wire";
 /** A batch's visits as rows, each carrying the device and where the batch came from. */
 export function toNewVisits(
   batch: VisitBatch,
-  source: { keyId: number; ip: string | null; receivedAt: Date },
+  source: { deviceRef: number; ip: string | null; receivedAt: Date },
 ): NewVisit[] {
   return batch.visits.map((visit) => ({
     url: visit.url,
@@ -15,7 +15,7 @@ export function toNewVisits(
     account: batch.device.account,
     deviceId: batch.device.id,
     ip: source.ip,
-    keyId: source.keyId,
+    deviceRef: source.deviceRef,
     receivedAt: source.receivedAt,
   }));
 }

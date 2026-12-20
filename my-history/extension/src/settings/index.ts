@@ -1,9 +1,16 @@
 export {
   DEFAULT_SERVER_URL,
+  DEFAULT_SETTINGS,
+  normalizeSettings,
   originPattern,
   parseServerUrl,
-  visitsEndpoint,
   type ServerUrlError,
 } from "./rules";
-export { readDeviceId, readSettings, writeSettings } from "./store";
+export {
+  onAccountSettingsChanged,
+  pullAccountSettings,
+  readDeviceId,
+  readSettings,
+  writeSettings,
+} from "./store";
 export type { Settings } from "./types";

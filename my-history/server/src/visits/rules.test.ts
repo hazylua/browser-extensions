@@ -13,7 +13,7 @@ const batch: VisitBatch = {
 
 test("toNewVisits gives each visit the device and source", () => {
   const receivedAt = new Date("2026-12-18T00:00:00Z");
-  const rows = toNewVisits(batch, { keyId: 7, ip: "203.0.113.9", receivedAt });
+  const rows = toNewVisits(batch, { deviceRef: 7, ip: "203.0.113.9", receivedAt });
   expect(rows).toHaveLength(2);
   expect(rows[1]).toEqual({
     url: "https://example.com/b",
@@ -24,14 +24,14 @@ test("toNewVisits gives each visit the device and source", () => {
     account: null,
     deviceId: "dev-1",
     ip: "203.0.113.9",
-    keyId: 7,
+    deviceRef: 7,
     receivedAt,
   });
 });
 
 test("toNewVisits of an empty batch is empty", () => {
   expect(
-    toNewVisits({ ...batch, visits: [] }, { keyId: 1, ip: null, receivedAt: new Date() }),
+    toNewVisits({ ...batch, visits: [] }, { deviceRef: 1, ip: null, receivedAt: new Date() }),
   ).toEqual([]);
 });
 

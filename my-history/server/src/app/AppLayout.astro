@@ -23,16 +23,16 @@ type Props = {
   /** One line under the title. */
   description?: string | undefined;
   /** Path of the page inside the app, to mark its place as current. */
-  current?: "/" | "/keys";
+  current?: "/" | "/devices";
   /** False on the sign-in page, which shows the wordmark and the page alone. */
   navigation?: boolean;
 };
 
 const { title, description, current, navigation = true } = Astro.props;
 const fonts = [plexSans400, plexSans500, plexSans600, plexSerif400, lilex400, ubuntu500];
-const places: { href: "/" | "/keys"; label: string; icon: Glyph }[] = [
+const places: { href: "/" | "/devices"; label: string; icon: Glyph }[] = [
   { href: "/", label: t("app.nav.log"), icon: "history" },
-  { href: "/keys", label: t("app.nav.keys"), icon: "key-round" },
+  { href: "/devices", label: t("app.nav.devices"), icon: "key-round" },
 ];
 const name = t("app.name");
 ---

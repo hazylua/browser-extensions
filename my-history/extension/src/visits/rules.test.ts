@@ -1,7 +1,16 @@
 import { describe, expect, test } from "vitest";
 
-import { enqueue, isLoggableUrl, isNewVisit, toVisit } from "./rules";
-import type { Navigation, Visit } from "./types";
+import {
+  ageCutoff,
+  DEFAULT_RETENTION,
+  excessCount,
+  isLoggableUrl,
+  isNewVisit,
+  matchesSearch,
+  normalizeRetention,
+  toVisit,
+} from "./rules";
+import type { Navigation } from "./types";
 
 const load: Navigation = {
   tabId: 1,
@@ -56,18 +65,29 @@ test("toVisit keeps whole milliseconds and the time zone", () => {
   });
 });
 
-function visit(n: number): Visit {
-  return { url: `https://e.com/${n}`, visitedAt: n, timeZone: "UTC" };
-}
+describe("retention", () => {
+  const now = Date.UTC(2026, 11, 20);
+  test("age cutoff is that many days back", () => {
+    expect(ageCutoff(now, { days: 30, maxVisits: 1000 })).toBe(now - 30 * 86_400_000);
+  });
+  test("0 days keeps every age", () => {
+    expect(ageCutoff(now, { days: 0, maxVisits: 1000 })).toBeUndefined();
+  });
+  test("excess is what passes the count", () => {
+    expect(excessCount(1500, { days: 0, maxVisits: 1000 })).toBe(500);
+    expect(excessCount(10, { days: 0, maxVisits: 1000 })).toBe(0);
+  });
+  test("normalizeRetention replaces out-of-bounds values", () => {
+    expect(normalizeRetention({ days: -1, maxVisits: 2000 })).toEqual({
+      days: DEFAULT_RETENTION.days,
+      maxVisits: 2000,
+    });
+    expect(normalizeRetention({ days: 1.5 })).toEqual(DEFAULT_RETENTION);
+  });
+});
 
-describe("enqueue", () => {
-  test("appends in order", () => {
-    expect(enqueue([visit(1)], [visit(2), visit(3)])).toEqual([visit(1), visit(2), visit(3)]);
-  });
-  test("drops the oldest past the limit", () => {
-    expect(enqueue([visit(1), visit(2)], [visit(3)], 2)).toEqual([visit(2), visit(3)]);
-  });
-  test("leaves an empty queue empty", () => {
-    expect(enqueue([], [])).toEqual([]);
-  });
+test("matchesSearch ignores case and matches all on empty", () => {
+  expect(matchesSearch("https://Example.com/A", "example.com/a")).toBe(true);
+  expect(matchesSearch("https://example.com", "")).toBe(true);
+  expect(matchesSearch("https://example.com", "other")).toBe(false);
 });

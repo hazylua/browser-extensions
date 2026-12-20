@@ -1,31 +1,33 @@
-import { findLiveKey, markKeyUsed } from "../keys";
+import { markDeviceUsed, type Device } from "../devices";
 import type { Database } from "../shared/database";
-import { err, ok, type Result } from "../shared/result";
 import { toNewVisits } from "./rules";
 import { insertVisits } from "./store";
 import type { VisitBatch } from "./wire";
 
 export type RecordVisitsInput = {
-  /** The key from the request's Authorization header. */
-  keyText: string | undefined;
+  /** The approved device whose key signed the request. */
+  device: Device;
   batch: VisitBatch;
   ip: string | null;
   now: Date;
 };
 
 /**
- * Stores a batch sent with a live key, and notes when the key was last used, in one atomic D1
- * batch. Refuses the whole batch when the key is missing, unknown or revoked.
+ * Stores a batch from an approved device and notes when the device was last used, in one atomic
+ * D1 batch. Visits the device already sent are skipped. Returns how many were new.
  */
 export async function recordVisits(
   db: Database,
   input: RecordVisitsInput,
-): Promise<Result<{ stored: number }, "unknown_key">> {
-  const key = input.keyText === undefined ? undefined : await findLiveKey(db, input.keyText);
-  if (key === undefined) {
-    return err("unknown_key");
-  }
-  const rows = toNewVisits(input.batch, { keyId: key.id, ip: input.ip, receivedAt: input.now });
-  await db.batch([markKeyUsed(db, key.id, input.now), ...insertVisits(db, rows)]);
-  return ok({ stored: rows.length });
+): Promise<{ stored: number }> {
+  const rows = toNewVisits(input.batch, {
+    deviceRef: input.device.id,
+    ip: input.ip,
+    receivedAt: input.now,
+  });
+  const [, ...inserted] = await db.batch([
+    markDeviceUsed(db, input.device.id, input.batch.device, input.now),
+    ...insertVisits(db, rows),
+  ]);
+  return { stored: inserted.reduce((total, ids) => total + ids.length, 0) };
 }

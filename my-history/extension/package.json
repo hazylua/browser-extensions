@@ -1,6 +1,6 @@
 {
   "name": "my-history-extension",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -22,6 +22,7 @@
   "devDependencies": {
     "@types/node": "^22.20.7",
     "dependency-cruiser": "^18.9.1",
+    "fake-indexeddb": "^6.2.9",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
     "typescript": "6.0.3",

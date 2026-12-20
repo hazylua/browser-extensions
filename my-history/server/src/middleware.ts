@@ -6,12 +6,17 @@ import { authenticate } from "./auth";
 import { appPathOf, appUrl } from "./shared/app-url";
 
 /**
- * Paths that answer without a session. The visits endpoint checks its own key instead; signing
- * out works with an expired session too, so the stale cookie still gets cleared.
+ * Paths that answer without a session. Signing out works with an expired session too, so the
+ * stale cookie still gets cleared. The sync API (under /api/v1) checks request signatures instead.
  */
-const PUBLIC_PATHS = new Set(["/login", "/logout", "/api/visits"]);
+const PUBLIC_PATHS = new Set(["/login", "/logout"]);
+const SYNC_API = "/api/v1";
 
-/** The request's path inside the app, without a trailing slash, such as "/keys". */
+function isPublic(path: string): boolean {
+  return PUBLIC_PATHS.has(path) || path === SYNC_API || path.startsWith(`${SYNC_API}/`);
+}
+
+/** The request's path inside the app, without a trailing slash, such as "/devices". */
 function appPath(url: URL): string | undefined {
   const path = appPathOf(url.pathname);
   return path !== undefined && path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
@@ -20,7 +25,7 @@ function appPath(url: URL): string | undefined {
 /** Every page needs a session, except PUBLIC_PATHS. Without one, a page goes to sign-in and comes back. */
 const requireSession = defineMiddleware(async (context, next) => {
   const path = appPath(context.url);
-  if (path === undefined || PUBLIC_PATHS.has(path)) {
+  if (path === undefined || isPublic(path)) {
     return next();
   }
   const token = context.cookies.get(SESSION_COOKIE)?.value;

@@ -9,7 +9,7 @@ const VISIT_COLUMNS = 11;
 /** INSERT statements for the rows, sized for D1, for the caller to run in one batch. */
 export function insertVisits(db: Database, rows: readonly NewVisit[]) {
   return inStatementSizedChunks(rows, VISIT_COLUMNS).map((chunk) =>
-    db.insert(visits).values(chunk),
+    db.insert(visits).values(chunk).onConflictDoNothing().returning({ id: visits.id }),
   );
 }
 

@@ -1,6 +1,12 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from "vitest";
 
-import { issueKey, listKeys, revokeKey } from "../keys";
+import {
+  approveByCode,
+  createTestBrowserKey,
+  listDevices,
+  registerDevice,
+  type Device,
+} from "../devices";
 import type { Database } from "../shared/database";
 import { createTestDatabase, resetDatabase } from "../shared/test-database";
 import { recordVisits } from "./flows";
@@ -32,76 +38,84 @@ function batch(
   };
 }
 
+/** Registers a browser key and adds its code, as the extension and the owner would. */
+async function addDevice(): Promise<Device> {
+  const key = await createTestBrowserKey();
+  const registration = {
+    publicKey: key.publicKey,
+    device: { id: "device-a", browser: "Firefox", browserVersion: "146.0", account: null },
+  };
+  const signed = await key.sign(
+    { method: "POST", path: "/api/v1/devices", body: JSON.stringify(registration) },
+    now.getTime(),
+  );
+  await registerDevice(db, signed, registration, now);
+  const device = await approveByCode(db, key.code, null, now);
+  if (device === undefined) {
+    throw new Error("device wasn't added");
+  }
+  return device;
+}
+
 describe("recordVisits", () => {
-  test("stores a batch sent with a live key, with the address it came from", async () => {
-    const { key, text } = await issueKey(db, "Firefox", now);
-    const result = await recordVisits(db, {
-      keyText: text,
-      batch: batch(3),
-      ip: "203.0.113.4",
-      now,
-    });
-    expect(result).toEqual({ ok: true, value: { stored: 3 } });
+  test("stores a batch from a device, with the address it came from", async () => {
+    const device = await addDevice();
+    const result = await recordVisits(db, { device, batch: batch(3), ip: "203.0.113.4", now });
+    expect(result).toEqual({ stored: 3 });
     const stored = await listVisits(db, {}, 10);
     expect(stored).toHaveLength(3);
     expect(stored[0]).toMatchObject({
       url: "https://example.com/2?q=100%_off",
-      keyId: key.id,
+      deviceRef: device.id,
       ip: "203.0.113.4",
       deviceId: "device-a",
       account: "me@example.com",
       receivedAt: now,
     });
-    expect((await listKeys(db))[0]?.lastUsedAt).toEqual(now);
-  });
-
-  test("stores a batch larger than one D1 statement holds", async () => {
-    const { text } = await issueKey(db, "Chrome", now);
-    await recordVisits(db, { keyText: text, batch: batch(500), ip: null, now });
-    expect(await countVisits(db)).toBe(500);
-  });
-
-  test("accepts an empty batch, which checks the key", async () => {
-    const { text } = await issueKey(db, "Chrome", now);
-    expect(await recordVisits(db, { keyText: text, batch: batch(0), ip: null, now })).toEqual({
-      ok: true,
-      value: { stored: 0 },
+    expect((await listDevices(db))[0]).toMatchObject({
+      lastUsedAt: now,
+      account: "me@example.com",
     });
   });
 
-  test.each([undefined, "", "mh_unknown", `mh_${"a".repeat(43)}`])(
-    "refuses key %j",
-    async (keyText) => {
-      await issueKey(db, "Chrome", now);
-      const result = await recordVisits(db, { keyText, batch: batch(1), ip: null, now });
-      expect(result).toEqual({ ok: false, error: "unknown_key" });
-      expect(await countVisits(db)).toBe(0);
-    },
-  );
+  test("stores a batch larger than one D1 statement holds", async () => {
+    const device = await addDevice();
+    await recordVisits(db, { device, batch: batch(500), ip: null, now });
+    expect(await countVisits(db)).toBe(500);
+  });
 
-  test("refuses a revoked key, keeping what it sent before", async () => {
-    const { key, text } = await issueKey(db, "Chrome", now);
-    await recordVisits(db, { keyText: text, batch: batch(2), ip: null, now });
-    expect(await revokeKey(db, key.id, now)).toBe(true);
-    expect(await revokeKey(db, key.id, now)).toBe(false);
-    const result = await recordVisits(db, { keyText: text, batch: batch(1), ip: null, now });
-    expect(result.ok).toBe(false);
-    expect(await countVisits(db)).toBe(2);
+  test("stores a retried batch once", async () => {
+    const device = await addDevice();
+    const first = batch(3);
+    expect(await recordVisits(db, { device, batch: first, ip: null, now })).toEqual({
+      stored: 3,
+    });
+    const retried = { ...first, visits: [...first.visits, ...batch(1).visits] };
+    expect(await recordVisits(db, { device, batch: retried, ip: null, now })).toEqual({
+      stored: 1,
+    });
+    expect(await countVisits(db)).toBe(4);
+  });
+
+  test("accepts an empty batch", async () => {
+    const device = await addDevice();
+    expect(await recordVisits(db, { device, batch: batch(0), ip: null, now })).toEqual({
+      stored: 0,
+    });
   });
 });
 
 describe("listVisits", () => {
   beforeEach(async () => {
-    const { text } = await issueKey(db, "Firefox", now);
+    const device = await addDevice();
     await recordVisits(db, {
-      keyText: text,
+      device,
       batch: batch(5, "device-a", "me@example.com"),
       ip: null,
       now,
     });
-    await recordVisits(db, { keyText: text, batch: batch(2, "device-b", null), ip: null, now });
+    await recordVisits(db, { device, batch: batch(2, "device-b", null), ip: null, now });
   });
-
   test("lists newest first and pages by id", async () => {
     const first = await listVisits(db, {}, 4);
     const second = await listVisits(db, { beforeId: first.at(-1)?.id }, 4);
