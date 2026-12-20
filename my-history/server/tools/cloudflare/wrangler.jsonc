@@ -15,7 +15,7 @@
       "database_name": "hazylua-logs",
       // From `wrangler d1 create hazylua-logs`. Not a secret: it only names the database inside
       // the account, and the deploy token is what grants access.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "25f15468-2f78-4d3c-b65d-337ccc4fa461",
       "migrations_dir": "../../drizzle",
     },
   ],
