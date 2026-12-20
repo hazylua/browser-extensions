@@ -16,6 +16,8 @@ export default defineConfig({
       "package.json",
       "pnpm-lock.yaml",
       "pnpm-workspace.yaml",
+      "DESIGN_SYSTEM_VERSION",
+      "vendor/**",
       "extension/**",
     ],
     excludeSources: ["server/**", "extension/.output/**", "extension/.wxt/**"],

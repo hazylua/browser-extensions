@@ -4,6 +4,7 @@ import {
   ageCutoff,
   DEFAULT_RETENTION,
   excessCount,
+  groupByDay,
   isLoggableUrl,
   isNewVisit,
   matchesSearch,
@@ -90,4 +91,17 @@ test("matchesSearch ignores case and matches all on empty", () => {
   expect(matchesSearch("https://Example.com/A", "example.com/a")).toBe(true);
   expect(matchesSearch("https://example.com", "")).toBe(true);
   expect(matchesSearch("https://example.com", "other")).toBe(false);
+});
+
+function at(iso: string, timeZone: string) {
+  return { visitedAt: Date.parse(iso), timeZone };
+}
+
+test("groupByDay groups consecutive visits by their own local day", () => {
+  const groups = groupByDay([
+    at("2026-12-20T02:00:00Z", "America/Sao_Paulo"),
+    at("2026-12-19T23:00:00Z", "America/Sao_Paulo"),
+    at("2026-12-19T12:00:00Z", "Nowhere/Unknown"),
+  ]);
+  expect(groups.map((group) => [group.day, group.visits.length])).toEqual([["2026-12-19", 3]]);
 });

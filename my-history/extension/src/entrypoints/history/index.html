@@ -1,48 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="system" data-density="compact">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title data-message="historyTitle">myHistory log</title>
-    <link rel="stylesheet" href="../../shared/page.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>myHistory</title>
   </head>
   <body>
-    <main>
-      <h1 data-message="historyTitle"></h1>
-      <p><a href="/options.html" data-message="openSettings"></a></p>
-      <div class="toolbar">
-        <form id="search-form" role="search">
-          <label for="search" data-message="historySearch"></label><br />
-          <input id="search" name="search" type="search" size="32" />
-          <button type="submit" data-message="historySearchButton"></button>
-        </form>
-        <button id="export" type="button" data-message="historyExport"></button>
-        <button id="clear" type="button" data-message="historyClear"></button>
-      </div>
-      <p id="offloaded" hidden><small data-message="historyOffloaded"></small></p>
-      <p id="notice" role="status"></p>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col" data-message="historyTime"></th>
-            <th scope="col" data-message="historyAddress"></th>
-            <th scope="col"><span class="visually-hidden" data-message="historyDelete"></span></th>
-          </tr>
-        </thead>
-        <tbody id="rows"></tbody>
-      </table>
-      <p id="empty" hidden></p>
-      <p><button id="more" type="button" data-message="historyMore" hidden></button></p>
-      <dialog id="clear-dialog">
-        <form method="dialog">
-          <p data-message="historyClearConfirm"></p>
-          <p>
-            <button value="confirm" data-message="historyClear"></button>
-            <button value="cancel" autofocus data-message="cancelButton"></button>
-          </p>
-        </form>
-      </dialog>
-    </main>
     <script type="module" src="./main.ts"></script>
   </body>
 </html>

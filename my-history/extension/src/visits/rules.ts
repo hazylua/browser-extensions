@@ -72,3 +72,38 @@ export function excessCount(count: number, retention: Retention): number {
 export function matchesSearch(url: string, search: string | undefined): boolean {
   return search === undefined || search === "" || url.toLowerCase().includes(search.toLowerCase());
 }
+
+/** A visit's calendar day in its own time zone, as YYYY-MM-DD. Unknown zones count as UTC. */
+export function localDay(visit: Pick<Visit, "visitedAt" | "timeZone">): string {
+  const format = (timeZone: string) =>
+    // en-CA writes dates as YYYY-MM-DD.
+    new Intl.DateTimeFormat("en-CA", { timeZone, dateStyle: "short" }).format(visit.visitedAt);
+  try {
+    return format(visit.timeZone);
+  } catch {
+    return format("UTC");
+  }
+}
+
+export type DayGroup<T> = { day: string; visits: T[] };
+
+/**
+ * Consecutive visits grouped by their local day, keeping the list's order. A day that appears
+ * twice apart (visits from two time zones interleaving around midnight) makes two groups, so the
+ * list is never reordered.
+ */
+export function groupByDay<T extends Pick<Visit, "visitedAt" | "timeZone">>(
+  visits: readonly T[],
+): DayGroup<T>[] {
+  const groups: DayGroup<T>[] = [];
+  for (const visit of visits) {
+    const day = localDay(visit);
+    const last = groups.at(-1);
+    if (last?.day === day) {
+      last.visits.push(visit);
+    } else {
+      groups.push({ day, visits: [visit] });
+    }
+  }
+  return groups;
+}

@@ -1,12 +1,13 @@
 #!/bin/sh
 # Copies SELF Web, the stylesheets and fonts SELF's designs repository writes for HTML, into
-# vendor/self-web/ and records the SELF version followed in DESIGN_SYSTEM_VERSION.
+# vendor/self-web/ and records the SELF version followed in DESIGN_SYSTEM_VERSION. The server and
+# the extension's pages both draw with this one copy.
 #
 #   scripts/update-self-web.sh <path to a designs checkout>
 #
 # Check out the release tag first (git -C ../designs checkout v30.0.0), then read SELF's
 # CHANGELOG.md from the version in DESIGN_SYSTEM_VERSION on and apply what changed to the
-# components in src/shared/self/ before committing.
+# components in server/src/shared/self/ and extension/src/shared/self.ts before committing.
 #
 # SELF Web is not MIT: it keeps the designs repository's licenses (PolyForm Noncommercial for
 # code, CC BY-NC for content), copied in beside it, and the fonts keep theirs.

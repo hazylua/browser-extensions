@@ -6,16 +6,16 @@ import NavItem from "../shared/self/NavItem.astro";
 import TabBarItem from "../shared/self/TabBarItem.astro";
 import Wordmark from "../shared/self/Wordmark.astro";
 import { t } from "./i18n";
-import "../../vendor/self-web/self-web.css";
+import "../../../vendor/self-web/self-web.css";
 import "./app.css";
 // The faces the app draws, preloaded so a cold visit paints in SELF's faces at once: SELF Web's
 // fonts are font-display optional, which keeps the fallback for the visit when a face is late.
-import plexSans400 from "../../vendor/self-web/fonts/ibm-plex-sans-latin-400-normal.woff2?url";
-import plexSans500 from "../../vendor/self-web/fonts/ibm-plex-sans-latin-500-normal.woff2?url";
-import plexSans600 from "../../vendor/self-web/fonts/ibm-plex-sans-latin-600-normal.woff2?url";
-import plexSerif400 from "../../vendor/self-web/fonts/ibm-plex-serif-latin-400-normal.woff2?url";
-import lilex400 from "../../vendor/self-web/fonts/lilex-latin-400-normal.woff2?url";
-import ubuntu500 from "../../vendor/self-web/fonts/ubuntu-latin-500-normal.woff2?url";
+import plexSans400 from "../../../vendor/self-web/fonts/ibm-plex-sans-latin-400-normal.woff2?url";
+import plexSans500 from "../../../vendor/self-web/fonts/ibm-plex-sans-latin-500-normal.woff2?url";
+import plexSans600 from "../../../vendor/self-web/fonts/ibm-plex-sans-latin-600-normal.woff2?url";
+import plexSerif400 from "../../../vendor/self-web/fonts/ibm-plex-serif-latin-400-normal.woff2?url";
+import lilex400 from "../../../vendor/self-web/fonts/lilex-latin-400-normal.woff2?url";
+import ubuntu500 from "../../../vendor/self-web/fonts/ubuntu-latin-500-normal.woff2?url";
 
 type Props = {
   /** The screen's title: the tab's name and, signed in, the page's one h1. */

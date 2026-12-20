@@ -1,6 +1,8 @@
 export { importLegacyQueue, pruneVisits } from "./flows";
 export {
   DEFAULT_RETENTION,
+  groupByDay,
+  type DayGroup,
   isLoggableUrl,
   isNewVisit,
   normalizeRetention,

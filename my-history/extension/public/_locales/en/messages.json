@@ -6,13 +6,10 @@
     "message": "Keeps its own log of the pages you visit, apart from the browser's history, and can sync it to a backend you choose."
   },
   "optionsTitle": {
-    "message": "myHistory settings"
+    "message": "Settings"
   },
   "optionsIntro": {
-    "message": "myHistory keeps a log of every page you open in this browser, separate from the browser's own history. It stays on this computer unless you connect a backend below."
-  },
-  "openHistory": {
-    "message": "Open the log"
+    "message": "myHistory keeps a log of every page you open in this browser, separate from the browser's own history. It stays on this computer unless you connect a backend."
   },
   "logHeading": {
     "message": "Log on this computer"
@@ -176,7 +173,7 @@
     "message": "Disconnected. The log here and the backend's copy both stay. Connecting again shows a new code."
   },
   "historyTitle": {
-    "message": "myHistory log"
+    "message": "Log"
   },
   "historySearch": {
     "message": "Search addresses"
@@ -217,7 +214,7 @@
     "message": "Delete everything"
   },
   "historyClearConfirm": {
-    "message": "Delete every visit stored here? A backend's copy stays."
+    "message": "Every visit stored on this computer is deleted. A backend's copy stays."
   },
   "historyCleared": {
     "message": "Every visit stored here was deleted."
@@ -225,13 +222,68 @@
   "historyOffloaded": {
     "message": "Visits a backend has are deleted here (see settings), so older ones are only on the backend."
   },
-  "openSettings": {
-    "message": "Settings"
-  },
   "cancelButton": {
     "message": "Cancel"
   },
   "actionTitle": {
     "message": "Open the myHistory log"
+  },
+  "wordmarkName": {
+    "message": "history"
+  },
+  "framePlaces": {
+    "message": "Places"
+  },
+  "frameClose": {
+    "message": "Close"
+  },
+  "frameMore": {
+    "message": "More"
+  },
+  "frameHome": {
+    "message": "Log, home"
+  },
+  "navLog": {
+    "message": "Log"
+  },
+  "navSettings": {
+    "message": "Settings"
+  },
+  "historyDescription": {
+    "message": "$COUNT$ visits stored on this computer.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyTableTitle": {
+    "message": "Visits"
+  },
+  "historyShown": {
+    "message": "$COUNT$ shown",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNewestFirst": {
+    "message": "Newest first"
+  },
+  "historyMatches": {
+    "message": "Visits whose address matches, newest first"
+  },
+  "historyEmptyMessage": {
+    "message": "Pages you open in this browser show up here."
+  },
+  "historyNoMatchMessage": {
+    "message": "Change or clear the search."
+  },
+  "historyClearTitle": {
+    "message": "Delete every visit?"
+  },
+  "statusNotConnected": {
+    "message": "Not connected"
   }
 }
