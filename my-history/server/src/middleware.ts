@@ -3,7 +3,7 @@ import { defineMiddleware, sequence } from "astro:middleware";
 import { database } from "./app/database";
 import { clearSessionCookie, SESSION_COOKIE, setSessionCookie } from "./app/session";
 import { authenticate } from "./auth";
-import { appPathOf, appUrl } from "./shared/app-url";
+import { appPathOf, appUrl, isAboveApp } from "./shared/app-url";
 
 /**
  * Paths that answer without a session. Signing out works with an expired session too, so the
@@ -25,6 +25,11 @@ function appPath(url: URL): string | undefined {
 /** Every page needs a session, except PUBLIC_PATHS. Without one, a page goes to sign-in and comes back. */
 const requireSession = defineMiddleware(async (context, next) => {
   const path = appPath(context.url);
+  // The gateway forwards everything under /logs/ here, and the app sits a level down: send a
+  // trimmed address to the app instead of a 404.
+  if (path === undefined && isAboveApp(context.url.pathname)) {
+    return context.redirect(appUrl("/"), 302);
+  }
   if (path === undefined || isPublic(path)) {
     return next();
   }

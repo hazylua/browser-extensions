@@ -17,3 +17,15 @@ export function appPathOf(urlPath: string): string | undefined {
   }
   return urlPath.startsWith(`${BASE}/`) ? urlPath.slice(BASE.length) : undefined;
 }
+
+/**
+ * True for a URL path that leads into the app's base without reaching it, such as "/logs/" for an
+ * app at "/logs/browsing": a person trimming the address lands there. False at the root.
+ */
+export function isAboveApp(urlPath: string): boolean {
+  if (BASE === "" || urlPath === BASE) {
+    return false;
+  }
+  const folder = urlPath.endsWith("/") ? urlPath : `${urlPath}/`;
+  return `${BASE}/`.startsWith(folder);
+}
