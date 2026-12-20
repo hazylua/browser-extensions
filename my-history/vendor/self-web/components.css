@@ -1,4 +1,4 @@
-/* SELF 30.1.0: its components and patterns
+/* SELF 31.0.0: its components and patterns
    Written by tools/generate.mjs from SELF's definition. Do not edit: change the definition and write it again. */
 @keyframes self-pulse {
   from { box-shadow: 0 0 0 0 var(--fx-color); }
@@ -9038,7 +9038,6 @@
     --table-head-sort-visibility: hidden;
     --table-head-text-color: initial;
     --table-head-text-text-align: start;
-    --table-head-border-color: var(--color-border-strong);
     --table-head-background-color: transparent;
     --table-head-block-size: auto;
     --table-head-border-block-end-width: 1px;
@@ -9224,16 +9223,16 @@
     color: var(--table-head-color);
     border-block-start-width: 0;
     border-block-start-style: solid;
-    border-block-start-color: var(--table-head-border-color);
+    border-block-start-color: var(--color-border);
     border-block-end-width: var(--table-head-border-block-end-width);
     border-block-end-style: solid;
-    border-block-end-color: var(--table-head-border-color);
+    border-block-end-color: var(--color-border);
     border-inline-start-width: 0;
     border-inline-start-style: solid;
-    border-inline-start-color: var(--table-head-border-color);
+    border-inline-start-color: var(--color-border);
     border-inline-end-width: 0;
     border-inline-end-style: solid;
-    border-inline-end-color: var(--table-head-border-color);
+    border-inline-end-color: var(--color-border);
     visibility: var(--table-head-visibility);
     overflow: var(--table-head-overflow);
     overflow-clip-margin: var(--table-head-overflow-clip-margin);
@@ -10141,7 +10140,6 @@
     --table-focus-rail: transparent;
   }
   :where([data-scope="table"][data-part="container"][data-look="desk"]) {
-    --table-head-border-color: var(--color-border);
     --table-head-lead-min-block-size: 40px;
     --table-head-name-min-block-size: 40px;
     --table-head-cell-min-block-size: 40px;
