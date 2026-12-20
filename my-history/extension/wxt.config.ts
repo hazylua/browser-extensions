@@ -1,5 +1,7 @@
 import { defineConfig } from "wxt";
 
+import { markdown } from "./tools/markdown";
+
 /**
  * One codebase, two builds: `wxt build` writes Chrome's MV3 package and `wxt build -b firefox`
  * Firefox's. WXT turns the background entry into a service worker for Chrome and an event page
@@ -7,6 +9,8 @@ import { defineConfig } from "wxt";
  */
 export default defineConfig({
   srcDir: "src",
+  // The backend guide page renders ../api/*.md, parsed at build time.
+  vite: () => ({ plugins: [markdown()] }),
   // Mozilla's reviewers rebuild the minified add-on from the sources zip, so it holds the
   // workspace's lockfile and build steps (SOURCES.md) too, not only this package.
   zip: {
@@ -18,6 +22,7 @@ export default defineConfig({
       "pnpm-workspace.yaml",
       "DESIGN_SYSTEM_VERSION",
       "vendor/**",
+      "api/**",
       "extension/**",
     ],
     excludeSources: ["server/**", "extension/.output/**", "extension/.wxt/**"],

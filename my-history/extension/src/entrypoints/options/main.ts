@@ -18,6 +18,7 @@ import {
   descriptionList,
   el,
   field,
+  link,
   noticeSlot,
   panel,
   setFieldError,
@@ -155,7 +156,12 @@ const serverField = field(
   {
     for: "server",
     label: message("serverLabel"),
-    description: message("serverHint"),
+    description: el(
+      "span",
+      {},
+      `${message("serverHint")} `,
+      link(message("serverGuide"), browser.runtime.getURL("/guide.html"), true),
+    ),
     descriptionId: "server-hint",
   },
   server.container,
@@ -240,7 +246,7 @@ mountPage({
   content: [
     panel({ title: message("logHeading"), id: "log-heading" }, logForm),
     panel(
-      { title: message("syncHeading"), id: "sync-heading", description: message("syncIntro") },
+      { title: message("syncHeading"), id: "sync-heading" },
       el(
         "div",
         { class: "stack" },

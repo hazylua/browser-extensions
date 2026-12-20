@@ -178,3 +178,73 @@ main :where(p) {
 [data-scope="table"][data-part="container"] {
   --table-head-border-color: var(--color-border);
 }
+
+/* Guide text from Markdown (shared/markdown.ts). SELF Web has no prose styles yet, so the flow
+   here uses its type tokens: body text, title-size headings, mono code on the second surface. */
+.prose {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: var(--size-type-body);
+  line-height: var(--line-height-type-prose);
+}
+.prose :is(p, ul, ol, pre, table) {
+  margin: 0;
+}
+/* Text keeps a readable measure; code and tables take the panel's width. */
+.prose > :is(p, ul, ol, h3, h4) {
+  max-inline-size: 72ch;
+}
+.prose :is(h3, h4) {
+  margin-block: 12px 0;
+  font-size: var(--size-type-title);
+  line-height: var(--line-height-type-title);
+  font-weight: 600;
+}
+.prose h4 {
+  font-size: var(--size-type-body);
+}
+.prose :is(ul, ol) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-inline-start: 1.5em;
+}
+.prose :is(p, li) code,
+.prose td code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding-inline: 0.25em;
+  border-radius: 4px;
+  background-color: var(--color-surface-2);
+}
+.prose pre {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background-color: var(--color-surface-2);
+  font-family: var(--font-mono);
+  font-size: var(--size-type-small);
+  line-height: var(--line-height-type-small);
+}
+.prose-table {
+  overflow-x: auto;
+}
+.prose table {
+  border-collapse: collapse;
+  font-size: var(--size-type-small);
+}
+.prose :is(th, td) {
+  padding: 8px 16px 8px 0;
+  border-block-end: 1px solid var(--color-border);
+  text-align: start;
+  vertical-align: top;
+}
+.prose td code {
+  white-space: nowrap;
+}
+.prose th {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}

@@ -9,7 +9,7 @@
     "message": "Settings"
   },
   "optionsIntro": {
-    "message": "myHistory keeps a log of every page you open in this browser, separate from the browser's own history. It stays on this computer unless you connect a backend."
+    "message": "Your log stays on this computer unless you connect a backend."
   },
   "logHeading": {
     "message": "Log on this computer"
@@ -18,13 +18,13 @@
     "message": "Keep visits for (days)"
   },
   "daysHint": {
-    "message": "0 keeps visits whatever their age."
+    "message": "0 keeps them forever."
   },
   "maxVisitsLabel": {
     "message": "Keep at most (visits)"
   },
   "maxVisitsHint": {
-    "message": "Between $MIN$ and $MAX$. 100,000 visits take about 20 MB. Past either limit the oldest visits are deleted, once an hour.",
+    "message": "$MIN$ to $MAX$. 100,000 visits take about 20 MB.",
     "placeholders": {
       "min": {
         "content": "$1"
@@ -38,7 +38,7 @@
     "message": "Use these settings in my other browsers"
   },
   "followAccountHint": {
-    "message": "Shares the limits, account name and local copy choice through your browser account (Firefox Sync or Chrome sync). The log itself is never put there."
+    "message": "Through Firefox Sync or Chrome sync. The log itself never goes there."
   },
   "saveButton": {
     "message": "Save"
@@ -55,14 +55,11 @@
   "syncHeading": {
     "message": "Sync to a backend"
   },
-  "syncIntro": {
-    "message": "A backend is a server that follows myHistory's sync API, such as the myHistory server. The extension sends visits only to the https address you enter here."
-  },
   "serverLabel": {
     "message": "Backend address"
   },
   "serverHint": {
-    "message": "The https address of a backend you run or trust, such as https://example.com/logs."
+    "message": "A server you run."
   },
   "connectButton": {
     "message": "Connect"
@@ -80,10 +77,10 @@
     "message": "Syncing"
   },
   "pairingRevoked": {
-    "message": "Removed on the backend. Disconnect, then connect again to get a new code."
+    "message": "Removed on the backend. Disconnect and connect again."
   },
   "codeIntro": {
-    "message": "Open the backend's Devices page and add this code. Visits start syncing within a minute."
+    "message": "Add this code on the backend's Devices page."
   },
   "syncNowButton": {
     "message": "Sync now"
@@ -95,16 +92,16 @@
     "message": "Account"
   },
   "accountHintChrome": {
-    "message": "Leave empty to use the Google account signed in to this profile."
+    "message": "Empty uses this profile's Google account."
   },
   "accountHintFirefox": {
-    "message": "Firefox doesn't tell extensions which account is signed in, so name it here."
+    "message": "Firefox doesn't share its signed-in account, so name it here."
   },
   "keepLocalLabel": {
     "message": "Keep visits here after the backend has them"
   },
   "keepLocalHint": {
-    "message": "Turn off to move the log to the backend: each visit is deleted here once it is synced."
+    "message": "When off, visits are deleted here once synced."
   },
   "statusHeading": {
     "message": "This browser"
@@ -122,28 +119,28 @@
     "message": "Last synced"
   },
   "statusLastResult": {
-    "message": "Last answer from the backend"
+    "message": "Last backend answer"
   },
   "statusNever": {
     "message": "Never"
   },
   "errorServerInvalid": {
-    "message": "Enter the backend's full address, starting with https://."
+    "message": "Enter a full address starting with https://."
   },
   "errorServerInsecure": {
     "message": "Use https. Plain http is only allowed for localhost."
   },
   "errorPermission": {
-    "message": "The extension needs permission to reach that backend. Connect again and allow it."
+    "message": "Allow access to the backend to connect."
   },
   "errorRetention": {
-    "message": "Enter whole numbers inside the limits shown."
+    "message": "Enter whole numbers within the limits."
   },
   "errorUnreachable": {
-    "message": "That address didn't answer. Check it and try again."
+    "message": "No answer from that address."
   },
   "errorNotBackend": {
-    "message": "That address isn't a myHistory backend: it has no sync API at /api/v1."
+    "message": "No sync API at that address."
   },
   "resultSaved": {
     "message": "Saved."
@@ -152,25 +149,25 @@
     "message": "Connecting…"
   },
   "resultSent": {
-    "message": "The backend has this browser's visits."
+    "message": "Synced."
   },
   "resultPending": {
-    "message": "Connected. Add the code below on the backend to start syncing."
+    "message": "Connected. Add the code below on the backend."
   },
   "resultRefused": {
-    "message": "The backend refused this browser. It may have been removed there."
+    "message": "The backend refused this browser."
   },
   "resultRejected": {
-    "message": "The backend couldn't read what was sent. Update the extension or the backend."
+    "message": "The backend couldn't read the visits. Update the extension or the backend."
   },
   "resultRetry": {
-    "message": "The backend couldn't be reached. Visits wait here and sync when it answers."
+    "message": "Backend unreachable. Visits wait here until it answers."
   },
   "resultNothingToSend": {
     "message": "Nothing to sync."
   },
   "resultDisconnected": {
-    "message": "Disconnected. The log here and the backend's copy both stay. Connecting again shows a new code."
+    "message": "Disconnected. Both copies of the log stay."
   },
   "historyTitle": {
     "message": "Log"
@@ -214,19 +211,19 @@
     "message": "Delete everything"
   },
   "historyClearConfirm": {
-    "message": "Every visit stored on this computer is deleted. A backend's copy stays."
+    "message": "Deletes every visit on this computer. A backend's copy stays."
   },
   "historyCleared": {
-    "message": "Every visit stored here was deleted."
+    "message": "Deleted."
   },
   "historyOffloaded": {
-    "message": "Visits a backend has are deleted here (see settings), so older ones are only on the backend."
+    "message": "Synced visits are deleted here, so older ones are only on the backend."
   },
   "cancelButton": {
     "message": "Cancel"
   },
   "actionTitle": {
-    "message": "Open the myHistory log"
+    "message": "Open the log"
   },
   "wordmarkName": {
     "message": "my-history"
@@ -250,7 +247,7 @@
     "message": "Settings"
   },
   "historyDescription": {
-    "message": "$COUNT$ visits stored on this computer.",
+    "message": "Visits stored here: $COUNT$",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -272,10 +269,10 @@
     "message": "Newest first"
   },
   "historyMatches": {
-    "message": "Visits whose address matches, newest first"
+    "message": "Matching visits, newest first"
   },
   "historyEmptyMessage": {
-    "message": "Pages you open in this browser show up here."
+    "message": "Pages you open show up here."
   },
   "historyNoMatchMessage": {
     "message": "Change or clear the search."
@@ -285,5 +282,8 @@
   },
   "statusNotConnected": {
     "message": "Not connected"
+  },
+  "serverGuide": {
+    "message": "How to build one"
   }
 }

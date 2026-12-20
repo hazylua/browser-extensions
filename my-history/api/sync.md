@@ -1,6 +1,6 @@
-# myHistory sync API, version 1
+# Sync API, version 1
 
-What a backend implements so the myHistory extension can sync its log to it. The myHistory server in [`../server`](../server) is one backend. Anything that follows this document is another.
+What a backend implements so the extension can sync its log to it.
 
 ## Trust
 
@@ -28,7 +28,7 @@ The signature covers these five lines, joined with `\n` and with no trailing new
 ```
 myhistory-v1
 <METHOD in capitals>
-<path and query of the request URL, exactly as sent, e.g. /logs/browsing/api/v1/visits>
+<path and query of the request URL, exactly as sent, e.g. /logs/api/v1/visits>
 <MyHistory-Timestamp>
 <SHA-256 of the raw request body, base64url without padding; for an empty body, of zero bytes>
 ```
@@ -94,7 +94,7 @@ A pending browser asks this every minute.
 - `visits` holds at most 500 entries, oldest first. `url` is http(s), at most 8192 characters. `visitedAt` is Unix milliseconds. `timeZone` is an IANA name.
 - `200 {"stored": <n>}`. A backend must ignore a visit it already has from the same key with the same `url` and `visitedAt`, so a retried batch isn't stored twice. `stored` counts only new visits.
 - `403 {"error":"pending"}` until the owner adds the code. `403 {"error":"revoked"}` after removal.
-- `400 {"error":"invalid_batch"}` for a body that doesn't match. `413 {"error":"too_large"}` past the backend's size limit (the myHistory server allows 5 MiB). The extension skips a batch that got either of these, since sending it again can't help.
+- `400 {"error":"invalid_batch"}` for a body that doesn't match. `413 {"error":"too_large"}` past the backend's size limit (5 MiB is plenty). The extension skips a batch that got either of these, since sending it again can't help.
 
 ### What the extension does with other answers
 
