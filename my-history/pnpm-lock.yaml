@@ -20,6 +20,9 @@ importers:
       '@types/node':
         specifier: ^22.20.7
         version: 22.20.8
+      '@types/prismjs':
+        specifier: ^1.26.6
+        version: 1.26.6
       dependency-cruiser:
         specifier: ^18.9.1
         version: 18.9.1
@@ -35,6 +38,9 @@ importers:
       oxlint:
         specifier: ^1.98.0
         version: 1.98.0
+      prismjs:
+        specifier: ^1.30.0
+        version: 1.30.0
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -1765,6 +1771,9 @@ packages:
 
   '@types/node@22.20.8':
     resolution: {integrity: sha512-HIbu2jGjtyPQptTmB/D/rtGXwdz5ZRxQ9AkMJCT/t7jNNg/+91X+pOBGV9/PC1Qt78QXrnptUfkssoDQyWgsAA==}
+
+  '@types/prismjs@1.26.6':
+    resolution: {integrity: sha512-vqlvI7qlMvcCBbVe0AKAb4f97//Hy0EBTaiW8AalRnG/xAN5zOiWWyrNqNXeq8+KAuvRewjCVY1+IPxk4RdNYw==}
 
   '@types/unist@3.0.3':
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
@@ -4973,6 +4982,8 @@ snapshots:
   '@types/node@22.20.8':
     dependencies:
       undici-types: 6.21.0
+
+  '@types/prismjs@1.26.6': {}
 
   '@types/unist@3.0.3': {}
 

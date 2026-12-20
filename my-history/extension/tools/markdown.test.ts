@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { marked } from "marked";
 import { describe, expect, test } from "vitest";
 
-import { slug, toBlocks } from "./markdown";
+import { highlight, slug, toBlocks } from "./markdown";
 
 describe("toBlocks", () => {
   test.each(["backend-guide.md", "sync.md"])(
@@ -56,4 +56,25 @@ describe("toBlocks", () => {
 test("slug matches GitHub's anchors", () => {
   expect(slug("Sync API, version 1")).toBe("sync-api-version-1");
   expect(slug("`GET /api/v1` (discovery)")).toBe("get-apiv1-discovery");
+});
+
+describe("highlight", () => {
+  test("names each token by its kind and keeps every character", () => {
+    const code = 'const a = "x"; // note';
+    const spans = highlight(code, "js");
+    expect(spans.map((span) => span.v).join("")).toBe(code);
+    expect(spans).toContainEqual({ k: "keyword", v: "const" });
+    expect(spans).toContainEqual({ k: "string", v: '"x"' });
+    expect(spans).toContainEqual({ k: "comment", v: "// note" });
+  });
+
+  test("reads JSON's null as a keyword", () => {
+    expect(highlight('{"a": null}', "json")).toContainEqual({ k: "keyword", v: "null" });
+  });
+
+  test("leaves a language it doesn't know plain", () => {
+    expect(highlight("myhistory-v1\nPOST", undefined)).toEqual([
+      { k: null, v: "myhistory-v1\nPOST" },
+    ]);
+  });
 });

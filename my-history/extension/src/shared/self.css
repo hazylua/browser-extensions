@@ -233,6 +233,37 @@ main :where(p) {
   font-size: var(--size-type-small);
   line-height: var(--line-height-type-small);
 }
+/* Code tokens take SELF's chart series, pulled toward the text color so they read as text
+   (series colors alone are made for marks, not for 4.5:1 type). */
+.prose pre [data-token] {
+  --token: var(--color-text);
+  color: color-mix(in oklab, var(--token), var(--color-text) 25%);
+}
+.prose pre [data-token="comment"] {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+.prose pre [data-token="keyword"] {
+  --token: var(--color-series-3);
+}
+.prose pre [data-token="string"] {
+  --token: var(--color-series-1);
+}
+.prose pre [data-token="property"] {
+  --token: var(--color-series-5);
+}
+.prose pre :is([data-token="number"], [data-token="boolean"]) {
+  --token: var(--color-series-2);
+}
+.prose pre :is([data-token="function"], [data-token="class-name"], [data-token="builtin"]) {
+  --token: var(--color-series-6);
+}
+.prose pre [data-token="regex"] {
+  --token: var(--color-series-4);
+}
+.prose pre :is([data-token="operator"], [data-token="punctuation"]) {
+  color: var(--color-text-muted);
+}
 .prose-table {
   overflow-x: auto;
 }

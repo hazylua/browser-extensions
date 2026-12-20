@@ -10,12 +10,15 @@ export type Inline =
   | { t: "code"; v: string }
   | { t: "link"; href: string; c: Inline[] };
 
+/** A stretch of code and the kind of token it is (keyword, string…), or null for plain text. */
+export type CodeSpan = { k: string | null; v: string };
+
 export type Block =
   | { t: "heading"; level: number; id: string; c: Inline[] }
   | { t: "paragraph"; c: Inline[] }
   | { t: "list"; ordered: boolean; items: Block[][] }
   | { t: "table"; head: Inline[][]; rows: Inline[][][] }
-  | { t: "code"; v: string };
+  | { t: "code"; v: string; spans: CodeSpan[] };
 
 /** A document's sections: the blocks under each heading of `level`, and what comes before. */
 export function sections(blocks: readonly Block[], level: number) {
@@ -93,7 +96,17 @@ function renderBlock(block: Block, labels: CopyLabels): Node {
       return el(
         "div",
         { class: "prose-code" },
-        el("pre", { tabindex: 0 }, el("code", {}, block.v)),
+        el(
+          "pre",
+          { tabindex: 0 },
+          el(
+            "code",
+            {},
+            ...block.spans.map((span) =>
+              span.k === null ? span.v : el("span", { "data-token": span.k }, span.v),
+            ),
+          ),
+        ),
         copyButton(block.v, labels),
       );
   }
