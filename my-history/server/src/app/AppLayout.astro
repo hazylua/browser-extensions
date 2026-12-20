@@ -24,7 +24,8 @@ type Props = {
   description?: string | undefined;
   /** Path of the page inside the app, to mark its place as current. */
   current?: "/" | "/devices";
-  /** False on the sign-in page, which shows the wordmark and the page alone. */
+  /** False on the sign-in page: SELF's Sign in prompt, the wordmark over the page, and the page's
+   * `foot` slot as the status line. */
   navigation?: boolean;
 };
 
@@ -151,12 +152,13 @@ const name = t("app.name");
         </nav>
       </div>
     ) : (
-      <main data-scope="sign-in" data-part="screen">
-        <Wordmark href={appUrl("/")} name={name} held="sign-in.wordmark" />
-        <div data-scope="sign-in" data-part="card">
+      <div data-scope="sign-in-prompt" data-part="screen">
+        <main data-scope="sign-in-prompt" data-part="column">
+          <Wordmark href={appUrl("/")} name={name} held="sign-in-prompt.wordmark" size="display" />
           <slot />
-        </div>
-      </main>
+        </main>
+        <slot name="foot" />
+      </div>
     )}
   </body>
 </html>

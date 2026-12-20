@@ -6,6 +6,23 @@
 export const GLYPHS = {
   "chevron-left": [["path", { d: "m15 18-6-6 6-6" }]],
   "chevron-right": [["path", { d: "m9 18 6-6-6-6" }]],
+  "corner-down-left": [
+    ["path", { d: "M20 4v7a4 4 0 0 1-4 4H4" }],
+    ["path", { d: "m9 10-5 5 5 5" }],
+  ],
+  "dollar-sign": [
+    ["path", { d: "M12 3v18" }],
+    ["path", { d: "M17 5H9.5a1 1 0 0 0 0 7h5a1 1 0 0 1 0 7H6" }],
+  ],
+  eye: [
+    [
+      "path",
+      {
+        d: "M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0",
+      },
+    ],
+    ["circle", { cx: "12", cy: "12", r: "3" }],
+  ],
   x: [
     ["path", { d: "M18 6 6 18" }],
     ["path", { d: "m6 6 12 12" }],
@@ -65,7 +82,7 @@ export const GLYPHS = {
 
 export type Glyph = keyof typeof GLYPHS;
 
-const ATTRIBUTE_NAME = /^[a-z][a-z-]*$/;
+const ATTRIBUTE_NAME = /^[a-z][a-z0-9-]*$/;
 
 /**
  * A glyph's elements as SVG markup, stroked in the current color. The catalog is the app's own
