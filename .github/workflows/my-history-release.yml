@@ -1,18 +1,30 @@
-# Releases the extension when a tag my-history-v<version> is pushed: builds both browsers' zips,
-# has Mozilla sign the Firefox build as an unlisted (self-distributed) add-on, and publishes a
-# GitHub release with the signed .xpi, the Chrome zip and the updates.json that installed copies
-# of the Firefox add-on poll (update_url in extension/wxt.config.ts).
+# Signs the Firefox add-on and attaches it to a GitHub release. Publish a release on the
+# repository's Releases page with a tag my-history-v<version> (create the tag there, on the commit
+# to ship); this workflow then builds both browsers' zips, has Mozilla sign the Firefox build as an
+# unlisted (self-distributed) add-on, and uploads to that release the signed .xpi, the Chrome zip
+# and the updates.json that installed copies of the Firefox add-on poll (update_url in
+# extension/wxt.config.ts). Run it by hand from the Actions tab, with the tag, to attach them
+# to a release again. Releases of other extensions in this repository are left alone.
 #
-# The tag's version must equal extension/package.json's. Repository secrets: AMO_JWT_ISSUER and
-# AMO_JWT_SECRET, an API key from addons.mozilla.org/developers/addon/api/key/.
+# The tag's version must equal extension/package.json's, and Mozilla signs a version once: bump
+# the version for every release. Repository secrets: AMO_JWT_ISSUER and AMO_JWT_SECRET, an API key
+# from addons.mozilla.org/developers/addon/api/key/.
 name: myHistory release
 
 on:
-  push:
-    tags: ["my-history-v*"]
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "The release's tag, my-history-v<version>"
+        required: true
 
 permissions:
   contents: write
+
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
 
 defaults:
   run:
@@ -20,9 +32,12 @@ defaults:
 
 jobs:
   release:
+    if: startsWith(github.event.release.tag_name || inputs.tag, 'my-history-v')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.TAG }}
       - uses: pnpm/action-setup@v4
         with:
           version: 10
@@ -35,8 +50,8 @@ jobs:
       - name: Check the tag matches the version
         run: |
           version="$(node -p 'require("./package.json").version')"
-          test "my-history-v$version" = "$GITHUB_REF_NAME" || {
-            echo "Tag $GITHUB_REF_NAME doesn't match package.json version $version" >&2
+          test "my-history-v$version" = "$TAG" || {
+            echo "Tag $TAG doesn't match package.json version $version" >&2
             exit 1
           }
           echo "VERSION=$version" >> "$GITHUB_ENV"
@@ -61,17 +76,17 @@ jobs:
                 "updates": [
                   {
                     "version": "$VERSION",
-                    "update_link": "https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/my-history-$VERSION.xpi"
+                    "update_link": "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/my-history-$VERSION.xpi"
                   }
                 ]
               }
             }
           }
           JSON
-      - name: Publish the release
+      - name: Attach the files to the release
         run: |
           cp ".output/my-history-extension-$VERSION-chrome.zip" "my-history-$VERSION-chrome.zip"
-          gh release create "$GITHUB_REF_NAME" --title "myHistory $VERSION" --notes "myHistory $VERSION." \
+          gh release upload "$TAG" --clobber \
             "my-history-$VERSION.xpi" "my-history-$VERSION-chrome.zip" my-history-updates.json
         env:
           GH_TOKEN: ${{ github.token }}

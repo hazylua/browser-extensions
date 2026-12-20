@@ -65,7 +65,7 @@ Building the extension with `MY_HISTORY_E2E=1` adds host permissions for localho
 
 ## Releases
 
-Push a tag `my-history-v<version>` matching `extension/package.json`'s version. The release workflow builds both zips, has Mozilla sign the Firefox one (repository secrets `AMO_JWT_ISSUER` and `AMO_JWT_SECRET`) and publishes the release.
+Bump `extension/package.json`'s version, then publish a release on the repository's Releases page with a new tag `my-history-v<version>` matching it. The release workflow builds both zips, has Mozilla sign the Firefox one (repository secrets `AMO_JWT_ISSUER` and `AMO_JWT_SECRET`) and attaches the signed `.xpi`, the Chrome zip and `my-history-updates.json` to that release, a few minutes later. To attach them again, run the workflow from the Actions tab with the tag. Mozilla signs each version once.
 
 ## License
 
