@@ -7,6 +7,19 @@ import { defineConfig } from "wxt";
  */
 export default defineConfig({
   srcDir: "src",
+  // Mozilla's reviewers rebuild the minified add-on from the sources zip, so it holds the
+  // workspace's lockfile and build steps (SOURCES.md) too, not only this package.
+  zip: {
+    sourcesRoot: "..",
+    includeSources: [
+      "SOURCES.md",
+      "package.json",
+      "pnpm-lock.yaml",
+      "pnpm-workspace.yaml",
+      "extension/**",
+    ],
+    excludeSources: ["server/**", "extension/.output/**", "extension/.wxt/**"],
+  },
   manifestVersion: 3,
   manifest: ({ browser }) => ({
     name: "__MSG_extensionName__",
