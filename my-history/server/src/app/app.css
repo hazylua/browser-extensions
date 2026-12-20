@@ -78,3 +78,67 @@ input[data-scope="prompt"][data-part="value"] {
 [data-scope="panel"] [data-scope="empty-state"][data-part="container"] {
   block-size: auto;
 }
+
+/* A table whose names are addresses: the name column starts at 16rem and takes the room the other
+   columns leave, and a longer address ends in an ellipsis. SELF sizes the name column to its
+   content (minmax(min-content, 2fr)), so one long address pushed every other column out of view. */
+[data-scope="table"][data-part="container"][data-name-fit="truncate"]
+  > [data-scope="table"][data-part="grid"] {
+  grid-template-columns:
+    max-content minmax(16rem, 3fr) repeat(var(--columns-count, 3), minmax(max-content, 1fr))
+    max-content;
+}
+[data-name-fit="truncate"] [data-scope="table"]:is([data-part="name"], [data-part="name-stack"]) {
+  min-inline-size: 0;
+}
+[data-name-fit="truncate"]
+  [data-scope="table"]:is([data-part="name-stack"], [data-part="name-text"]) {
+  max-inline-size: 100%;
+  overflow: hidden;
+}
+
+/* A select's chevron lies over the native select: let a press on it reach the select. */
+[data-scope="text-control"][data-part="chevron"] {
+  pointer-events: none;
+}
+
+/* A Menu on a native details element (MenuSelect): open while the details is, its summary drawn
+   as the trigger without the platform's marker. */
+details[data-scope="menu"][data-part="container"][open] {
+  --menu-layer-display: flex;
+}
+summary[data-scope="menu"][data-part="trigger"] {
+  list-style: none;
+  cursor: pointer;
+}
+summary[data-scope="menu"][data-part="trigger"]::-webkit-details-marker {
+  display: none;
+}
+a[data-scope="menu-item"][data-part="container"] {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The log's search: its field and button sit in the toolbar's row with the menus. */
+.toolbar-search {
+  display: contents;
+}
+
+/* A pairing code inside running text keeps the mono, as the extension shows it. */
+.code {
+  font-family: var(--font-mono);
+}
+
+/* Until SELF ships it: the line under a table's head is the same hairline as the rows, in every look. */
+[data-scope="table"][data-part="container"] {
+  --table-head-border-color: var(--color-border);
+}
+
+/* A tile's tint is mixed over the row, so it still shows when the hover fill matches it. */
+[data-scope="table"][data-part="row"] [data-scope="category"][data-kind="tile"] {
+  --category-mark-background-color: color-mix(
+    in srgb,
+    var(--table-row-background-color),
+    var(--category-series) 12%
+  );
+}

@@ -44,7 +44,7 @@
     "tableTitle": "Visits",
     "searchLabel": "Search addresses",
     "searchPlaceholder": "Search addresses",
-    "filter": "Filter",
+    "searchButton": "Search",
     "removeFilter": "Remove filter",
     "columnAddress": "Address",
     "columnTime": "Time",
@@ -92,8 +92,7 @@
     "emptyMessage": "Add one above with the code from the extension's settings.",
     "count_one": "{{count}} browser",
     "count_other": "{{count}} browsers",
-    "activeCount": "{{count}} syncing",
-    "codeDetail": "code {{code}}"
+    "activeCount": "{{count}} syncing"
   },
   "errors": {
     "notFound": "Nothing here."

@@ -2,9 +2,6 @@ import { DEFAULT_RETENTION, normalizeRetention } from "../visits";
 import { err, ok, type Result } from "../shared/result";
 import type { Settings } from "./types";
 
-/** The backend the extension was written for, offered when connecting. Anyone can run their own. */
-export const DEFAULT_SERVER_URL = "https://hazylua.dev/logs/browsing";
-
 export const DEFAULT_SETTINGS: Settings = {
   retention: DEFAULT_RETENTION,
   accountLabel: "",

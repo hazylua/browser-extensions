@@ -57,6 +57,7 @@ export function icon(scope: string, name: string, glyph: Glyph): SVGSVGElement {
   return svg;
 }
 
+/** SELF's Wordmark with only the scheme and the name: "://name". */
 export function wordmark(href: string, name: string, held?: string, label?: string) {
   return el(
     "a",
@@ -66,8 +67,6 @@ export function wordmark(href: string, name: string, held?: string, label?: stri
       href,
       "aria-label": label,
     }),
-    el("span", part("wordmark", "hazy", { dir: "ltr" }), "hazy"),
-    el("span", part("wordmark", "lua", { dir: "ltr" }), "lua"),
     el("span", part("wordmark", "scheme", { dir: "ltr" }), "://"),
     el("span", part("wordmark", "name", { dir: "ltr" }), name),
   );

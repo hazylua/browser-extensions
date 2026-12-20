@@ -11,7 +11,7 @@ The backend can't tell whether a request comes from a Mozilla-signed build of th
 
 ## Base address
 
-The person types a base address, such as `https://hazylua.dev/logs/browsing`. Every path below is relative to it. The extension strips any trailing slash, query or fragment from what the person typed.
+The person types a base address, such as `https://example.com/logs`. Every path below is relative to it. The extension strips any trailing slash, query or fragment from what the person typed.
 
 ## Signed requests
 

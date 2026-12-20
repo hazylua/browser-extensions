@@ -12,10 +12,13 @@ import {
   revokeDevice,
   type Device,
 } from "../devices";
+import { formatSince, seriesFor } from "../shared/format";
 import { readBodyWithLimit } from "../shared/http";
 import Button from "../shared/self/Button.astro";
+import Dot from "../shared/self/Dot.astro";
 import EmptyState from "../shared/self/EmptyState.astro";
 import Field from "../shared/self/Field.astro";
+import Icon from "../shared/self/Icon.astro";
 import Notice from "../shared/self/Notice.astro";
 import Panel from "../shared/self/Panel.astro";
 import Table from "../shared/self/Table.astro";
@@ -61,12 +64,9 @@ if (Astro.request.method === "POST") {
 
 const [devices, pending] = await Promise.all([listDevices(database), countPending(database)]);
 const activeCount = devices.filter((device) => device.status === "approved").length;
-const columns = [
-  { label: t("devices.account") },
-  { label: t("devices.lastUsed") },
-  { label: t("devices.status") },
-];
+const columns = [{ label: t("devices.status") }, { label: t("devices.lastUsed") }];
 const dateTime = new Intl.DateTimeFormat(LOCALE, { dateStyle: "medium", timeStyle: "short" });
+const now = new Date();
 const nameOf = (device: Device) =>
   device.label ?? `${device.browser} ${device.browserVersion}`.trim();
 ---
@@ -138,27 +138,51 @@ const nameOf = (device: Device) =>
       <Table
         name={t("devices.name")}
         columns={columns}
+        look="desk"
+        lead="tile"
         frame="in-panel"
         end="actions"
         labelledby="devices-heading"
       >
         {devices.map((device) => (
-          <TableRow detail={t("devices.codeDetail", { code: formatCode(device.code) })}>
-            <Fragment slot="name">{nameOf(device)}</Fragment>
-            <TableCell content="secondary">{device.account ?? t("devices.noAccount")}</TableCell>
-            <TableCell content="secondary">
-              {device.lastUsedAt === null ? t("devices.never") : dateTime.format(device.lastUsedAt)}
-            </TableCell>
-            <TableCell>
-              <span
-                data-scope="chip"
-                data-part="container"
-                data-tone={device.status === "approved" ? "success" : "neutral"}
-              >
-                <span data-scope="chip" data-part="label">
-                  {device.status === "approved" ? t("devices.active") : t("devices.revoked")}
-                </span>
+          <TableRow>
+            <div
+              slot="lead"
+              data-scope="category"
+              data-part="container"
+              data-kind="tile"
+              data-series={seriesFor(device.id)}
+            >
+              <div data-scope="category" data-part="mark">
+                <Icon scope="category" name="glyph" glyph="monitor" />
+              </div>
+              <span data-scope="category" data-part="label">
+                {`${device.browser} ${device.browserVersion}`.trim()}
               </span>
+            </div>
+            <Fragment slot="name">{nameOf(device)}</Fragment>
+            <Fragment slot="detail">
+              {`${device.browser} ${device.browserVersion}`.trim()} ·{" "}
+              {device.account ?? t("devices.noAccount")} ·{" "}
+              <span class="code">{formatCode(device.code)}</span>
+            </Fragment>
+            <TableCell>
+              <Dot
+                tone={device.status === "approved" ? "success" : "neutral"}
+                word={device.status === "approved" ? t("devices.active") : t("devices.revoked")}
+              />
+            </TableCell>
+            <TableCell content="secondary">
+              {device.lastUsedAt === null ? (
+                t("devices.never")
+              ) : (
+                <time
+                  datetime={device.lastUsedAt.toISOString()}
+                  title={dateTime.format(device.lastUsedAt)}
+                >
+                  {formatSince(device.lastUsedAt, now, LOCALE)}
+                </time>
+              )}
             </TableCell>
             {device.status === "approved" ? (
               <form method="post" slot="end">
@@ -166,8 +190,9 @@ const nameOf = (device: Device) =>
                 <input type="hidden" name="id" value={device.id} />
                 <Button
                   type="submit"
-                  variant="danger"
+                  variant="ghost"
                   size="sm"
+                  icon="trash-2"
                   aria-label={t("devices.revokeLabel", { name: nameOf(device) })}
                 >
                   {t("devices.revoke")}

@@ -62,7 +62,7 @@
     "message": "Backend address"
   },
   "serverHint": {
-    "message": "Leave empty for hazylua.dev's. Use your own to keep the log on your server."
+    "message": "The https address of a backend you run or trust, such as https://example.com/logs."
   },
   "connectButton": {
     "message": "Connect"
@@ -229,7 +229,7 @@
     "message": "Open the myHistory log"
   },
   "wordmarkName": {
-    "message": "history"
+    "message": "my-history"
   },
   "framePlaces": {
     "message": "Places"

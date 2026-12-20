@@ -150,3 +150,31 @@ main :where(p) {
 [data-scope="table-toolbar"][data-part="end"] {
   flex: 1 0 auto;
 }
+
+/* A table whose names are addresses: the name column starts at 16rem and takes the room the other
+   columns leave, and a longer address ends in an ellipsis. SELF sizes the name column to its
+   content (minmax(min-content, 2fr)), so one long address pushed every other column out of view. */
+[data-scope="table"][data-part="container"][data-name-fit="truncate"]
+  > [data-scope="table"][data-part="grid"] {
+  grid-template-columns:
+    max-content minmax(16rem, 3fr) repeat(var(--columns-count, 3), minmax(max-content, 1fr))
+    max-content;
+}
+[data-name-fit="truncate"] [data-scope="table"]:is([data-part="name"], [data-part="name-stack"]) {
+  min-inline-size: 0;
+}
+[data-name-fit="truncate"]
+  [data-scope="table"]:is([data-part="name-stack"], [data-part="name-text"]) {
+  max-inline-size: 100%;
+  overflow: hidden;
+}
+
+/* A select's chevron lies over the native select: let a press on it reach the select. */
+[data-scope="text-control"][data-part="chevron"] {
+  pointer-events: none;
+}
+
+/* Until SELF ships it: the line under a table's head is the same hairline as the rows, in every look. */
+[data-scope="table"][data-part="container"] {
+  --table-head-border-color: var(--color-border);
+}

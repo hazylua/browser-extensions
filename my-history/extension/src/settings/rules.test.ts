@@ -10,8 +10,8 @@ import {
 
 describe("parseServerUrl", () => {
   test.each([
-    ["https://hazylua.dev/logs/browsing", "https://hazylua.dev/logs/browsing"],
-    ["  https://hazylua.dev/logs/browsing/ ", "https://hazylua.dev/logs/browsing"],
+    ["https://example.com/logs", "https://example.com/logs"],
+    ["  https://example.com/logs/ ", "https://example.com/logs"],
     ["https://logs.example.com", "https://logs.example.com"],
     ["https://example.com/x/?a=1#b", "https://example.com/x"],
     ["http://localhost:4321/logs/browsing", "http://localhost:4321/logs/browsing"],
@@ -24,7 +24,7 @@ describe("parseServerUrl", () => {
     expect(parseServerUrl("http://example.com/logs")).toEqual({ ok: false, error: "insecure" });
   });
 
-  test.each(["", "hazylua.dev/logs", "ftp://example.com", "javascript:alert(1)"])(
+  test.each(["", "example.com/logs", "ftp://example.com", "javascript:alert(1)"])(
     "refuses %s",
     (input) => {
       expect(parseServerUrl(input)).toEqual({ ok: false, error: "invalid" });
@@ -33,7 +33,7 @@ describe("parseServerUrl", () => {
 });
 
 test("originPattern covers the whole origin", () => {
-  expect(originPattern("https://hazylua.dev/logs/browsing")).toBe("https://hazylua.dev/*");
+  expect(originPattern("https://example.com/logs")).toBe("https://example.com/*");
 });
 
 describe("normalizeSettings", () => {

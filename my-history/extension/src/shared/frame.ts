@@ -4,7 +4,7 @@ import { button, el, navItem, part, tabBarItem, wordmark, type Child } from "./s
 export type Place = { href: string; label: string; icon: Glyph; current: boolean };
 
 export type FrameLabels = {
-  /** The wordmark's name after hazylua://. */
+  /** The wordmark's name after "://". */
   name: string;
   places: string;
   close: string;

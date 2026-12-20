@@ -25,7 +25,6 @@ import {
   type Tone,
 } from "../../shared/self";
 import {
-  DEFAULT_SERVER_URL,
   originPattern,
   parseServerUrl,
   readDeviceId,
@@ -149,7 +148,7 @@ const server = textInput({
   name: "server",
   type: "url",
   required: true,
-  placeholder: DEFAULT_SERVER_URL,
+  placeholder: "https://example.com/logs",
   "aria-describedby": "server-hint",
 });
 const serverField = field(
@@ -336,9 +335,7 @@ browserForm.addEventListener("submit", (event) => {
 connectForm.addEventListener("submit", (event) => {
   event.preventDefault();
   syncResult.clear();
-  const parsed = parseServerUrl(
-    server.input.value === "" ? DEFAULT_SERVER_URL : server.input.value,
-  );
+  const parsed = parseServerUrl(server.input.value);
   if (!parsed.ok) {
     setFieldError(serverField, message(SERVER_ERRORS[parsed.error]));
     return;

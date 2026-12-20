@@ -1,0 +1,77 @@
+---
+/**
+ * A choice among a few values drawn whole with SELF: a Text control of the select kind opens a
+ * Menu whose items are links, the chosen one checked. It needs no script to open (a native
+ * details element) or to choose (each item goes to its own address); the script only closes it
+ * on a press outside or Escape, as a menu does.
+ */
+import Icon from "./Icon.astro";
+
+type Props = {
+  /** The control's accessible name, such as "Account". */
+  label: string;
+  /** Where each choice goes, and whether it is the current one. */
+  options: readonly { label: string; href: string; chosen: boolean }[];
+  held?: string;
+};
+const { label, options, held } = Astro.props;
+const current = options.find((option) => option.chosen) ?? options[0];
+---
+
+<details data-scope="menu" data-part="container" data-held={held} data-menu-select>
+  <summary data-scope="menu" data-part="trigger" aria-label={`${label}: ${current?.label ?? ""}`}>
+    <span data-scope="text-control" data-part="container" data-kind="select" data-width="hug">
+      <span data-scope="text-control" data-part="value">
+        {current?.label}
+      </span>
+      <Icon scope="text-control" name="chevron" glyph="chevron-down" />
+    </span>
+  </summary>
+  <div data-scope="menu" data-part="layer" data-surface="room">
+    <div data-scope="menu" data-part="items" role="menu" aria-label={label}>
+      {options.map((option) => (
+        <a
+          data-scope="menu-item"
+          data-part="container"
+          data-chosen={option.chosen ? "yes" : "no"}
+          role="menuitemradio"
+          aria-checked={option.chosen ? "true" : "false"}
+          href={option.href}
+        >
+          <span data-scope="menu-item" data-part="name">
+            <span data-scope="menu-item" data-part="label">
+              {option.label}
+            </span>
+          </span>
+          {option.chosen ? <Icon scope="menu-item" name="check" glyph="check" /> : null}
+        </a>
+      ))}
+    </div>
+  </div>
+</details>
+
+<script>
+  const menus = [...document.querySelectorAll<HTMLDetailsElement>("[data-menu-select]")];
+  document.addEventListener("pointerdown", (event) => {
+    for (const menu of menus) {
+      if (menu.open && event.target instanceof Node && !menu.contains(event.target)) {
+        menu.open = false;
+      }
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    for (const menu of menus) {
+      if (!menu.open) continue;
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
+    }
+  });
+  // One menu open at a time.
+  for (const menu of menus) {
+    menu.addEventListener("toggle", () => {
+      if (!menu.open) return;
+      for (const other of menus) if (other !== menu) other.open = false;
+    });
+  }
+</script>
