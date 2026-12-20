@@ -1,0 +1,182 @@
+---
+import AppLayout from "../app/AppLayout.astro";
+import { database } from "../app/database";
+import { LOCALE, t } from "../app/i18n";
+import {
+  approveByCode,
+  countPending,
+  formatCode,
+  listDevices,
+  MAX_LABEL_LENGTH,
+  normalizeCode,
+  revokeDevice,
+  type Device,
+} from "../devices";
+import { readBodyWithLimit } from "../shared/http";
+import Button from "../shared/self/Button.astro";
+import EmptyState from "../shared/self/EmptyState.astro";
+import Field from "../shared/self/Field.astro";
+import Notice from "../shared/self/Notice.astro";
+import Panel from "../shared/self/Panel.astro";
+import Table from "../shared/self/Table.astro";
+import TableCell from "../shared/self/TableCell.astro";
+import TableRow from "../shared/self/TableRow.astro";
+import TextInput from "../shared/self/TextInput.astro";
+import { z } from "../shared/zod";
+
+const actionSchema = z.discriminatedUnion("action", [
+  z.object({
+    action: z.literal("add"),
+    code: z.string().max(40),
+    label: z.string().trim().max(MAX_LABEL_LENGTH).optional(),
+  }),
+  z.object({ action: z.literal("revoke"), id: z.coerce.number().int().positive() }),
+]);
+
+let added: Device | undefined;
+let codeError: string | undefined;
+let revoked = false;
+
+if (Astro.request.method === "POST") {
+  const body = await readBodyWithLimit(Astro.request, 16 * 1024);
+  const parsed = actionSchema.safeParse(Object.fromEntries(new URLSearchParams(body ?? "")));
+  const now = new Date();
+  if (!parsed.success) {
+    Astro.response.status = 400;
+    codeError = t("devices.badCode");
+  } else if (parsed.data.action === "add") {
+    const code = normalizeCode(parsed.data.code);
+    added =
+      code === undefined
+        ? undefined
+        : await approveByCode(database, code, parsed.data.label || null, now);
+    if (added === undefined) {
+      Astro.response.status = code === undefined ? 400 : 404;
+      codeError = t(code === undefined ? "devices.badCode" : "devices.unknownCode");
+    }
+  } else {
+    revoked = await revokeDevice(database, parsed.data.id, now);
+  }
+}
+
+const [devices, pending] = await Promise.all([listDevices(database), countPending(database)]);
+const activeCount = devices.filter((device) => device.status === "approved").length;
+const columns = [
+  { label: t("devices.account") },
+  { label: t("devices.lastUsed") },
+  { label: t("devices.status") },
+];
+const dateTime = new Intl.DateTimeFormat(LOCALE, { dateStyle: "medium", timeStyle: "short" });
+const nameOf = (device: Device) =>
+  device.label ?? `${device.browser} ${device.browserVersion}`.trim();
+---
+
+<AppLayout title={t("devices.title")} description={t("devices.description")} current="/devices">
+  {added === undefined ? null : (
+    <Notice tone="success" title={t("devices.addedTitle")}>
+      {t("devices.addedMessage", { name: nameOf(added) })}
+    </Notice>
+  )}
+  {revoked ? <Notice tone="neutral">{t("devices.revokedNotice")}</Notice> : null}
+
+  <Panel
+    title={t("devices.addTitle")}
+    titleId="add-heading"
+    description={pending === 0 ? t("devices.addHint") : t("devices.waiting", { count: pending })}
+  >
+    <form method="post" class="filters">
+      <input type="hidden" name="action" value="add" />
+      <Field
+        for="code"
+        label={t("devices.code")}
+        description={t("devices.codeHint")}
+        descriptionId="code-hint"
+        error={codeError}
+        errorId="code-error"
+      >
+        <TextInput
+          id="code"
+          name="code"
+          required
+          content="technical"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="7F3K-Q2MD-9XAB"
+          maxlength={40}
+          aria-describedby={codeError === undefined ? "code-hint" : "code-hint code-error"}
+          aria-invalid={codeError === undefined ? undefined : "true"}
+        />
+      </Field>
+      <Field
+        for="label"
+        label={t("devices.label")}
+        description={t("devices.labelHint")}
+        descriptionId="label-hint"
+      >
+        <TextInput
+          id="label"
+          name="label"
+          maxlength={MAX_LABEL_LENGTH}
+          aria-describedby="label-hint"
+        />
+      </Field>
+      <Button type="submit" variant="primary">
+        {t("devices.add")}
+      </Button>
+    </form>
+  </Panel>
+
+  <Panel
+    title={t("devices.listTitle")}
+    titleId="devices-heading"
+    description={`${t("devices.count", { count: devices.length })} · ${t("devices.activeCount", { count: activeCount })}`}
+    body="flush"
+  >
+    {devices.length === 0 ? (
+      <EmptyState icon="info" title={t("devices.emptyTitle")} message={t("devices.emptyMessage")} />
+    ) : (
+      <Table
+        name={t("devices.name")}
+        columns={columns}
+        frame="in-panel"
+        end="actions"
+        labelledby="devices-heading"
+      >
+        {devices.map((device) => (
+          <TableRow detail={t("devices.codeDetail", { code: formatCode(device.code) })}>
+            <Fragment slot="name">{nameOf(device)}</Fragment>
+            <TableCell content="secondary">{device.account ?? t("devices.noAccount")}</TableCell>
+            <TableCell content="secondary">
+              {device.lastUsedAt === null ? t("devices.never") : dateTime.format(device.lastUsedAt)}
+            </TableCell>
+            <TableCell>
+              <span
+                data-scope="chip"
+                data-part="container"
+                data-tone={device.status === "approved" ? "success" : "neutral"}
+              >
+                <span data-scope="chip" data-part="label">
+                  {device.status === "approved" ? t("devices.active") : t("devices.revoked")}
+                </span>
+              </span>
+            </TableCell>
+            {device.status === "approved" ? (
+              <form method="post" slot="end">
+                <input type="hidden" name="action" value="revoke" />
+                <input type="hidden" name="id" value={device.id} />
+                <Button
+                  type="submit"
+                  variant="danger"
+                  size="sm"
+                  aria-label={t("devices.revokeLabel", { name: nameOf(device) })}
+                >
+                  {t("devices.revoke")}
+                </Button>
+              </form>
+            ) : null}
+          </TableRow>
+        ))}
+      </Table>
+    )}
+  </Panel>
+</AppLayout>

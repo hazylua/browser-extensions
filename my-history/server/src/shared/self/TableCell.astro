@@ -1,0 +1,14 @@
+---
+/** A value cell of a SELF Table row. */
+type Props = {
+  align?: "start" | "end";
+  content?: "text" | "secondary" | "technical" | "figure";
+};
+const { align, content } = Astro.props;
+---
+
+<div data-scope="table" data-part="cell" data-align={align} data-content={content} role="cell">
+  <div data-scope="table" data-part="cell-value">
+    <slot />
+  </div>
+</div>

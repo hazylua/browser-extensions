@@ -1,0 +1,37 @@
+---
+/**
+ * A SELF Button: a native button, or a link with a button's look when it has `href` (going
+ * somewhere is a link). A button's `type` defaults to "button", so it never submits by accident.
+ */
+import type { HTMLAttributes } from "astro/types";
+
+import type { Glyph } from "../icons";
+import Icon from "./Icon.astro";
+
+type Props = {
+  variant?: "primary" | "secondary" | "danger" | "ghost" | "link" | "icon";
+  size?: "md" | "sm";
+  held?: string;
+  icon?: Glyph;
+  href?: string;
+} & Omit<HTMLAttributes<"button">, "href">;
+
+const { variant, size, held, icon, href, type = "button", ...rest } = Astro.props;
+const Element = href === undefined ? "button" : "a";
+---
+
+<Element
+  data-scope="button"
+  data-part="container"
+  data-variant={variant}
+  data-size={size}
+  data-held={held}
+  href={href}
+  type={href === undefined ? type : undefined}
+  {...rest}
+>
+  {icon === undefined ? null : <Icon scope="button" name="icon" glyph={icon} />}
+  <span data-scope="button" data-part="label">
+    <slot />
+  </span>
+</Element>

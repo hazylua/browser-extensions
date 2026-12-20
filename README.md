@@ -4,6 +4,7 @@ Browser extensions. Each folder is its own project with its own README, build an
 
 | Extension | What it does |
 | --- | --- |
+| [myHistory](my-history/) | Logs every page you visit to your own server, with the time, browser, account and IP, behind a sign-in. |
 
 ## License
 

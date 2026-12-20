@@ -1,0 +1,44 @@
+---
+/**
+ * SELF's Pagination as two links, previous and next. The log pages by cursor, so it has no page
+ * numbers; a side with no page is drawn disabled and isn't a link.
+ */
+import Icon from "./Icon.astro";
+
+type Props = {
+  previous?: string | undefined;
+  next?: string | undefined;
+  previousLabel: string;
+  nextLabel: string;
+  label: string;
+};
+const { previous, next, previousLabel, nextLabel, label } = Astro.props;
+const edge = previous === undefined ? "first" : next === undefined ? "last" : "middle";
+const PreviousElement = previous === undefined ? "span" : "a";
+const NextElement = next === undefined ? "span" : "a";
+---
+
+<nav data-scope="pagination" data-part="container" data-edge={edge} aria-label={label}>
+  <PreviousElement
+    data-scope="pagination"
+    data-part="previous"
+    href={previous}
+    aria-disabled={previous === undefined ? "true" : undefined}
+  >
+    <Icon scope="pagination" name="previous-icon" glyph="chevron-left" />
+    <span data-scope="pagination" data-part="previous-text">
+      {previousLabel}
+    </span>
+  </PreviousElement>
+  <NextElement
+    data-scope="pagination"
+    data-part="next"
+    href={next}
+    aria-disabled={next === undefined ? "true" : undefined}
+  >
+    <Icon scope="pagination" name="next-icon" glyph="chevron-right" />
+    <span data-scope="pagination" data-part="next-text">
+      {nextLabel}
+    </span>
+  </NextElement>
+</nav>

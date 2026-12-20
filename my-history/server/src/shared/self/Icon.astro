@@ -1,0 +1,15 @@
+---
+/** A glyph from SELF's icon catalog, drawn as the part `name` of the component `scope`. */
+import { glyphMarkup, type Glyph } from "../icons";
+
+type Props = { scope: string; name: string; glyph: Glyph };
+const { scope, name, glyph } = Astro.props;
+---
+
+<svg
+  data-scope={scope}
+  data-part={name}
+  viewBox="0 0 24 24"
+  aria-hidden="true"
+  set:html={glyphMarkup(glyph)}
+/>

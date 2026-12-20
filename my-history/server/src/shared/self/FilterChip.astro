@@ -1,0 +1,20 @@
+---
+/** A SELF Filter chip: one filter in force, as a link that removes it. */
+import Icon from "./Icon.astro";
+
+type Props = { href: string; name: string; value: string; removeWord: string };
+const { href, name, value, removeWord } = Astro.props;
+---
+
+<a data-scope="filter-chip" data-part="container" href={href}>
+  <span data-scope="filter-chip" data-part="word">
+    {removeWord}
+  </span>
+  <span data-scope="filter-chip" data-part="key">
+    {name}
+  </span>
+  <span data-scope="filter-chip" data-part="value">
+    {value}
+  </span>
+  <Icon scope="filter-chip" name="remove" glyph="x" />
+</a>

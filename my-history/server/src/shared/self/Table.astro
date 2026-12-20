@@ -1,0 +1,71 @@
+---
+/**
+ * A SELF Table (29.0.0 anatomy): an optional toolbar, a grid holding the header and the rows,
+ * and an optional footer. Rows are the default slot; the header is built from `columns`. Divs
+ * carry ARIA table roles, since SELF lays the header and rows in one CSS grid.
+ */
+type Props = {
+  /** The name column's heading. */
+  name: string;
+  /** The headings of the value columns, in order; `end` aligns a column of numbers. */
+  columns: readonly { label: string; align?: "start" | "end" }[];
+  look?: "ledger" | "grid" | "desk";
+  /** "in-panel" inside a Panel's body, which frames it. */
+  frame?: "framed" | "in-panel";
+  /** "actions" when rows end with buttons. */
+  end?: "none" | "actions";
+  /** The id of the heading that names the table. */
+  labelledby: string;
+};
+const { name, columns, look, frame, end, labelledby } = Astro.props;
+---
+
+<div
+  data-scope="table"
+  data-part="container"
+  data-look={look}
+  data-frame={frame}
+  data-end={end}
+  role="table"
+  aria-labelledby={labelledby}
+  style={`--columns-count: ${columns.length}`}
+>
+  {Astro.slots.has("toolbar") ? (
+    <div data-scope="table" data-part="toolbar">
+      <slot name="toolbar" />
+    </div>
+  ) : null}
+  <div data-scope="table" data-part="grid">
+    <div data-scope="table" data-part="head" role="row">
+      <div data-scope="table" data-part="head-lead"></div>
+      <div data-scope="table" data-part="head-name" role="columnheader">
+        <div data-scope="table" data-part="head-name-label">
+          <span data-scope="table" data-part="head-name-text">
+            {name}
+          </span>
+        </div>
+      </div>
+      {columns.map((column) => (
+        <div
+          data-scope="table"
+          data-part="head-cell"
+          data-column-align={column.align}
+          role="columnheader"
+        >
+          <div data-scope="table" data-part="head-label">
+            <span data-scope="table" data-part="head-text">
+              {column.label}
+            </span>
+          </div>
+        </div>
+      ))}
+      <div data-scope="table" data-part="head-end"></div>
+    </div>
+    <slot />
+  </div>
+  {Astro.slots.has("footer") ? (
+    <div data-scope="table" data-part="footer">
+      <slot name="footer" />
+    </div>
+  ) : null}
+</div>

@@ -1,0 +1,27 @@
+---
+/** SELF's Wordmark: hazylua:// and the app's name, linking to the app's start. */
+type Props = { href: string; name: string; held?: string; label?: string };
+const { href, name, held, label } = Astro.props;
+---
+
+<a
+  data-scope="wordmark"
+  data-part="container"
+  data-size="title"
+  data-held={held}
+  href={href}
+  aria-label={label}
+>
+  <span data-scope="wordmark" data-part="hazy" dir="ltr">
+    hazy
+  </span>
+  <span data-scope="wordmark" data-part="lua" dir="ltr">
+    lua
+  </span>
+  <span data-scope="wordmark" data-part="scheme" dir="ltr">
+    ://
+  </span>
+  <span data-scope="wordmark" data-part="name" dir="ltr">
+    {name}
+  </span>
+</a>

@@ -1,0 +1,38 @@
+---
+/** A SELF Field: a label above its control (the slot), an optional description, and its error. */
+type Props = {
+  /** The id of the control, which the label points at. */
+  for: string;
+  label: string;
+  description?: string | undefined;
+  descriptionId?: string | undefined;
+  error?: string | undefined;
+  errorId?: string | undefined;
+};
+const { for: htmlFor, label, description, descriptionId, error, errorId } = Astro.props;
+---
+
+<div
+  data-scope="field"
+  data-part="container"
+  data-failing={error === undefined ? undefined : "failed"}
+>
+  <div data-scope="field" data-part="head">
+    <label data-scope="field" data-part="label" for={htmlFor}>
+      {label}
+    </label>
+    {description === undefined ? null : (
+      <span data-scope="field" data-part="description" id={descriptionId}>
+        {description}
+      </span>
+    )}
+  </div>
+  <slot />
+  {error === undefined ? null : (
+    <div data-scope="field" data-part="errorline">
+      <span data-scope="field" data-part="error" id={errorId}>
+        {error}
+      </span>
+    </div>
+  )}
+</div>

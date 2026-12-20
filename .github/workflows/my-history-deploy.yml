@@ -1,0 +1,48 @@
+# Deploys the Worker that serves hazylua.dev/logs/browsing/ on every push to main that touches
+# the server: applies pending D1 migrations, builds, then uploads with Wrangler.
+#
+# Repository secrets: CLOUDFLARE_API_TOKEN (Workers Scripts: Edit and D1: Edit on the account)
+# and CLOUDFLARE_ACCOUNT_ID. The Worker's own secret, AUTH_PASSWORD_HASH, is set once with
+# `wrangler secret put`.
+name: myHistory deploy
+
+on:
+  push:
+    branches: [main]
+    paths: ["my-history/server/**", ".github/workflows/my-history-deploy.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: my-history-deploy
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: my-history/server
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: "false"
+      ASTRO_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: my-history/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      # Migrations only add; the running Worker keeps working while they apply.
+      - run: pnpm exec wrangler d1 migrations apply DB --remote -c tools/cloudflare/wrangler.jsonc
+      - run: pnpm build
+      - run: pnpm exec wrangler deploy -c dist/server/wrangler.json

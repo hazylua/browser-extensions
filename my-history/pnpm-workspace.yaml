@@ -1,0 +1,8 @@
+packages:
+  - extension
+  - server
+onlyBuiltDependencies:
+  - esbuild
+  - workerd
+  - sharp
+  - spawn-sync

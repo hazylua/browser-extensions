@@ -1,0 +1,21 @@
+---
+/** A SELF Empty state: what would be here, and why it isn't. */
+import type { Glyph } from "../icons";
+import Icon from "./Icon.astro";
+
+type Props = { icon: Glyph; title: string; message?: string | undefined };
+const { icon, title, message } = Astro.props;
+---
+
+<div data-scope="empty-state" data-part="container" role="status">
+  <Icon scope="empty-state" name="icon" glyph={icon} />
+  <span data-scope="empty-state" data-part="title">
+    {title}
+  </span>
+  {message === undefined ? null : (
+    <span data-scope="empty-state" data-part="message">
+      {message}
+    </span>
+  )}
+  <slot />
+</div>

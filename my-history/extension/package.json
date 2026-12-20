@@ -1,0 +1,40 @@
+{
+  "name": "my-history-extension",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "dev:firefox": "wxt -b firefox",
+    "build": "wxt build",
+    "build:firefox": "wxt build -b firefox",
+    "zip": "wxt zip && wxt zip -b firefox",
+    "postinstall": "wxt prepare",
+    "check": "tsc --noEmit",
+    "lint": "oxlint && depcruise src",
+    "lint:boundaries": "depcruise src",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "vitest run",
+    "verify": "pnpm check && pnpm lint && pnpm format:check && pnpm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "dependency-cruiser": "^18.9.1",
+    "fake-indexeddb": "^6.2.9",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "typescript": "6.0.3",
+    "vitest": "^5.1.2",
+    "wxt": "^0.21.5"
+  },
+  "lint-staged": {
+    "*.{ts,js,mjs,cjs,json,css,md,html}": [
+      "oxfmt --no-error-on-unmatched-pattern"
+    ],
+    "*.{ts,js,mjs,cjs}": [
+      "oxlint"
+    ]
+  }
+}
