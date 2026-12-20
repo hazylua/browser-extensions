@@ -1,4 +1,4 @@
-import { el, link, type Child } from "./self";
+import { button, el, icon, link, type Child } from "./self";
 
 /**
  * Markdown as a plain tree, which tools/markdown.ts makes at build time from an imported .md
@@ -36,11 +36,14 @@ export function plainText(inlines: readonly Inline[]): string {
   return inlines.map((inline) => ("v" in inline ? inline.v : plainText(inline.c))).join("");
 }
 
-export function renderBlocks(blocks: readonly Block[]): Node[] {
-  return blocks.map(renderBlock);
+/** The words of a code block's copy button, before and after a copy. */
+export type CopyLabels = { copy: string; copied: string };
+
+export function renderBlocks(blocks: readonly Block[], labels: CopyLabels): Node[] {
+  return blocks.map((block) => renderBlock(block, labels));
 }
 
-function renderBlock(block: Block): Node {
+function renderBlock(block: Block, labels: CopyLabels): Node {
   switch (block.t) {
     case "heading":
       return el(
@@ -61,7 +64,7 @@ function renderBlock(block: Block): Node {
             {},
             ...(item.length === 1 && item[0]?.t === "paragraph"
               ? renderInlines(item[0].c)
-              : renderBlocks(item)),
+              : renderBlocks(item, labels)),
           ),
         ),
       );
@@ -87,8 +90,41 @@ function renderBlock(block: Block): Node {
         ),
       );
     case "code":
-      return el("pre", { tabindex: 0 }, el("code", {}, block.v));
+      return el(
+        "div",
+        { class: "prose-code" },
+        el("pre", { tabindex: 0 }, el("code", {}, block.v)),
+        copyButton(block.v, labels),
+      );
   }
+}
+
+/** An icon button that copies `text`, then shows a check and says "copied" for two seconds. */
+function copyButton(text: string, labels: CopyLabels): HTMLButtonElement {
+  const copy = button(labels.copy, {
+    variant: "icon",
+    size: "sm",
+    icon: "copy",
+    class: "prose-copy",
+  });
+  let reset: ReturnType<typeof setTimeout> | undefined;
+  const show = (copied: boolean) => {
+    copy
+      .querySelector('[data-part="icon"]')
+      ?.replaceWith(icon("button", "icon", copied ? "check" : "copy"));
+    const label = copy.querySelector('[data-part="label"]');
+    if (label !== null) {
+      label.textContent = copied ? labels.copied : labels.copy;
+    }
+  };
+  copy.addEventListener("click", () => {
+    void navigator.clipboard.writeText(text).then(() => {
+      show(true);
+      clearTimeout(reset);
+      reset = setTimeout(() => show(false), 2000);
+    });
+  });
+  return copy;
 }
 
 export function renderInlines(inlines: readonly Inline[]): Child[] {

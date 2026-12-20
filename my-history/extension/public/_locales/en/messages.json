@@ -285,5 +285,11 @@
   },
   "serverGuide": {
     "message": "How to build one"
+  },
+  "copyButton": {
+    "message": "Copy"
+  },
+  "copiedButton": {
+    "message": "Copied"
   }
 }

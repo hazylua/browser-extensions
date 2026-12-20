@@ -10,7 +10,7 @@ import {
   type Block,
 } from "../../shared/markdown";
 import { el, panel } from "../../shared/self";
-import { mountPage } from "../../ui";
+import { message, mountPage } from "../../ui";
 
 /** The text of a document's first heading, and the blocks after it. */
 function titled(blocks: readonly Block[]): { title: string; id: string; rest: Block[] } {
@@ -21,6 +21,7 @@ function titled(blocks: readonly Block[]): { title: string; id: string; rest: Bl
   return { title: plainText(first.c), id: first.id, rest };
 }
 
+const labels = { copy: message("copyButton"), copied: message("copiedButton") };
 const page = titled(guide);
 const guideParts = sections(page.rest, 2);
 const api = titled(reference);
@@ -39,7 +40,7 @@ mountPage({
     ...guideParts.sections.map(({ heading, blocks }) =>
       panel(
         { title: plainText(heading.c), id: heading.id },
-        el("div", { class: "prose" }, ...renderBlocks(blocks)),
+        el("div", { class: "prose" }, ...renderBlocks(blocks, labels)),
       ),
     ),
     panel(
@@ -47,10 +48,13 @@ mountPage({
       el(
         "div",
         { class: "prose" },
-        ...renderBlocks([
-          ...apiParts.lead,
-          ...apiParts.sections.flatMap(({ heading, blocks }) => [heading, ...blocks]),
-        ]),
+        ...renderBlocks(
+          [
+            ...apiParts.lead,
+            ...apiParts.sections.flatMap(({ heading, blocks }) => [heading, ...blocks]),
+          ],
+          labels,
+        ),
       ),
     ),
   ],

@@ -213,10 +213,20 @@ main :where(p) {
   border-radius: 4px;
   background-color: var(--color-surface-2);
 }
+.prose-code {
+  position: relative;
+}
+.prose-copy {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 6px;
+  background-color: var(--color-surface-2);
+}
 .prose pre {
   overflow-x: auto;
   max-inline-size: 100%;
-  padding: 12px 16px;
+  /* Room at the end for the copy button. */
+  padding: 12px 48px 12px 16px;
   border-radius: 6px;
   background-color: var(--color-surface-2);
   font-family: var(--font-mono);
