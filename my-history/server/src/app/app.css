@@ -8,7 +8,8 @@ main :where(p) {
 }
 
 /* Native controls carrying SELF's value part fill their drawn box and leave the outline to it. */
-:is(input, select)[data-scope="text-control"][data-part="value"] {
+:is(input, select)[data-scope="text-control"][data-part="value"],
+input[data-scope="prompt"][data-part="value"] {
   flex: 1 1 auto;
   inline-size: 100%;
   min-inline-size: 0;
@@ -63,4 +64,17 @@ main :where(p) {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* SELF Web sets every part's display, which beats the hidden attribute: keep hidden parts hidden
+   (the Prompt's show button until its script runs). */
+[data-scope][hidden] {
+  display: none;
+}
+
+/* An Empty state fills its place (block-size 100%), which, after a table in a Panel, resolves
+   against the panel body's own height and spills under its clip: let it take its content's
+   height there. */
+[data-scope="panel"] [data-scope="empty-state"][data-part="container"] {
+  block-size: auto;
 }

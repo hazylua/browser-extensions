@@ -1,13 +1,20 @@
 ---
 /** SELF's Wordmark: hazylua:// and the app's name, linking to the app's start. */
-type Props = { href: string; name: string; held?: string; label?: string };
-const { href, name, held, label } = Astro.props;
+type Props = {
+  href: string;
+  name: string;
+  held?: string;
+  label?: string;
+  /** Title in a frame's head; display as a sign-in prompt's whole title. */
+  size?: "title" | "display";
+};
+const { href, name, held, label, size = "title" } = Astro.props;
 ---
 
 <a
   data-scope="wordmark"
   data-part="container"
-  data-size="title"
+  data-size={size}
   data-held={held}
   href={href}
   aria-label={label}

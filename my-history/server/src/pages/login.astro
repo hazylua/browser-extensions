@@ -1,16 +1,14 @@
 ---
 import AppLayout from "../app/AppLayout.astro";
 import { database } from "../app/database";
-import { t } from "../app/i18n";
+import { LOCALE, t } from "../app/i18n";
 import { passwordHash, SESSION_COOKIE, setSessionCookie } from "../app/session";
-import { authenticate, redirectAfterSignIn, signIn } from "../auth";
+import { authenticate, redirectAfterSignIn, signIn, SIGN_IN_LIMITS } from "../auth";
 import { appUrl } from "../shared/app-url";
 import { readBodyWithLimit } from "../shared/http";
-import Button from "../shared/self/Button.astro";
-import Field from "../shared/self/Field.astro";
+import Icon from "../shared/self/Icon.astro";
 import Notice from "../shared/self/Notice.astro";
-import Panel from "../shared/self/Panel.astro";
-import TextInput from "../shared/self/TextInput.astro";
+import PasswordPrompt from "../shared/self/PasswordPrompt.astro";
 import { z } from "../shared/zod";
 
 const signInFormSchema = z.object({
@@ -67,26 +65,74 @@ if (Astro.request.method === "POST") {
     return Astro.redirect(appUrl(destination), 303);
   }
 }
+const { failures, windowMs } = SIGN_IN_LIMITS.perAddress;
+const hint = t("auth.hint", { failures, minutes: windowMs / 60_000 });
+// The status line's clock, in UTC: the Worker has no reader's time zone to go by.
+const now = new Date();
+const nowText = new Intl.DateTimeFormat(LOCALE, {
+  dateStyle: "medium",
+  timeStyle: "short",
+  timeZone: "UTC",
+  hourCycle: "h23",
+}).format(now);
 ---
 
 <AppLayout title={t("auth.title")} navigation={false}>
-  <Panel level={1} title={t("auth.title")} titleId="sign-in-heading">
-    <form method="post" class="stack gap-section">
-      {message === undefined ? null : <Notice kind="failure">{message}</Notice>}
-      <Field for="password" label={t("auth.password")}>
-        <TextInput
-          id="password"
-          name="password"
-          type="password"
-          autocomplete="current-password"
-          required
-          maxlength={1024}
-          autofocus
-        />
-      </Field>
-      <Button variant="primary" type="submit">
-        {t("auth.submit")}
-      </Button>
-    </form>
-  </Panel>
+  <form data-scope="sign-in-prompt" data-part="ask" method="post">
+    <div data-scope="sign-in-prompt" data-part="command">
+      <Icon scope="sign-in-prompt" name="command-mark" glyph="dollar-sign" />
+      <h1 data-scope="sign-in-prompt" data-part="command-text">
+        {t("auth.command")}
+      </h1>
+    </div>
+    <PasswordPrompt
+      held="sign-in-prompt.prompt"
+      action={t("auth.submit")}
+      revealLabel={t("auth.reveal")}
+      invalid={message !== undefined}
+      id="password"
+      name="password"
+      aria-label={t("auth.password")}
+      autocomplete="current-password"
+      required
+      maxlength={1024}
+      autofocus
+    />
+    {message === undefined ? null : <Notice kind="failure">{message}</Notice>}
+    <p data-scope="sign-in-prompt" data-part="hint">
+      {hint}
+    </p>
+  </form>
+  <footer
+    slot="foot"
+    data-scope="footer"
+    data-part="container"
+    data-look="status"
+    data-held="sign-in-prompt.foot"
+  >
+    <div data-scope="footer" data-part="bar">
+      <div data-scope="footer" data-part="start">
+        <span data-scope="status-item" data-part="container" data-tone="neutral">
+          <span data-scope="status-item" data-part="mark"></span>
+          <span data-scope="status-item" data-part="label">
+            {t("auth.signedOut")}
+          </span>
+        </span>
+        <span data-scope="status-item" data-part="container">
+          <span data-scope="status-item" data-part="label">
+            {Astro.url.host}
+          </span>
+        </span>
+      </div>
+      <div data-scope="footer" data-part="end">
+        <div data-scope="footer" data-part="end-content">
+          <span data-scope="status-item" data-part="container" data-content="technical">
+            <time data-scope="status-item" data-part="label" datetime={now.toISOString()}>
+              {`${nowText} UTC`}
+            </time>
+          </span>
+        </div>
+      </div>
+    </div>
+  </footer>
 </AppLayout>
