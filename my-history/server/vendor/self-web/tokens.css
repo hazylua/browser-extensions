@@ -4,16 +4,6 @@
    data-mode="light" | "dark" | "system" (default light)
    data-density="compact" | "roomy" (default compact) */
 
-@property --color-palette-primary-43 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-primary-85 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
 @property --color-palette-neutral-3 {
   syntax: "<color>";
   inherits: true;
@@ -39,6 +29,11 @@
   inherits: true;
   initial-value: transparent;
 }
+@property --color-palette-neutral-30 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
 @property --color-palette-neutral-88 {
   syntax: "<color>";
   inherits: true;
@@ -50,11 +45,6 @@
   initial-value: transparent;
 }
 @property --color-palette-neutral-95 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --color-palette-neutral-96 {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
@@ -74,7 +64,7 @@
   inherits: true;
   initial-value: transparent;
 }
-@property --color-palette-warning-42 {
+@property --color-palette-warning-40 {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
@@ -94,7 +84,7 @@
   inherits: true;
   initial-value: transparent;
 }
-@property --color-palette-neutral-variant-42 {
+@property --color-palette-neutral-variant-40 {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
@@ -109,37 +99,42 @@
   inherits: true;
   initial-value: transparent;
 }
+@property --color-palette-neutral-variant-67 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
 @property --color-palette-neutral-variant-70 {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
 }
-@property --color-palette-accent-37 {
+@property --color-palette-accent-3 {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
 }
-@property --color-palette-accent-42 {
+@property --color-palette-accent-8 {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
 }
-@property --color-palette-accent-45 {
+@property --color-palette-accent-12 {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
 }
-@property --color-palette-accent-48 {
+@property --color-palette-accent-20 {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
 }
-@property --color-palette-accent-64 {
+@property --color-palette-accent-84 {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
 }
-@property --color-palette-accent-72 {
+@property --color-palette-accent-93 {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
@@ -159,7 +154,7 @@
   inherits: true;
   initial-value: transparent;
 }
-@property --color-palette-series-2-58 {
+@property --color-palette-series-2-55 {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
@@ -608,51 +603,50 @@
 @layer self.tokens {
   :root {
     color-scheme: light;
-    --color-palette-primary-43: #5b6771;
-    --color-palette-primary-85: #cad6e1;
-    --color-palette-neutral-3: #070c0e;
-    --color-palette-neutral-8: #13181b;
-    --color-palette-neutral-12: #1b2023;
-    --color-palette-neutral-13: #1d2225;
-    --color-palette-neutral-20: #2c3134;
-    --color-palette-neutral-88: #d9dde1;
-    --color-palette-neutral-93: #e7ebef;
-    --color-palette-neutral-95: #edf1f5;
-    --color-palette-neutral-96: #f0f4f8;
+    --color-palette-neutral-3: #0c0b08;
+    --color-palette-neutral-8: #191714;
+    --color-palette-neutral-12: #211f1b;
+    --color-palette-neutral-13: #23211d;
+    --color-palette-neutral-20: #32302c;
+    --color-palette-neutral-30: #494642;
+    --color-palette-neutral-88: #e1dcd5;
+    --color-palette-neutral-93: #f0eae3;
+    --color-palette-neutral-95: #f5f0e9;
     --color-palette-neutral-100: #ffffff;
-    --color-palette-danger-38: #b21421;
-    --color-palette-danger-72: #ff928b;
-    --color-palette-warning-42: #7f5e00;
-    --color-palette-warning-84: #fbcb63;
-    --color-palette-success-40: #146c3b;
-    --color-palette-success-82: #8bdea1;
-    --color-palette-neutral-variant-42: #5a656b;
-    --color-palette-neutral-variant-49: #6c767d;
-    --color-palette-neutral-variant-56: #7d888f;
-    --color-palette-neutral-variant-70: #a2adb4;
-    --color-palette-accent-37: #344cbc;
-    --color-palette-accent-42: #4259c9;
-    --color-palette-accent-45: #4a61d1;
-    --color-palette-accent-48: #5269d9;
-    --color-palette-accent-64: #7f94ff;
-    --color-palette-accent-72: #9cacff;
+    --color-palette-danger-38: #ad1f38;
+    --color-palette-danger-72: #ff9197;
+    --color-palette-warning-40: #805600;
+    --color-palette-warning-84: #ffc876;
+    --color-palette-success-40: #2c6a3d;
+    --color-palette-success-82: #99dba4;
+    --color-palette-neutral-variant-40: #625e53;
+    --color-palette-neutral-variant-49: #797469;
+    --color-palette-neutral-variant-56: #8b867a;
+    --color-palette-neutral-variant-67: #a8a396;
+    --color-palette-neutral-variant-70: #b1ab9e;
+    --color-palette-accent-3: #0d0b07;
+    --color-palette-accent-8: #1a1713;
+    --color-palette-accent-12: #221f1b;
+    --color-palette-accent-20: #33302b;
+    --color-palette-accent-84: #d8d0ca;
+    --color-palette-accent-93: #f2eae3;
     --color-palette-accent-100: #ffffff;
-    --color-palette-series-1-55: #009393;
-    --color-palette-series-1-67: #3fb3b3;
-    --color-palette-series-2-58: #a58900;
-    --color-palette-series-2-70: #c7a92c;
-    --color-palette-series-3-52: #ab5bc3;
-    --color-palette-series-3-59: #bf6dd7;
-    --color-palette-series-4-55: #649029;
-    --color-palette-series-4-67: #82b146;
-    --color-palette-series-5-50: #c34b85;
-    --color-palette-series-5-62: #ea6aa5;
-    --color-palette-series-6-57: #4f8fbf;
-    --color-palette-series-6-66: #68a6d8;
+    --color-palette-series-1-55: #418f96;
+    --color-palette-series-1-67: #63afb6;
+    --color-palette-series-2-55: #a47e21;
+    --color-palette-series-2-70: #cfa545;
+    --color-palette-series-3-52: #8d6dba;
+    --color-palette-series-3-59: #a07fce;
+    --color-palette-series-4-55: #64903f;
+    --color-palette-series-4-67: #83b05b;
+    --color-palette-series-5-50: #bb5383;
+    --color-palette-series-5-62: #e171a2;
+    --color-palette-series-6-57: #5e8db7;
+    --color-palette-series-6-66: #76a5d0;
     --color-palette-lua-37: #6c26d8;
-    --color-palette-brand-53: #c96107;
-    --color-palette-brand-55: #d0660f;
-    --color-palette-brand-93: #ffe6d9;
+    --color-palette-brand-53: #d35911;
+    --color-palette-brand-55: #da5e17;
+    --color-palette-brand-93: #ffe6dc;
     --color-scrim: rgb(0 0 0 / 0.45);
     --color-brand-lua-fallback: var(--color-palette-lua-37);
     --font-sans: "IBM Plex Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
@@ -702,26 +696,26 @@
     --duration-enter: 200ms;
     --ease-enter: cubic-bezier(0.2, 0.7, 0.2, 1);
     --shadow-pop: 0px 3px 0px 0px var(--color-shadow-pop);
-    --color-bg: var(--color-palette-neutral-96);
+    --color-bg: var(--color-palette-neutral-95);
     --color-surface: var(--color-palette-neutral-100);
-    --color-surface-2: var(--color-palette-neutral-95);
+    --color-surface-2: var(--color-palette-neutral-93);
     --color-border: var(--color-palette-neutral-88);
     --color-border-strong: var(--color-palette-neutral-variant-56);
     --color-text: var(--color-palette-neutral-12);
-    --color-text-muted: var(--color-palette-neutral-variant-42);
-    --color-accent: var(--color-palette-accent-42);
-    --color-accent-hover: var(--color-palette-accent-37);
-    --color-accent-fill: var(--color-palette-accent-42);
-    --color-accent-fill-hover: var(--color-palette-accent-37);
+    --color-text-muted: var(--color-palette-neutral-variant-40);
+    --color-accent: var(--color-palette-accent-12);
+    --color-accent-hover: var(--color-palette-accent-3);
+    --color-accent-fill: var(--color-palette-accent-12);
+    --color-accent-fill-hover: var(--color-palette-accent-20);
     --color-accent-contrast: var(--color-palette-accent-100);
     --color-success: var(--color-palette-success-40);
-    --color-warning: var(--color-palette-warning-42);
+    --color-warning: var(--color-palette-warning-40);
     --color-danger: var(--color-palette-danger-38);
-    --color-brand-haze: var(--color-palette-primary-43);
+    --color-brand-haze: var(--color-palette-neutral-30);
     --color-brand: var(--color-palette-brand-53);
     --color-brand-tint: var(--color-palette-brand-93);
     --color-series-1: var(--color-palette-series-1-55);
-    --color-series-2: var(--color-palette-series-2-58);
+    --color-series-2: var(--color-palette-series-2-55);
     --color-series-3: var(--color-palette-series-3-52);
     --color-series-4: var(--color-palette-series-4-55);
     --color-series-5: var(--color-palette-series-5-50);
@@ -738,26 +732,26 @@
 
   [data-mode="light"] {
     color-scheme: light;
-    --color-bg: var(--color-palette-neutral-96);
+    --color-bg: var(--color-palette-neutral-95);
     --color-surface: var(--color-palette-neutral-100);
-    --color-surface-2: var(--color-palette-neutral-95);
+    --color-surface-2: var(--color-palette-neutral-93);
     --color-border: var(--color-palette-neutral-88);
     --color-border-strong: var(--color-palette-neutral-variant-56);
     --color-text: var(--color-palette-neutral-12);
-    --color-text-muted: var(--color-palette-neutral-variant-42);
-    --color-accent: var(--color-palette-accent-42);
-    --color-accent-hover: var(--color-palette-accent-37);
-    --color-accent-fill: var(--color-palette-accent-42);
-    --color-accent-fill-hover: var(--color-palette-accent-37);
+    --color-text-muted: var(--color-palette-neutral-variant-40);
+    --color-accent: var(--color-palette-accent-12);
+    --color-accent-hover: var(--color-palette-accent-3);
+    --color-accent-fill: var(--color-palette-accent-12);
+    --color-accent-fill-hover: var(--color-palette-accent-20);
     --color-accent-contrast: var(--color-palette-accent-100);
     --color-success: var(--color-palette-success-40);
-    --color-warning: var(--color-palette-warning-42);
+    --color-warning: var(--color-palette-warning-40);
     --color-danger: var(--color-palette-danger-38);
-    --color-brand-haze: var(--color-palette-primary-43);
+    --color-brand-haze: var(--color-palette-neutral-30);
     --color-brand: var(--color-palette-brand-53);
     --color-brand-tint: var(--color-palette-brand-93);
     --color-series-1: var(--color-palette-series-1-55);
-    --color-series-2: var(--color-palette-series-2-58);
+    --color-series-2: var(--color-palette-series-2-55);
     --color-series-3: var(--color-palette-series-3-52);
     --color-series-4: var(--color-palette-series-4-55);
     --color-series-5: var(--color-palette-series-5-50);
@@ -777,15 +771,15 @@
     --color-border-strong: var(--color-palette-neutral-variant-49);
     --color-text: var(--color-palette-neutral-93);
     --color-text-muted: var(--color-palette-neutral-variant-70);
-    --color-accent: var(--color-palette-accent-64);
-    --color-accent-hover: var(--color-palette-accent-72);
-    --color-accent-fill: var(--color-palette-accent-48);
-    --color-accent-fill-hover: var(--color-palette-accent-45);
-    --color-accent-contrast: var(--color-palette-accent-100);
+    --color-accent: var(--color-palette-accent-93);
+    --color-accent-hover: var(--color-palette-accent-100);
+    --color-accent-fill: var(--color-palette-accent-93);
+    --color-accent-fill-hover: var(--color-palette-accent-84);
+    --color-accent-contrast: var(--color-palette-accent-8);
     --color-success: var(--color-palette-success-82);
     --color-warning: var(--color-palette-warning-84);
     --color-danger: var(--color-palette-danger-72);
-    --color-brand-haze: var(--color-palette-primary-85);
+    --color-brand-haze: var(--color-palette-neutral-variant-67);
     --color-brand: var(--color-palette-brand-55);
     --color-brand-tint: var(--color-palette-neutral-13);
     --color-series-1: var(--color-palette-series-1-67);
@@ -822,26 +816,26 @@
 
   [data-mode="system"] {
     color-scheme: light;
-    --color-bg: var(--color-palette-neutral-96);
+    --color-bg: var(--color-palette-neutral-95);
     --color-surface: var(--color-palette-neutral-100);
-    --color-surface-2: var(--color-palette-neutral-95);
+    --color-surface-2: var(--color-palette-neutral-93);
     --color-border: var(--color-palette-neutral-88);
     --color-border-strong: var(--color-palette-neutral-variant-56);
     --color-text: var(--color-palette-neutral-12);
-    --color-text-muted: var(--color-palette-neutral-variant-42);
-    --color-accent: var(--color-palette-accent-42);
-    --color-accent-hover: var(--color-palette-accent-37);
-    --color-accent-fill: var(--color-palette-accent-42);
-    --color-accent-fill-hover: var(--color-palette-accent-37);
+    --color-text-muted: var(--color-palette-neutral-variant-40);
+    --color-accent: var(--color-palette-accent-12);
+    --color-accent-hover: var(--color-palette-accent-3);
+    --color-accent-fill: var(--color-palette-accent-12);
+    --color-accent-fill-hover: var(--color-palette-accent-20);
     --color-accent-contrast: var(--color-palette-accent-100);
     --color-success: var(--color-palette-success-40);
-    --color-warning: var(--color-palette-warning-42);
+    --color-warning: var(--color-palette-warning-40);
     --color-danger: var(--color-palette-danger-38);
-    --color-brand-haze: var(--color-palette-primary-43);
+    --color-brand-haze: var(--color-palette-neutral-30);
     --color-brand: var(--color-palette-brand-53);
     --color-brand-tint: var(--color-palette-brand-93);
     --color-series-1: var(--color-palette-series-1-55);
-    --color-series-2: var(--color-palette-series-2-58);
+    --color-series-2: var(--color-palette-series-2-55);
     --color-series-3: var(--color-palette-series-3-52);
     --color-series-4: var(--color-palette-series-4-55);
     --color-series-5: var(--color-palette-series-5-50);
@@ -862,15 +856,15 @@
       --color-border-strong: var(--color-palette-neutral-variant-49);
       --color-text: var(--color-palette-neutral-93);
       --color-text-muted: var(--color-palette-neutral-variant-70);
-      --color-accent: var(--color-palette-accent-64);
-      --color-accent-hover: var(--color-palette-accent-72);
-      --color-accent-fill: var(--color-palette-accent-48);
-      --color-accent-fill-hover: var(--color-palette-accent-45);
-      --color-accent-contrast: var(--color-palette-accent-100);
+      --color-accent: var(--color-palette-accent-93);
+      --color-accent-hover: var(--color-palette-accent-100);
+      --color-accent-fill: var(--color-palette-accent-93);
+      --color-accent-fill-hover: var(--color-palette-accent-84);
+      --color-accent-contrast: var(--color-palette-accent-8);
       --color-success: var(--color-palette-success-82);
       --color-warning: var(--color-palette-warning-84);
       --color-danger: var(--color-palette-danger-72);
-      --color-brand-haze: var(--color-palette-primary-85);
+      --color-brand-haze: var(--color-palette-neutral-variant-67);
       --color-brand: var(--color-palette-brand-55);
       --color-brand-tint: var(--color-palette-neutral-13);
       --color-series-1: var(--color-palette-series-1-67);

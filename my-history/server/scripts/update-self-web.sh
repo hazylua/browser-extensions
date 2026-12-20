@@ -29,7 +29,7 @@ fi
 rm -rf "$target_dir"
 mkdir -p "$target_dir/fonts"
 cp "$source_dir"/self-web.css "$source_dir"/tokens.css "$source_dir"/fonts.css \
-  "$source_dir"/base.css "$source_dir"/components.css "$source_dir"/patterns.css \
+  "$source_dir"/base.css "$source_dir"/components.css \
   "$source_dir"/utilities.css "$target_dir/"
 cp "$source_dir"/fonts/* "$target_dir/fonts/"
 cp "$1/LICENSE" "$1/LICENSE-CONTENT" "$target_dir/"

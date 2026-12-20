@@ -52,29 +52,34 @@ const name = t("app.name");
   <body>
     {navigation ? (
       <div data-scope="workbench-frame" data-part="frame">
-        {/* A popover, so the phone's More opens it as a drawer without scripts (SELF Web). */}
-        <aside
-          data-scope="workbench-frame"
-          data-part="sidebar"
+        {/* SELF's Sidebar, a popover so the phone's More opens it as a drawer without scripts
+    (SELF Web's workbench frame). */}
+        <div
+          data-scope="sidebar"
+          data-part="container"
+          data-look="list"
+          data-held="workbench-frame.sidebar"
           id="frame-sidebar"
           popover
+          role="navigation"
           aria-label={t("app.places")}
         >
-          <div data-scope="workbench-frame" data-part="side-top">
-            <div data-scope="workbench-frame" data-part="side-head">
-              <Wordmark href={appUrl("/")} name={name} held="workbench-frame.wordmark" />
-              <Button
-                variant="icon"
-                held="workbench-frame.close"
-                popovertarget="frame-sidebar"
-                popovertargetaction="hide"
-                aria-label={t("app.close")}
-                title={t("app.close")}
-                icon="x"
-              />
+          <div data-scope="sidebar" data-part="panel">
+            <div data-scope="sidebar" data-part="head">
+              <div data-scope="sidebar" data-part="head-content">
+                <Wordmark href={appUrl("/")} name={name} />
+                <Button
+                  variant="icon"
+                  popovertarget="frame-sidebar"
+                  popovertargetaction="hide"
+                  aria-label={t("app.close")}
+                  title={t("app.close")}
+                  icon="x"
+                />
+              </div>
             </div>
-            <nav data-scope="workbench-frame" data-part="nav" aria-label={t("app.main")}>
-              <div data-scope="workbench-frame" data-part="nav-group">
+            <div data-scope="sidebar" data-part="navigation">
+              <div data-scope="sidebar" data-part="places">
                 {places.map((place) => (
                   <NavItem
                     href={appUrl(place.href)}
@@ -85,16 +90,16 @@ const name = t("app.name");
                   </NavItem>
                 ))}
               </div>
-            </nav>
-          </div>
-          <div data-scope="workbench-frame" data-part="side-foot">
-            <div data-scope="workbench-frame" data-part="foot-nav">
-              <form method="post" action={appUrl("/logout")}>
-                <NavItem icon="log-out">{t("app.signOut")}</NavItem>
-              </form>
+            </div>
+            <div data-scope="sidebar" data-part="foot">
+              <div data-scope="sidebar" data-part="foot-content">
+                <form method="post" action={appUrl("/logout")}>
+                  <NavItem icon="log-out">{t("app.signOut")}</NavItem>
+                </form>
+              </div>
             </div>
           </div>
-        </aside>
+        </div>
         <header data-scope="workbench-frame" data-part="phone-bar">
           <Wordmark
             href={appUrl("/")}
