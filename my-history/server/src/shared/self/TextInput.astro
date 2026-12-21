@@ -1,12 +1,10 @@
 ---
-/** A SELF Text control around a native input, which carries the value part. */
 import type { HTMLAttributes } from "astro/types";
 
 import Icon from "./Icon.astro";
 
 type Props = {
   content?: "text" | "technical";
-  /** "search" draws the magnifier before the value. */
   kind?: "search";
   held?: string;
 } & HTMLAttributes<"input">;

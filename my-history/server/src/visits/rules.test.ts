@@ -36,7 +36,6 @@ test("toNewVisits of an empty batch is empty", () => {
 });
 
 describe("localDay", () => {
-  // 02:30 UTC on the 18th is still the 17th in São Paulo (UTC-3).
   const instant = new Date("2026-12-18T02:30:00Z");
   test("uses the visit's own time zone", () => {
     expect(localDay({ visitedAt: instant, timeZone: "America/Sao_Paulo" })).toBe("2026-12-17");

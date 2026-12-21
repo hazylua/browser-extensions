@@ -5,17 +5,12 @@ import { insertVisits } from "./store";
 import type { VisitBatch } from "./wire";
 
 export type RecordVisitsInput = {
-  /** The approved device whose key signed the request. */
   device: Device;
   batch: VisitBatch;
   ip: string | null;
   now: Date;
 };
 
-/**
- * Stores a batch from an approved device and notes when the device was last used, in one atomic
- * D1 batch. Visits the device already sent are skipped. Returns how many were new.
- */
 export async function recordVisits(
   db: Database,
   input: RecordVisitsInput,

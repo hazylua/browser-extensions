@@ -1,16 +1,11 @@
 import { button, el, icon, link, type Child } from "./self";
 
-/**
- * Markdown as a plain tree, which tools/markdown.ts makes at build time from an imported .md
- * file. Only the constructs the guides use have a shape here.
- */
 export type Inline =
   | { t: "text"; v: string }
   | { t: "span" | "strong" | "em"; c: Inline[] }
   | { t: "code"; v: string }
   | { t: "link"; href: string; c: Inline[] };
 
-/** A stretch of code and the kind of token it is (keyword, string…), or null for plain text. */
 export type CodeSpan = { k: string | null; v: string };
 
 export type Block =
@@ -20,7 +15,6 @@ export type Block =
   | { t: "table"; head: Inline[][]; rows: Inline[][][] }
   | { t: "code"; v: string; spans: CodeSpan[] };
 
-/** A document's sections: the blocks under each heading of `level`, and what comes before. */
 export function sections(blocks: readonly Block[], level: number) {
   const lead: Block[] = [];
   const found: { heading: Extract<Block, { t: "heading" }>; blocks: Block[] }[] = [];
@@ -34,12 +28,10 @@ export function sections(blocks: readonly Block[], level: number) {
   return { lead, sections: found };
 }
 
-/** The plain text of inline content, for titles. */
 export function plainText(inlines: readonly Inline[]): string {
   return inlines.map((inline) => ("v" in inline ? inline.v : plainText(inline.c))).join("");
 }
 
-/** The words of a code block's copy button, before and after a copy. */
 export type CopyLabels = { copy: string; copied: string };
 
 export function renderBlocks(blocks: readonly Block[], labels: CopyLabels): Node[] {
@@ -61,7 +53,6 @@ function renderBlock(block: Block, labels: CopyLabels): Node {
         block.ordered ? "ol" : "ul",
         {},
         ...block.items.map((item) =>
-          // A tight item is one paragraph: put its text straight in the li.
           el(
             "li",
             {},
@@ -112,7 +103,6 @@ function renderBlock(block: Block, labels: CopyLabels): Node {
   }
 }
 
-/** An icon button that copies `text`, then shows a check and says "copied" for two seconds. */
 function copyButton(text: string, labels: CopyLabels): HTMLButtonElement {
   const copy = button(labels.copy, {
     variant: "icon",
@@ -154,7 +144,6 @@ export function renderInlines(inlines: readonly Inline[]): Child[] {
       case "em":
         return el("em", {}, ...renderInlines(inline.c));
       case "link":
-        // A path into the repository means nothing inside the extension: keep only its words.
         return /^(https?:|#)/.test(inline.href)
           ? link(el("span", {}, ...renderInlines(inline.c)), inline.href)
           : el("span", {}, ...renderInlines(inline.c));

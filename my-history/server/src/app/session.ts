@@ -10,7 +10,6 @@ if (!isPasswordHash(AUTH_PASSWORD_HASH)) {
   );
 }
 
-/** The configured password hash, checked when the server starts. */
 export const passwordHash = AUTH_PASSWORD_HASH;
 
 /**
@@ -20,13 +19,11 @@ export const passwordHash = AUTH_PASSWORD_HASH;
  */
 export const SESSION_COOKIE = "__Secure-session";
 
-/** The app's own path without the trailing slash, so /logs/browsing matches too. */
 const COOKIE_PATH = appUrl("/").replace(/(.)\/$/, "$1");
 
 const COOKIE_OPTIONS = {
   httpOnly: true,
   secure: true,
-  // Strict keeps the cookie off every request another site starts, so none runs signed in.
   sameSite: "strict",
   path: COOKIE_PATH,
 } as const;

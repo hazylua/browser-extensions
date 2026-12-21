@@ -21,7 +21,6 @@ export function codeOf(key: PublicJwk): string {
   return pairingCode(thumbprintBytes(key));
 }
 
-/** Whether `signature` (base64url, r||s) signs `input` under `key`. False for any malformed part. */
 export async function verifySignature(
   key: PublicJwk,
   input: string,

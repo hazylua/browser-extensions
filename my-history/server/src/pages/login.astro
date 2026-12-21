@@ -12,13 +12,11 @@ import PasswordPrompt from "../shared/self/PasswordPrompt.astro";
 import { z } from "../shared/zod";
 
 const signInFormSchema = z.object({
-  // A bound on the length keeps a huge field from reaching the hash.
   password: z.string().min(1).max(1024),
 });
 
 const destination = redirectAfterSignIn(Astro.url.searchParams.get("next"));
 
-/** The client's IP address. Missing when the adapter can't tell, which only loosens throttling. */
 function clientAddress(): string | undefined {
   try {
     return Astro.clientAddress;
@@ -59,7 +57,6 @@ if (Astro.request.method === "POST") {
     }
   }
 } else {
-  // Already signed in: skip the form.
   const token = Astro.cookies.get(SESSION_COOKIE)?.value;
   if (token !== undefined && (await authenticate(database, token, new Date())) !== undefined) {
     return Astro.redirect(appUrl(destination), 303);
@@ -67,7 +64,6 @@ if (Astro.request.method === "POST") {
 }
 const { failures, windowMs } = SIGN_IN_LIMITS.perAddress;
 const hint = t("auth.hint", { failures, minutes: windowMs / 60_000 });
-// The status line's clock, in UTC: the Worker has no reader's time zone to go by.
 const now = new Date();
 const nowText = new Intl.DateTimeFormat(LOCALE, {
   dateStyle: "medium",

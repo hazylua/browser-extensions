@@ -4,7 +4,6 @@ import { button, el, navItem, part, tabBarItem, wordmark, type Child } from "./s
 export type Place = { href: string; label: string; icon: Glyph; current: boolean };
 
 export type FrameLabels = {
-  /** The wordmark's name after "://". */
   name: string;
   places: string;
   close: string;
@@ -12,11 +11,6 @@ export type FrameLabels = {
   home: string;
 };
 
-/**
- * SELF Web's workbench frame, as the server draws it (server/src/app/AppLayout.astro): a Sidebar
- * that the phone's More opens as a drawer, the phone bar, the page head and the tab bar. Replaces
- * the body's content with the frame holding `content`.
- */
 export function mountFrame(options: {
   labels: FrameLabels;
   places: readonly Place[];

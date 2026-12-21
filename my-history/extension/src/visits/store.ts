@@ -8,10 +8,6 @@ const BY_TIME = "visitedAt";
 
 let opened: Promise<IDBDatabase> | undefined;
 
-/**
- * The extension's own log, apart from the browser's history: clearing the browser's history
- * leaves it, and it leaves with the extension. Opened once per page or background run.
- */
 function database(): Promise<IDBDatabase> {
   opened ??= openDatabase(DATABASE, 1, (db) => {
     const visits = db.createObjectStore(VISITS, { keyPath: "id", autoIncrement: true });
@@ -38,13 +34,11 @@ export async function countVisits(): Promise<number> {
   return requestResult(visits.count());
 }
 
-/** How many visits have an id above `afterId`. */
 export async function countVisitsAfter(afterId: number): Promise<number> {
   const { visits } = await store("readonly");
   return requestResult(visits.count(IDBKeyRange.lowerBound(afterId, true)));
 }
 
-/** Visits with an id above `afterId`, oldest first: what a backend hasn't been sent yet. */
 export async function listVisitsAfter(afterId: number, limit: number): Promise<StoredVisit[]> {
   const { visits } = await store("readonly");
   return requestResult(
@@ -52,7 +46,6 @@ export async function listVisitsAfter(afterId: number, limit: number): Promise<S
   );
 }
 
-/** A page of the log, newest first, walking ids down until `limit` visits match. */
 export async function listVisits(query: VisitQuery): Promise<StoredVisit[]> {
   const { visits } = await store("readonly");
   const range = query.beforeId === undefined ? null : IDBKeyRange.upperBound(query.beforeId, true);
@@ -79,7 +72,6 @@ export async function listVisits(query: VisitQuery): Promise<StoredVisit[]> {
   });
 }
 
-/** Deletes visits shown before `visitedAt`. */
 export async function deleteVisitsBefore(visitedAt: number): Promise<void> {
   const { visits, done } = await store("readwrite");
   const index = visits.index(BY_TIME);
@@ -94,7 +86,6 @@ export async function deleteVisitsBefore(visitedAt: number): Promise<void> {
   await done;
 }
 
-/** Deletes the `count` visits with the lowest ids. */
 export async function deleteOldestVisits(count: number): Promise<void> {
   if (count <= 0) {
     return;
@@ -113,7 +104,6 @@ export async function deleteOldestVisits(count: number): Promise<void> {
   await done;
 }
 
-/** Deletes every visit with an id up to and including `id`. */
 export async function deleteVisitsThrough(id: number): Promise<void> {
   const { visits, done } = await store("readwrite");
   visits.delete(IDBKeyRange.upperBound(id));

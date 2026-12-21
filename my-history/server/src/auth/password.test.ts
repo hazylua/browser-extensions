@@ -21,7 +21,6 @@ describe("password hashes", () => {
   });
 
   test("treat Unicode compositions of the same text as the same password", async () => {
-    // "ã" and "é" as single code points, or as a letter plus a combining accent.
     const composed = "café com pão de queijo".normalize("NFC");
     const decomposed = composed.normalize("NFD");
     expect(decomposed).not.toBe(composed);
@@ -32,7 +31,6 @@ describe("password hashes", () => {
   });
 
   test("accept an equivalent cost written with other parameters", async () => {
-    // OWASP lists N = 2^16, r = 8, p = 2 alongside the default; it is exactly Workers' cap.
     expect(
       isPasswordHash(
         "scrypt:16:8:2:AAAAAAAAAAAAAAAAAAAAAA:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",

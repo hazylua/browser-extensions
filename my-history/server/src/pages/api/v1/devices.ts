@@ -4,10 +4,6 @@ import { database } from "../../../app/database";
 import { apiError, authErrorResponse, parseJson, readSignedRequest } from "../../../app/sync-api";
 import { registerDevice, registrationSchema, stateAnswer } from "../../../devices";
 
-/**
- * Registers a browser's key (api/sync.md). 202 while its code waits for the owner, 200 once
- * added, 403 once revoked, 401 for a bad signature, 429 when too many keys wait already.
- */
 export const POST: APIRoute = async ({ request }) => {
   const signed = await readSignedRequest(request);
   if (signed instanceof Response) {

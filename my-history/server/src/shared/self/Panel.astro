@@ -1,12 +1,9 @@
 ---
-/** A SELF Panel: a titled region, as a section with a real heading. */
 type Props = {
   title: string;
-  /** The id of the title, which names the region. */
   titleId: string;
   description?: string | undefined;
   level?: 1 | 2 | 3;
-  /** "flush" for a body that holds a table, which the panel frames. */
   body?: "padded" | "flush";
   class?: string;
 };

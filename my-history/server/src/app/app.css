@@ -1,13 +1,8 @@
-/*
-  What the app draws inside SELF's frames, which SELF Web draws (workbench frame, sign in).
-  Values come from SELF's tokens only.
-*/
 
 main :where(p) {
   margin: 0;
 }
 
-/* Native controls carrying SELF's value part fill their drawn box and leave the outline to it. */
 :is(input, select)[data-scope="text-control"][data-part="value"],
 input[data-scope="prompt"][data-part="value"] {
   flex: 1 1 auto;
@@ -17,7 +12,6 @@ input[data-scope="prompt"][data-part="value"] {
   outline: none;
 }
 
-/* The filter form: fields side by side, wrapping on narrow windows, buttons on their baseline. */
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -28,7 +22,6 @@ input[data-scope="prompt"][data-part="value"] {
   flex: 1 1 12rem;
 }
 
-/* A visit's address: one line, cut at the end, the whole of it in the link's title. */
 .visit-url {
   display: block;
   overflow: hidden;
@@ -42,7 +35,6 @@ input[data-scope="prompt"][data-part="value"] {
   text-decoration: underline;
 }
 
-/* A key shown once: mono, selectable whole, wrapping anywhere so it never overflows. */
 .issued-key {
   font-family: var(--font-mono);
   overflow-wrap: anywhere;
@@ -66,22 +58,14 @@ input[data-scope="prompt"][data-part="value"] {
   white-space: nowrap;
 }
 
-/* SELF Web sets every part's display, which beats the hidden attribute: keep hidden parts hidden
-   (the Prompt's show button until its script runs). */
 [data-scope][hidden] {
   display: none;
 }
 
-/* An Empty state fills its place (block-size 100%), which, after a table in a Panel, resolves
-   against the panel body's own height and spills under its clip: let it take its content's
-   height there. */
 [data-scope="panel"] [data-scope="empty-state"][data-part="container"] {
   block-size: auto;
 }
 
-/* A table whose names are addresses: the name column starts at 16rem and takes the room the other
-   columns leave, and a longer address ends in an ellipsis. SELF sizes the name column to its
-   content (minmax(min-content, 2fr)), so one long address pushed every other column out of view. */
 [data-scope="table"][data-part="container"][data-name-fit="truncate"]
   > [data-scope="table"][data-part="grid"] {
   grid-template-columns:
@@ -97,13 +81,10 @@ input[data-scope="prompt"][data-part="value"] {
   overflow: hidden;
 }
 
-/* A select's chevron lies over the native select: let a press on it reach the select. */
 [data-scope="text-control"][data-part="chevron"] {
   pointer-events: none;
 }
 
-/* A Menu on a native details element (MenuSelect): open while the details is, its summary drawn
-   as the trigger without the platform's marker. */
 details[data-scope="menu"][data-part="container"][open] {
   --menu-layer-display: flex;
 }
@@ -119,17 +100,14 @@ a[data-scope="menu-item"][data-part="container"] {
   text-decoration: none;
 }
 
-/* The log's search: its field and button sit in the toolbar's row with the menus. */
 .toolbar-search {
   display: contents;
 }
 
-/* A pairing code inside running text keeps the mono, as the extension shows it. */
 .code {
   font-family: var(--font-mono);
 }
 
-/* A tile's tint is mixed over the row, so it still shows when the hover fill matches it. */
 [data-scope="table"][data-part="row"] [data-scope="category"][data-kind="tile"] {
   --category-mark-background-color: color-mix(
     in srgb,

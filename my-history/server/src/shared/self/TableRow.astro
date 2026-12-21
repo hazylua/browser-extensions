@@ -1,13 +1,6 @@
 ---
-/**
- * One row of a SELF Table: the lead (the `lead` slot, such as a Category tile), the name (with a
- * detail line from `detail` or the `detail` slot), then the cells in the default slot and the
- * row's actions in the `end` slot. `kind: "group"` draws a
- * group's heading band.
- */
 type Props = {
   kind?: "row" | "group";
-  /** A second, muted line under the name. */
   detail?: string | undefined;
 };
 const { kind, detail } = Astro.props;

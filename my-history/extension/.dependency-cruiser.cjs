@@ -1,6 +1,3 @@
-// Enforces the bucket rules: buckets import each other only through index.ts, shared/ knows no
-// domain, and types and rules stay free of browser APIs. entrypoints/ wires buckets together,
-// like app/ in a web project.
 
 const ENTRY_POINTS = "^src/entrypoints/";
 const DOMAIN_FILES = "^src/[^/]+/(types|rules)(\\.ts$|/)";

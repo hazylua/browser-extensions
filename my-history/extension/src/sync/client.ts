@@ -1,12 +1,7 @@
 import { signRequest } from "../device";
 
-/** How a signed call went. */
 export type Answer = { kind: "answered"; status: number; body: unknown } | { kind: "unreachable" };
 
-/**
- * Calls the backend with a request signed by this browser's key. The backend is trusted for
- * being the https address the person typed. Never throws: a network failure is "unreachable".
- */
 export async function signedCall(
   keys: CryptoKeyPair,
   request: { method: "GET" | "POST"; url: string; payload?: unknown },
@@ -27,7 +22,6 @@ export async function signedCall(
         ...(request.payload === undefined ? {} : { "Content-Type": "application/json" }),
       },
       ...(request.payload === undefined ? {} : { body }),
-      // The backend needs no cookies; leaving them off keeps a signed-in session out of it.
       credentials: "omit",
       cache: "no-store",
     });
@@ -38,7 +32,6 @@ export async function signedCall(
   }
 }
 
-/** GETs the backend's discovery document, or undefined when the address doesn't answer. */
 export async function fetchDiscovery(url: string): Promise<unknown> {
   try {
     const response = await fetch(url, { credentials: "omit", cache: "no-store" });

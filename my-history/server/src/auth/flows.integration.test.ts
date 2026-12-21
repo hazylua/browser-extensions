@@ -75,7 +75,6 @@ describe("signIn", () => {
   test("refuses everyone once failures from all addresses reach the overall limit", async () => {
     const { failures } = SIGN_IN_LIMITS.overall;
     for (let index = 0; index < failures; index += 1) {
-      // Each address stays under its own limit.
       await insertSignInAttempt(db, {
         address: `203.0.113.${index}`,
         succeeded: false,

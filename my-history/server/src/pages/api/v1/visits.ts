@@ -5,12 +5,6 @@ import { apiError, authErrorResponse, parseJson, readSignedRequest } from "../..
 import { authenticate } from "../../../devices";
 import { recordVisits, visitBatchSchema } from "../../../visits";
 
-/**
- * Takes a batch of visits signed by an approved browser (api/sync.md). 200 with the count of new
- * visits; 400 for a body that isn't a batch; 401 for a bad signature or unknown key; 403 while
- * pending or once revoked; 413 past the size limit. The client address is the one Cloudflare saw
- * (CF-Connecting-IP), which a client can't forge through the edge.
- */
 export const POST: APIRoute = async ({ request }) => {
   const signed = await readSignedRequest(request);
   if (signed instanceof Response) {

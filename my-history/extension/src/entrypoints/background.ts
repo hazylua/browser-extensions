@@ -22,7 +22,6 @@ import {
   type Navigation,
 } from "../visits";
 
-/** How long after a visit a sync starts, so a burst of navigations goes as one request. */
 const SYNC_DELAY_MS = 2000;
 const SYNC_ALARM = "sync";
 const PRUNE_ALARM = "prune";
@@ -42,7 +41,6 @@ async function deviceInfo(): Promise<DeviceInfo> {
   };
 }
 
-/** Syncs when a backend is connected and its origin may still be reached. */
 async function sync() {
   const pairing = await readPairing();
   if (pairing === undefined) {
@@ -84,8 +82,6 @@ async function handle(request: Request): Promise<Response> {
 }
 
 export default defineBackground(() => {
-  // The address each tab last logged. Lost when the background stops, which only means the next
-  // single-page navigation in an old tab is logged even if it kept the address.
   const lastUrlByTab = new Map<number, string>();
   let syncTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -114,8 +110,6 @@ export default defineBackground(() => {
     () => void browser.tabs.create({ url: browser.runtime.getURL("/history.html") }),
   );
 
-  // Visits that didn't go out wait for the next minute's alarm; a pending backend is asked then
-  // whether its owner added the code. The log is trimmed to its limits every hour.
   void browser.alarms.create(SYNC_ALARM, { periodInMinutes: 1 });
   void browser.alarms.create(PRUNE_ALARM, { periodInMinutes: 60, delayInMinutes: 1 });
   browser.alarms.onAlarm.addListener((alarm) => {
@@ -132,7 +126,6 @@ export default defineBackground(() => {
     () => void pullAccountSettings().then((changed) => (changed ? prune() : undefined)),
   );
 
-  // The extension's own pages ask for these; nothing outside the extension can send them.
   browser.runtime.onMessage.addListener((message: unknown, sender) => {
     if (sender.id !== browser.runtime.id || !isRequest(message)) {
       return undefined;

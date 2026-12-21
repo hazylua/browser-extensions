@@ -9,15 +9,8 @@ import type { WxtViteConfig } from "wxt";
 
 import type { Block, CodeSpan, Inline } from "../src/shared/markdown";
 
-// vite is WXT's dependency, not this package's, so its Plugin type comes through WXT.
 type Plugin = Extract<NonNullable<WxtViteConfig["plugins"]>[number], { name: string }>;
 
-/**
- * Lets a page import a Markdown file as a plain tree of blocks (src/shared/markdown.ts), parsed
- * at build time. The page then builds DOM from it, so no HTML string reaches the extension.
- * Throws on Markdown the tree has no shape for, so a new construct fails the build instead of
- * vanishing from the page.
- */
 export function markdown(): Plugin {
   return {
     name: "my-history-markdown",
@@ -43,7 +36,6 @@ export function toBlocks(tokens: readonly Token[]): Block[] {
       }
       case "paragraph":
         return [{ t: "paragraph", c: toInlines((token as Tokens.Paragraph).tokens) }];
-      // A tight list item holds its text as a block-level text token.
       case "text":
         return [{ t: "paragraph", c: toInlines((token as Tokens.Text).tokens ?? [token]) }];
       case "list": {
@@ -100,11 +92,6 @@ function toInlines(tokens: readonly Token[]): Inline[] {
   });
 }
 
-/**
- * Code cut into spans by Prism's grammar for `lang`, each named by its outermost token's kind
- * (its alias when it has one, so JSON's null reads as a keyword). Code in a language Prism
- * doesn't know here stays one plain span.
- */
 export function highlight(code: string, lang: string | undefined): CodeSpan[] {
   const grammar = lang === undefined ? undefined : Prism.languages[lang];
   if (grammar === undefined) {
@@ -116,7 +103,6 @@ export function highlight(code: string, lang: string | undefined): CodeSpan[] {
       typeof token === "string" ? null : typeof token.alias === "string" ? token.alias : token.type;
     const text = typeof token === "string" ? token : textOf(token.content);
     const last = spans.at(-1);
-    // Neighbours of one kind merge, so the page builds fewer nodes.
     if (last !== undefined && last.k === kind) {
       last.v += text;
     } else {
@@ -136,7 +122,6 @@ function textOf(content: Prism.TokenStream): string {
   return textOf(content.content);
 }
 
-/** GitHub's heading anchors: lower case, punctuation dropped, spaces to dashes. */
 export function slug(text: string): string {
   return text
     .toLowerCase()
