@@ -1,4 +1,3 @@
-
 export function openDatabase(
   name: string,
   version: number,
