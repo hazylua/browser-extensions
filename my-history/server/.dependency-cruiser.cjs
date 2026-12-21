@@ -1,4 +1,3 @@
-
 const ENTRY_POINTS = "^src/(app|pages|actions)/|^src/middleware\\.ts$";
 const DOMAIN_FILES = "^src/[^/]+/(types|rules)(\\.ts$|/)";
 const SERVER_ONLY = "^src/[^/]+/(store|flows|tables|actions|secrets)(\\.ts$|/)";

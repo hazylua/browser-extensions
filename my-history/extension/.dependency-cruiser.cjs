@@ -1,4 +1,3 @@
-
 const ENTRY_POINTS = "^src/entrypoints/";
 const DOMAIN_FILES = "^src/[^/]+/(types|rules)(\\.ts$|/)";
 
