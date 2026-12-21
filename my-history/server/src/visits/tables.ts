@@ -12,7 +12,6 @@ export const visits = sqliteTable(
     account: text(),
     deviceId: text().notNull(),
     ip: text(),
-    // The devices row that sent it. Not a foreign key: nothing deletes approved devices.
     deviceRef: integer().notNull(),
     receivedAt: integer({ mode: "timestamp_ms" }).notNull(),
   },
@@ -20,7 +19,6 @@ export const visits = sqliteTable(
     index("visits_visited_at_idx").on(table.visitedAt, table.id),
     index("visits_device_idx").on(table.deviceId),
     index("visits_account_idx").on(table.account),
-    // A retried batch is stored once (api/sync.md).
     uniqueIndex("visits_device_time_url_unique").on(table.deviceRef, table.visitedAt, table.url),
   ],
 );

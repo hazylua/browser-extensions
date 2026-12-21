@@ -1,4 +1,3 @@
-/** Outcome of an operation whose failures are expected and handled by the caller. */
 export type Result<T, E> = { ok: true; value: T } | { ok: false; error: E };
 
 export function ok<T>(value: T): { ok: true; value: T } {

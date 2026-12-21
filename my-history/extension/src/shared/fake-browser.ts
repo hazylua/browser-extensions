@@ -1,7 +1,3 @@
-/**
- * Just enough of the WebExtension `browser` object for flows under test: storage.local in
- * memory. Tests mock "wxt/browser" with it.
- */
 export function fakeBrowser() {
   let items: Record<string, unknown> = {};
   const local = {

@@ -5,7 +5,6 @@ import type { SyncStatus } from "./types";
 const SENT_THROUGH_KEY = "sentThrough";
 const STATUS_KEY = "syncStatus";
 
-/** The id of the last visit the backend took. Visits after it are still to send. */
 export async function readSentThrough(): Promise<number> {
   const stored = (await browser.storage.local.get(SENT_THROUGH_KEY))[SENT_THROUGH_KEY];
   return typeof stored === "number" ? stored : 0;

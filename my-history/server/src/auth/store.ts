@@ -33,7 +33,6 @@ export async function insertSignInAttempt(db: Database, attempt: SignInAttempt):
   await db.insert(signInAttempts).values(attempt);
 }
 
-/** Failed attempts at or after `since`, from every address. */
 export function listFailedSignIns(
   db: Database,
   since: Date,

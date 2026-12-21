@@ -1,12 +1,5 @@
-/*
-  SELF Web for the extension's pages, plus what native elements need to carry its parts. The
-  rules here are unlayered, so they come after SELF Web's layers. Values come from SELF's tokens
-  only.
-*/
 @import "../../../vendor/self-web/self-web.css";
 
-/* A native input as a Text control's value: it fills the box and leaves the outline, focus ring
-   and fill to the container. */
 input[data-scope="text-control"][data-part="value"] {
   flex: 1 1 auto;
   inline-size: 100%;
@@ -15,8 +8,6 @@ input[data-scope="text-control"][data-part="value"] {
   outline: none;
 }
 
-/* A native checkbox lies over the drawn box, transparent: it keeps focus, keys, the form value
-   and the hit area. */
 [data-scope="checkbox"][data-part="box"] > input[data-native] {
   position: absolute;
   inset: -1px;
@@ -24,26 +15,20 @@ input[data-scope="text-control"][data-part="value"] {
   opacity: 0;
   cursor: inherit;
 }
-/* SELF draws `checked` as an axis the markup sets; here the drawn box follows the native state,
-   with the values SELF gives the "on" axis value. */
 [data-scope="checkbox"][data-part="container"]:has(> [data-part="box"] > input:checked) {
   --checkbox-box-background-color: var(--color-accent-fill);
   --checkbox-box-border-color: var(--color-accent-fill);
   --checkbox-mark-visibility: initial;
 }
 
-/* A Description list on dl: its dd has the platform's indent. */
 [data-scope="description-list"] dd {
   margin: 0;
 }
 
-/* The hidden attribute wins over the display that SELF's parts and the page's layouts set. */
 [hidden] {
   display: none !important;
 }
 
-/* A Dialog on the native dialog element, which brings the modal layer and Escape. SELF sets the
-   dialog's display and position, so the platform's closed and modal rules are restated. */
 dialog[data-scope="dialog"][data-part="container"]:not([open]) {
   display: none;
 }
@@ -62,7 +47,6 @@ main :where(p) {
   margin: 0;
 }
 
-/* Fields side by side, wrapping on narrow windows, buttons on their baseline. */
 .fields {
   display: flex;
   flex-wrap: wrap;
@@ -92,7 +76,6 @@ main :where(p) {
   display: none;
 }
 
-/* The pairing code: large mono, selectable whole. */
 .pairing-code {
   font-family: var(--font-mono);
   font-size: var(--size-type-title);
@@ -100,7 +83,6 @@ main :where(p) {
   user-select: all;
 }
 
-/* A visit's address: one line, cut at the end, the whole of it in the link's title. */
 .visit-url {
   display: block;
   overflow: hidden;
@@ -125,12 +107,10 @@ main :where(p) {
   white-space: nowrap;
 }
 
-/* A dialog's form only carries method="dialog"; the Dialog's parts lay out as its own children. */
 .dialog-form {
   display: contents;
 }
 
-/* A line under a checkbox saying what it does, in a Field description's look. */
 .hint {
   color: var(--color-text-muted);
   font-size: var(--size-type-small);
@@ -141,9 +121,6 @@ main :where(p) {
   gap: var(--size-space);
 }
 
-/* SELF Web 30.0.0 gives the page heading and the table toolbar's end a flex basis of 0, so on a
-   phone the page actions squeeze the title to a word a line and the toolbar's count runs into the
-   search button. A basis of their own makes them wrap to a line of their own instead. */
 [data-scope="workbench-frame"][data-part="heading"] {
   flex: 1 1 16rem;
 }
@@ -151,9 +128,6 @@ main :where(p) {
   flex: 1 0 auto;
 }
 
-/* A table whose names are addresses: the name column starts at 16rem and takes the room the other
-   columns leave, and a longer address ends in an ellipsis. SELF sizes the name column to its
-   content (minmax(min-content, 2fr)), so one long address pushed every other column out of view. */
 [data-scope="table"][data-part="container"][data-name-fit="truncate"]
   > [data-scope="table"][data-part="grid"] {
   grid-template-columns:
@@ -169,13 +143,10 @@ main :where(p) {
   overflow: hidden;
 }
 
-/* A select's chevron lies over the native select: let a press on it reach the select. */
 [data-scope="text-control"][data-part="chevron"] {
   pointer-events: none;
 }
 
-/* Guide text from Markdown (shared/markdown.ts). SELF Web has no prose styles yet, so the flow
-   here uses its type tokens: body text, title-size headings, mono code on the second surface. */
 .prose {
   display: flex;
   flex-direction: column;
@@ -186,7 +157,6 @@ main :where(p) {
 .prose :is(p, ul, ol, pre, table) {
   margin: 0;
 }
-/* Text keeps a readable measure; code and tables take the panel's width. */
 .prose > :is(p, ul, ol, h3, h4) {
   max-inline-size: 72ch;
 }
@@ -225,7 +195,6 @@ main :where(p) {
 .prose pre {
   overflow-x: auto;
   max-inline-size: 100%;
-  /* Room at the end for the copy button. */
   padding: 12px 48px 12px 16px;
   border-radius: 6px;
   background-color: var(--color-surface-2);
@@ -233,8 +202,6 @@ main :where(p) {
   font-size: var(--size-type-small);
   line-height: var(--line-height-type-small);
 }
-/* Code tokens take SELF's chart series, pulled toward the text color so they read as text
-   (series colors alone are made for marks, not for 4.5:1 type). */
 .prose pre [data-token] {
   --token: var(--color-text);
   color: color-mix(in oklab, var(--token), var(--color-text) 25%);

@@ -1,9 +1,3 @@
-/**
- * The Lucide glyphs the extension's pages draw, as SELF's icon catalog (designs
- * systems/self/icons/catalog.json) gives them, ISC license (MIT for the icons derived from
- * Feather). Each glyph is a list of SVG elements on a 24 grid; SELF sets the stroke width with
- * --size-icon-stroke.
- */
 export const GLYPHS = {
   "chevron-left": [["path", { d: "m15 18-6-6 6-6" }]],
   "chevron-right": [["path", { d: "m9 18 6-6-6-6" }]],

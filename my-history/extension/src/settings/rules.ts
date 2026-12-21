@@ -9,7 +9,6 @@ export const DEFAULT_SETTINGS: Settings = {
   followAccount: false,
 };
 
-/** Stored settings, with anything missing or malformed replaced by the default. */
 export function normalizeSettings(stored: Partial<Settings> | undefined): Settings {
   return {
     retention: normalizeRetention(stored?.retention),
@@ -25,7 +24,6 @@ export function normalizeSettings(stored: Partial<Settings> | undefined): Settin
   };
 }
 
-/** The settings that follow the browser account. followAccount itself stays per browser. */
 export function accountShare(settings: Settings): Omit<Settings, "followAccount"> {
   const { followAccount: _, ...shared } = settings;
   return shared;
@@ -33,11 +31,6 @@ export function accountShare(settings: Settings): Omit<Settings, "followAccount"
 
 export type ServerUrlError = "invalid" | "insecure";
 
-/**
- * A backend address as typed, cleaned to the form the rest of the extension uses: no trailing
- * slash, query or fragment. Only https is accepted, since the address is what the extension
- * trusts; plain http is allowed for this machine, for running a backend locally.
- */
 export function parseServerUrl(input: string): Result<string, ServerUrlError> {
   let url: URL;
   try {
@@ -52,7 +45,6 @@ export function parseServerUrl(input: string): Result<string, ServerUrlError> {
   return ok(`${url.origin}${url.pathname.replace(/\/+$/, "")}`);
 }
 
-/** The host permission pattern that lets the extension reach a backend. */
 export function originPattern(serverUrl: string): string {
   return `${new URL(serverUrl).origin}/*`;
 }

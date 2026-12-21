@@ -12,7 +12,6 @@ import {
 import { el, panel } from "../../shared/self";
 import { message, mountPage } from "../../ui";
 
-/** The text of a document's first heading, and the blocks after it. */
 function titled(blocks: readonly Block[]): { title: string; id: string; rest: Block[] } {
   const [first, ...rest] = blocks;
   if (first?.t !== "heading") {
@@ -27,10 +26,8 @@ const guideParts = sections(page.rest, 2);
 const api = titled(reference);
 const apiParts = sections(api.rest, 2);
 
-// The guide's sections are panels; the API reference is one more panel holding all of it.
 mountPage({
   title: page.title,
-  // The lead paragraph is the page's description.
   description: el(
     "span",
     {},

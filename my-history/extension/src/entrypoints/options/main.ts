@@ -74,7 +74,6 @@ const PAIRING: Record<PairingStatus, MessageName> = {
   revoked: "pairingRevoked",
 };
 
-// The log on this computer.
 const days = textInput({
   id: "days",
   name: "days",
@@ -143,7 +142,6 @@ const logForm = el(
   ]),
 );
 
-// Sync to a backend.
 const server = textInput({
   id: "server",
   name: "server",
@@ -200,7 +198,6 @@ const connected = el(
 );
 const syncResult = noticeSlot("sync-result");
 
-// This browser.
 const account = textInput({
   id: "account",
   name: "account",
@@ -347,7 +344,8 @@ connectForm.addEventListener("submit", (event) => {
     return;
   }
   setFieldError(serverField, undefined);
-  // Firefox grants permissions only from the click itself: request before any other await.
+  // Firefox grants permissions only from the click itself, before any other await:
+  // https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/permissions/request
   const granted = requestSyncPermissions(originPattern(parsed.value));
   void granted.then(async (allowed) => {
     if (!allowed) {

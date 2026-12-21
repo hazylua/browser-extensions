@@ -1,7 +1,6 @@
 import type { Outcome } from "./types";
 import type { Discovery } from "./wire";
 
-/** Visits per request. Backends take up to 500; smaller requests fail less on poor links. */
 export const BATCH_SIZE = 200;
 
 export const discoveryEndpoint = (serverUrl: string) => `${serverUrl}/api/v1`;
@@ -9,7 +8,6 @@ export const devicesEndpoint = (serverUrl: string) => `${serverUrl}/api/v1/devic
 export const deviceStateEndpoint = (serverUrl: string) => `${serverUrl}/api/v1/devices/me`;
 export const visitsEndpoint = (serverUrl: string) => `${serverUrl}/api/v1/visits`;
 
-/** What a signed answer means. `error` is the body's error code on a 4xx. */
 export function outcomeOf(status: number, error: string | undefined): Outcome {
   if (status === 202) {
     return "pending";
@@ -32,7 +30,6 @@ export function outcomeOf(status: number, error: string | undefined): Outcome {
   return "retry";
 }
 
-/** Whether a body is a backend's discovery document for a version this extension speaks. */
 export function isDiscovery(body: unknown): body is Discovery {
   return (
     typeof body === "object" &&

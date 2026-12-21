@@ -10,10 +10,6 @@ import type { PublicJwk, SignedHeaders } from "./types";
 const ECDSA = { name: "ECDSA", namedCurve: "P-256" } as const;
 const SIGN = { name: "ECDSA", hash: "SHA-256" } as const;
 
-/**
- * A new signing key pair. The private key is made non-exportable: no script, this extension's
- * own included, can read it out, so the key can't leave the profile it was made in.
- */
 export function generateDeviceKeys(): Promise<CryptoKeyPair> {
   return crypto.subtle.generateKey(ECDSA, false, ["sign", "verify"]);
 }
@@ -31,7 +27,6 @@ export async function bodyHash(body: string): Promise<string> {
   return toBase64Url(await sha256(body));
 }
 
-/** The key's RFC 7638 thumbprint in base64url: its id in the sync API. */
 export async function thumbprintOf(key: PublicJwk): Promise<string> {
   return toBase64Url(await sha256(thumbprintInput(key)));
 }
@@ -40,7 +35,6 @@ export async function pairingCodeOf(key: PublicJwk): Promise<string> {
   return pairingCode(await sha256(thumbprintInput(key)));
 }
 
-/** The headers that sign one request. */
 export async function signRequest(
   keys: CryptoKeyPair,
   request: { method: string; url: string; body: string; timestamp: number },

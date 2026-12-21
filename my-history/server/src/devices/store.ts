@@ -32,11 +32,9 @@ export async function insertPendingDevice(
       status: "pending",
       createdAt: values.now,
     })
-    // Two registrations of one key racing: the second is the same pending row.
     .onConflictDoNothing();
 }
 
-/** Deletes pending keys registered before `before`, and returns how many pending keys remain. */
 export async function expirePending(db: Database, before: Date): Promise<number> {
   await db.delete(devices).where(and(eq(devices.status, "pending"), lt(devices.createdAt, before)));
   const [row] = await db
@@ -46,7 +44,6 @@ export async function expirePending(db: Database, before: Date): Promise<number>
   return row?.count ?? 0;
 }
 
-/** Approves the pending key with this code. Returns the device, or undefined when none waits. */
 export async function approveByCode(
   db: Database,
   code: string,
@@ -61,7 +58,6 @@ export async function approveByCode(
   return row === undefined ? undefined : toDevice(row);
 }
 
-/** Revokes an approved device. Returns whether one was. */
 export async function revokeDevice(db: Database, id: number, now: Date): Promise<boolean> {
   const rows = await db
     .update(devices)
@@ -71,7 +67,6 @@ export async function revokeDevice(db: Database, id: number, now: Date): Promise
   return rows.length > 0;
 }
 
-/** Every device the owner added, newest first, revoked ones included. */
 export async function listDevices(db: Database): Promise<Device[]> {
   const rows = await db
     .select()
@@ -89,7 +84,6 @@ export async function countPending(db: Database): Promise<number> {
   return row?.count ?? 0;
 }
 
-/** Notes a batch from the device, with what it says about itself now. */
 export function markDeviceUsed(db: Database, id: number, info: DeviceInfo, now: Date) {
   return db
     .update(devices)

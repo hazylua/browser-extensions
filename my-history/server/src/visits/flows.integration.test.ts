@@ -38,7 +38,6 @@ function batch(
   };
 }
 
-/** Registers a browser key and adds its code, as the extension and the owner would. */
 async function addDevice(): Promise<Device> {
   const key = await createTestBrowserKey();
   const registration = {

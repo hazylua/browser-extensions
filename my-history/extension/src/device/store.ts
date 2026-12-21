@@ -16,10 +16,6 @@ function database(): Promise<IDBDatabase> {
   return opened;
 }
 
-/**
- * This profile's signing keys, made the first time they are asked for. IndexedDB keeps the
- * CryptoKey objects themselves, so the private key is stored without ever being exported.
- */
 export async function readDeviceKeys(): Promise<CryptoKeyPair> {
   const db = await database();
   const stored = (await requestResult(
@@ -30,7 +26,6 @@ export async function readDeviceKeys(): Promise<CryptoKeyPair> {
   }
   const created = await generateDeviceKeys();
   const transaction = db.transaction(KEYS, "readwrite");
-  // add, not put: when two callers race, the second fails and reads the first one's keys.
   transaction.objectStore(KEYS).add(created, DEVICE_KEYS);
   try {
     await transactionDone(transaction);
@@ -40,17 +35,12 @@ export async function readDeviceKeys(): Promise<CryptoKeyPair> {
   }
 }
 
-/**
- * Forgets this profile's keys, so the next connection makes new ones with a new code. A backend
- * that removed the old key never accepts it again.
- */
 export async function forgetDeviceKeys(): Promise<void> {
   const transaction = (await database()).transaction(KEYS, "readwrite");
   transaction.objectStore(KEYS).delete(DEVICE_KEYS);
   await transactionDone(transaction);
 }
 
-/** The backend this browser syncs to, or undefined while it syncs nowhere. */
 export async function readPairing(): Promise<Pairing | undefined> {
   return (await browser.storage.local.get(PAIRING_KEY))[PAIRING_KEY] as Pairing | undefined;
 }

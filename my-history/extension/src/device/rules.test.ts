@@ -14,7 +14,6 @@ test("thumbprintInput sorts the required members (RFC 7638)", () => {
 });
 
 test("pairingCode is the first 60 bits in Crockford base32", () => {
-  // 0x00 0x44 0x32 0x14 0xC7 0x42 0x54 0xB6 ... -> 00000 00001 00010 00011 ...
   const bytes = new Uint8Array([0x00, 0x44, 0x32, 0x14, 0xc7, 0x42, 0x54, 0xb6, 0x35, 0xcf, 0, 0]);
   expect(pairingCode(bytes)).toBe("0123-4567-89AB");
   expect(pairingCode(new Uint8Array(32).fill(255))).toBe("ZZZZ-ZZZZ-ZZZZ");

@@ -158,7 +158,6 @@ let lastId: number | undefined;
 let lastDay: string | undefined;
 let listed = 0;
 
-/** The visit's time in the zone where it happened, with the time here in its title. */
 function timeCell(visit: StoredVisit): HTMLElement {
   const there = new Intl.DateTimeFormat(undefined, {
     timeStyle: "short",
@@ -182,7 +181,6 @@ function timeCell(visit: StoredVisit): HTMLElement {
 }
 
 function dayHeading(day: string): string {
-  // Noon UTC of that day reads as the same date in every zone.
   return new Intl.DateTimeFormat(undefined, { dateStyle: "full", timeZone: "UTC" }).format(
     Date.parse(`${day}T12:00:00Z`),
   );
@@ -238,7 +236,6 @@ async function load(reset: boolean): Promise<void> {
     ...(lastId === undefined ? {} : { beforeId: lastId }),
   });
   for (const group of groupByDay(page)) {
-    // A day that continues from the previous page keeps its one heading.
     if (group.day !== lastDay) {
       grid.append(tableRow(dayHeading(group.day), { kind: "group" }));
       lastDay = group.day;
@@ -268,7 +265,6 @@ more.addEventListener("click", () => void load(false));
 
 exportButton.addEventListener("click", () => {
   void (async () => {
-    // Walks the whole log a page at a time, so a big one doesn't sit in one getAll.
     const all: StoredVisit[] = [];
     let beforeId: number | undefined;
     for (;;) {

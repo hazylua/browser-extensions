@@ -6,7 +6,6 @@ import { expirePending, findDeviceByKeyId, insertPendingDevice } from "./store";
 import type { AuthError, Device, DeviceStatus, PublicJwk, SignedRequest } from "./types";
 import type { Registration } from "./wire";
 
-/** Whether a request is signed by `key`, by the sync API's rules. */
 async function isSignedBy(request: SignedRequest, key: PublicJwk): Promise<boolean> {
   if (request.timestamp === null || request.signature === null) {
     return false;
@@ -20,10 +19,6 @@ async function isSignedBy(request: SignedRequest, key: PublicJwk): Promise<boole
   return verifySignature(key, input, request.signature);
 }
 
-/**
- * The device that signed a request. Checks the timestamp first, so a stale request costs no
- * database lookup.
- */
 export async function authenticate(
   db: Database,
   request: SignedRequest,
@@ -41,10 +36,6 @@ export async function authenticate(
 
 export type RegisterError = AuthError | "too_many_pending";
 
-/**
- * Registers a browser's key, signed by that key. A new key becomes pending until the owner adds
- * its code; a known one answers its status. Returns the status.
- */
 export async function registerDevice(
   db: Database,
   request: SignedRequest,

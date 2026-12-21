@@ -22,7 +22,6 @@ import { readSentThrough, readStatus, writeSentThrough, writeStatus } from "./st
 import type { DeviceInfo, Outcome } from "./types";
 import type { DeviceRegistration, VisitBatch } from "./wire";
 
-/** Every call that sends visits or changes the pairing runs through this chain, one at a time. */
 let syncWork: Promise<unknown> = Promise.resolve();
 
 function serialized<T>(work: () => Promise<T>): Promise<T> {
@@ -42,7 +41,6 @@ function outcomeOfAnswer(answer: Answer): Outcome {
   return outcomeOf(answer.status, error);
 }
 
-/** The pairing as an outcome leaves it. Outcomes that say nothing about the pairing keep it. */
 function pairingAfter(pairing: Pairing, outcome: Outcome): Pairing {
   switch (outcome) {
     case "sent":
@@ -67,11 +65,6 @@ async function note(outcome: Outcome, now: number): Promise<void> {
 
 export type ConnectError = "unreachable" | "not_a_backend" | Outcome;
 
-/**
- * Connects this browser to a backend: checks the address answers the sync API, then asks the
- * backend to add this browser's key. Everything in the local log is sent once the
- * backend's owner adds the code. Returns how the backend answered the registration.
- */
 export function connect(
   serverUrl: string,
   device: DeviceInfo,
@@ -107,10 +100,6 @@ export function connect(
   });
 }
 
-/**
- * Stops syncing and drops this browser's key, so connecting again shows a new code. The local
- * log stays, and so does the backend's copy.
- */
 export function disconnect(): Promise<void> {
   return serialized(async () => {
     await writePairing(undefined);
@@ -118,7 +107,6 @@ export function disconnect(): Promise<void> {
   });
 }
 
-/** Asks a backend whose owner hasn't added the code yet whether they have. */
 async function checkPending(pairing: Pairing, keys: CryptoKeyPair, now: () => number) {
   const answer = await signedCall(
     keys,
@@ -138,11 +126,6 @@ async function checkPending(pairing: Pairing, keys: CryptoKeyPair, now: () => nu
   return outcome;
 }
 
-/**
- * Sends the visits the backend doesn't have yet, oldest first, a batch at a time, until none are
- * left or a batch doesn't go through. With `keepLocal` off, visits leave the local log once the
- * backend has them. Returns the last outcome, or undefined when nothing was to do.
- */
 export function syncNow(
   device: DeviceInfo,
   options: { keepLocal: boolean },
@@ -184,7 +167,6 @@ export function syncNow(
         await writePairing(pairingAfter(pairing, outcome));
         return outcome;
       }
-      // A rejected batch can't go through by sending it again, so it is skipped like a sent one.
       await writeSentThrough(last.id);
       if (!options.keepLocal && outcome === "sent") {
         await deleteVisitsThrough(last.id);

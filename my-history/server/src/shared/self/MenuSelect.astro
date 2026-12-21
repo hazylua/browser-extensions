@@ -1,16 +1,8 @@
 ---
-/**
- * A choice among a few values drawn whole with SELF: a Text control of the select kind opens a
- * Menu whose items are links, the chosen one checked. It needs no script to open (a native
- * details element) or to choose (each item goes to its own address); the script only closes it
- * on a press outside or Escape, as a menu does.
- */
 import Icon from "./Icon.astro";
 
 type Props = {
-  /** The control's accessible name, such as "Account". */
   label: string;
-  /** Where each choice goes, and whether it is the current one. */
   options: readonly { label: string; href: string; chosen: boolean }[];
   held?: string;
 };
@@ -67,7 +59,6 @@ const current = options.find((option) => option.chosen) ?? options[0];
       menu.querySelector("summary")?.focus();
     }
   });
-  // One menu open at a time.
   for (const menu of menus) {
     menu.addEventListener("toggle", () => {
       if (!menu.open) return;

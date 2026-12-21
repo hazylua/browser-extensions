@@ -39,7 +39,6 @@ const filter: VisitFilter = {
   deviceId: query.device || undefined,
 };
 
-// One more than a page tells whether an older page exists.
 const [rows, total, options] = await Promise.all([
   listVisits(database, { ...filter, beforeId: query.before }, PAGE_SIZE + 1),
   countVisits(database),
@@ -49,7 +48,6 @@ const visits = rows.slice(0, PAGE_SIZE);
 const olderId = rows.length > PAGE_SIZE ? visits.at(-1)?.id : undefined;
 const device = options.devices.find((candidate) => candidate.deviceId === filter.deviceId);
 
-/** The log's URL with the filter changed, back on its first page. */
 function logUrl(
   change: Partial<{ q: string; account: string; device: string; before: number }>,
 ): string {
@@ -68,7 +66,6 @@ function logUrl(
   return appUrl(search === "" ? "/" : `/?${search}`);
 }
 
-/** A visit's time in its own time zone, with the zone's short name, such as "14:02:11 GMT-3". */
 function localTime(visit: Visit): string {
   const timeZone = isKnownTimeZone(visit.timeZone) ? visit.timeZone : "UTC";
   return new Intl.DateTimeFormat(LOCALE, {
@@ -82,7 +79,6 @@ function localTime(visit: Visit): string {
 }
 
 function dayHeading(day: string): string {
-  // The day is a calendar date; formatting it at noon UTC keeps it on that date everywhere.
   return new Intl.DateTimeFormat(LOCALE, { dateStyle: "full", timeZone: "UTC" }).format(
     new Date(`${day}T12:00:00Z`),
   );

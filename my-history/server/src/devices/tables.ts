@@ -4,13 +4,9 @@ export const devices = sqliteTable(
   "devices",
   {
     id: integer().primaryKey({ autoIncrement: true }),
-    /** The key's RFC 7638 thumbprint, base64url: the MyHistory-Key header. */
     keyId: text().notNull().unique(),
-    /** The public key as JWK JSON, with only kty, crv, x and y. */
     publicKey: text().notNull(),
-    /** The pairing code, canonical (12 Crockford base32 characters, no dashes). */
     code: text().notNull().unique(),
-    /** The owner's name for the browser, set when adding it. */
     label: text(),
     deviceId: text().notNull(),
     browser: text().notNull(),

@@ -1,6 +1,3 @@
-// Prints the AUTH_PASSWORD_HASH for a password. Reads the password from the terminal without
-// echoing it, or from standard input when piped, never from the command line, where it would
-// land in the shell history.
 import { hashPassword, MIN_PASSWORD_LENGTH } from "../src/auth";
 import { readHidden, readPiped } from "./read-password";
 

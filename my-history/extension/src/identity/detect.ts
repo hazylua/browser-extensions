@@ -8,10 +8,10 @@ type UserAgentData = {
   getHighEntropyValues(hints: string[]): Promise<{ fullVersionList?: Brand[] }>;
 };
 
-/** The browser's name and version, read from the browser's own APIs rather than its user agent. */
 export async function detectBrowser(): Promise<BrowserInfo> {
   if (import.meta.env.FIREFOX) {
-    // Firefox-only API, missing from the Chrome-shaped types WXT ships.
+    // Firefox-only, so missing from the Chrome-shaped types WXT ships:
+    // https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/getBrowserInfo
     const runtime = browser.runtime as typeof browser.runtime & {
       getBrowserInfo(): Promise<{ name: string; version: string }>;
     };
@@ -31,10 +31,6 @@ export async function detectBrowser(): Promise<BrowserInfo> {
   return { name: "Chromium", version: "" };
 }
 
-/**
- * The email of the Google account signed in to this Chrome profile, whether or not sync is on.
- * Firefox has no such API, so it reads nothing there.
- */
 export async function readProfileEmail(): Promise<string | undefined> {
   if (import.meta.env.FIREFOX) {
     return undefined;

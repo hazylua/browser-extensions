@@ -29,7 +29,6 @@ async function hash(body: string): Promise<string> {
     .replace(/=+$/, "");
 }
 
-/** A backend that follows api/sync.md, checking every signature the way a real one must. */
 function fakeBackend() {
   const state = {
     publicKey: undefined as JsonWebKey | undefined,

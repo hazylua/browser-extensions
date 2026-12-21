@@ -6,22 +6,16 @@ import type { FilterOptions, NewVisit, Visit, VisitFilter } from "./types";
 
 const VISIT_COLUMNS = 11;
 
-/** INSERT statements for the rows, sized for D1, for the caller to run in one batch. */
 export function insertVisits(db: Database, rows: readonly NewVisit[]) {
   return inStatementSizedChunks(rows, VISIT_COLUMNS).map((chunk) =>
     db.insert(visits).values(chunk).onConflictDoNothing().returning({ id: visits.id }),
   );
 }
 
-/** `%`, `_` and the escape itself match literally in a LIKE pattern built from user text. */
 function containsPattern(text: string): string {
   return `%${text.replace(/[\\%_]/g, (character) => `\\${character}`)}%`;
 }
 
-/**
- * Visits matching the filter, newest first by when they were stored (id), at most `limit`.
- * Paging by id keeps a page stable while new visits arrive.
- */
 export function listVisits(db: Database, filter: VisitFilter, limit: number): Promise<Visit[]> {
   const conditions: SQL[] = [];
   if (filter.search) {

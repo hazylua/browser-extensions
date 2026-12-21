@@ -53,7 +53,6 @@ describe("signInBlockedUntil", () => {
   });
 
   test("over the limit, waits until few enough failures remain", () => {
-    // Four failures with a limit of three: sign-in opens when the second-oldest ages out.
     const failures = [minutesAgo(12), minutesAgo(8), minutesAgo(4), minutesAgo(1)];
 
     expect(signInBlockedUntil(failures, limit, now)).toEqual(

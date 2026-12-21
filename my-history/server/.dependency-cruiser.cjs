@@ -1,6 +1,3 @@
-// Enforces the bucket rules from ARCHITECTURE.md.
-// A bucket is any folder directly under src/ except the Astro entry points
-// (pages/, actions/, middleware.ts) and app/, which wires buckets together.
 
 const ENTRY_POINTS = "^src/(app|pages|actions)/|^src/middleware\\.ts$";
 const DOMAIN_FILES = "^src/[^/]+/(types|rules)(\\.ts$|/)";
@@ -70,7 +67,6 @@ module.exports = {
       name: "not-to-dev-dep",
       severity: "error",
       comment: "Runtime code must not depend on devDependencies.",
-      // test-database.ts is test support, used only by integration tests.
       from: { path: "^src/", pathNot: "\\.test\\.tsx?$|^src/shared/test-database\\.ts$" },
       to: { dependencyTypes: ["npm-dev"], dependencyTypesNot: ["type-only"] },
     },

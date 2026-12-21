@@ -1,7 +1,3 @@
-/**
- * Reads a request body as UTF-8 text, giving up once it passes `maxBytes`, so a public
- * endpoint can't be made to buffer an arbitrarily large body. Returns undefined when too large.
- */
 export async function readBodyWithLimit(
   request: Request,
   maxBytes: number,

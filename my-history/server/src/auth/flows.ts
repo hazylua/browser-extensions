@@ -21,28 +21,17 @@ import {
 import { createSessionToken, hashSessionToken } from "./tokens";
 import type { Session } from "./types";
 
-/** Attempts are kept this long, well past the longest throttling window. */
 const ATTEMPT_RETENTION_MS = 24 * 60 * 60 * 1000;
 
 export type SignInInput = {
   password: string;
-  /** The client's IP address, when the server knows it. */
   address: string | undefined;
-  /** The configured AUTH_PASSWORD_HASH. */
   passwordHash: string;
   now: Date;
 };
 
 export type SignInError = { kind: "throttled"; retryAt: Date } | { kind: "wrong_password" };
 
-/**
- * Checks the password and starts a session. Refuses without checking while the address, or
- * the site as a whole, has too many recent failures (see SIGN_IN_LIMITS); a refused attempt
- * isn't recorded, so waiting it out always works. Returns the token for the cookie.
- *
- * Two attempts racing past the limit check can both be verified: the limits are a brake on
- * guessing, not an exact count.
- */
 export async function signIn(
   db: Database,
   input: SignInInput,
@@ -96,11 +85,6 @@ export async function signIn(
   return ok({ token, session });
 }
 
-/**
- * The session a cookie's token belongs to, or undefined when there is none or it expired.
- * Pushes the expiry forward once half the lifetime has passed; the caller re-sends the cookie
- * when the returned expiry changed.
- */
 export async function authenticate(
   db: Database,
   token: string,
@@ -123,7 +107,6 @@ export async function authenticate(
   return { ...session, expiresAt };
 }
 
-/** Ends the session behind a token. Signing out twice is harmless. */
 export async function signOut(db: Database, token: string): Promise<void> {
   await deleteSession(db, hashSessionToken(token));
 }

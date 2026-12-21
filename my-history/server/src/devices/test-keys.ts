@@ -2,10 +2,6 @@ import { codeOf, thumbprintOf } from "./signatures";
 import { signingInput } from "./rules";
 import type { PublicJwk, SignedRequest } from "./types";
 
-/**
- * A browser's key for tests, signing requests the way the extension does. Exported for other
- * buckets' tests; nothing else imports it, so builds leave it out.
- */
 export async function createTestBrowserKey() {
   const keys = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, false, [
     "sign",

@@ -8,8 +8,6 @@ import Wordmark from "../shared/self/Wordmark.astro";
 import { t } from "./i18n";
 import "../../../vendor/self-web/self-web.css";
 import "./app.css";
-// The faces the app draws, preloaded so a cold visit paints in SELF's faces at once: SELF Web's
-// fonts are font-display optional, which keeps the fallback for the visit when a face is late.
 import plexSans400 from "../../../vendor/self-web/fonts/ibm-plex-sans-latin-400-normal.woff2?url";
 import plexSans500 from "../../../vendor/self-web/fonts/ibm-plex-sans-latin-500-normal.woff2?url";
 import plexSans600 from "../../../vendor/self-web/fonts/ibm-plex-sans-latin-600-normal.woff2?url";
@@ -18,14 +16,9 @@ import lilex400 from "../../../vendor/self-web/fonts/lilex-latin-400-normal.woff
 import ubuntu500 from "../../../vendor/self-web/fonts/ubuntu-latin-500-normal.woff2?url";
 
 type Props = {
-  /** The screen's title: the tab's name and, signed in, the page's one h1. */
   title: string;
-  /** One line under the title. */
   description?: string | undefined;
-  /** Path of the page inside the app, to mark its place as current. */
   current?: "/" | "/devices";
-  /** False on the sign-in page: SELF's Sign in prompt, the wordmark over the page, and the page's
-   * `foot` slot as the status line. */
   navigation?: boolean;
 };
 
@@ -53,8 +46,6 @@ const name = t("app.name");
   <body>
     {navigation ? (
       <div data-scope="workbench-frame" data-part="frame">
-        {/* SELF's Sidebar, a popover so the phone's More opens it as a drawer without scripts
-    (SELF Web's workbench frame). */}
         <div
           data-scope="sidebar"
           data-part="container"

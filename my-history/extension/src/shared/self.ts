@@ -1,15 +1,8 @@
 import { GLYPHS, type Glyph } from "./icons";
 
-/**
- * SELF Web's components as DOM builders for the extension's pages: the same markup the server's
- * Astro components write (server/src/shared/self/), built with DOM calls so no page needs HTML
- * strings or a framework.
- */
-
 export type Child = Node | string | null | undefined | false;
 type Attributes = Record<string, string | number | boolean | undefined>;
 
-/** An element with attributes and children. `false` and `undefined` attributes are left off. */
 export function el<K extends keyof HTMLElementTagNameMap>(
   tag: K,
   attributes: Attributes = {},
@@ -27,14 +20,12 @@ export function el<K extends keyof HTMLElementTagNameMap>(
   return element;
 }
 
-/** The attributes that make an element a SELF part. */
 export function part(scope: string, name: string, more: Attributes = {}): Attributes {
   return { "data-scope": scope, "data-part": name, ...more };
 }
 
 const SVG = "http://www.w3.org/2000/svg";
 
-/** A glyph drawn as the part `name` of the component `scope`, stroked in the current color. */
 export function icon(scope: string, name: string, glyph: Glyph): SVGSVGElement {
   const svg = document.createElementNS(SVG, "svg");
   svg.setAttribute("data-scope", scope);
@@ -57,7 +48,6 @@ export function icon(scope: string, name: string, glyph: Glyph): SVGSVGElement {
   return svg;
 }
 
-/** SELF's Wordmark with only the scheme and the name: "://name". */
 export function wordmark(href: string, name: string, held?: string, label?: string) {
   return el(
     "a",
@@ -80,7 +70,6 @@ export type ButtonOptions = {
   type?: "button" | "submit";
 } & Attributes;
 
-/** A SELF Button. Its type defaults to "button", so it never submits by accident. */
 export function button(label: string, options: ButtonOptions = {}): HTMLButtonElement {
   const { variant, size, held, icon: glyph, type = "button", ...rest } = options;
   return el(
@@ -127,7 +116,6 @@ export function tabBarItem(
   );
 }
 
-/** A SELF Panel: a titled region whose body holds `children`. */
 export function panel(
   options: { title: string; id: string; description?: string; body?: "flush"; actions?: Child },
   ...children: Child[]
@@ -152,10 +140,6 @@ export function panel(
   );
 }
 
-/**
- * A SELF Link. One that leaves the extension shows the external glyph; it and any link marked
- * `newTab` open in a new tab.
- */
 export function link(label: Child, href: string, newTab = false) {
   const external = /^https?:/.test(href);
   return el(
@@ -170,7 +154,6 @@ export function link(label: Child, href: string, newTab = false) {
   );
 }
 
-/** A SELF Field: a label above its control, an optional description and an error line. */
 export function field(
   options: { for: string; label: string; description?: Child; descriptionId?: string },
   control: Node,
@@ -197,7 +180,6 @@ export function field(
   return container;
 }
 
-/** Shows or clears a field's error, marking its control invalid to match. */
 export function setFieldError(container: HTMLElement, message: string | undefined): void {
   const line = container.querySelector<HTMLElement>('[data-part="errorline"]');
   const error = container.querySelector<HTMLElement>('[data-part="error"]');
@@ -216,7 +198,6 @@ export function setFieldError(container: HTMLElement, message: string | undefine
   }
 }
 
-/** A SELF Text control around a native input, which carries the value part. */
 export function textInput(
   attributes: Attributes,
   options: { kind?: "search"; content?: "technical"; held?: string } = {},
@@ -235,10 +216,6 @@ export function textInput(
   return { container, input };
 }
 
-/**
- * A SELF Checkbox around a native checkbox, which keeps focus, keys and the hit area and sits
- * over the drawn box, transparent. The drawn box follows the native state (shared/self.css).
- */
 export function checkbox(label: string, attributes: Attributes) {
   const input = el("input", {
     type: "checkbox",
@@ -264,7 +241,6 @@ const NOTICE_GLYPH = {
 
 export type Tone = keyof typeof NOTICE_GLYPH;
 
-/** A SELF Notice, announced as an alert for danger and as a status otherwise. */
 export function notice(tone: Tone, message: string, title?: string) {
   return el(
     "div",
@@ -284,10 +260,6 @@ export function notice(tone: Tone, message: string, title?: string) {
   );
 }
 
-/**
- * A place for one result line: empty until `show` puts a Notice in it. Screen readers hear each
- * new notice through its own role.
- */
 export function noticeSlot(id?: string) {
   const slot = el("div", { class: "notice-slot", id });
   return {
@@ -301,7 +273,6 @@ export function noticeSlot(id?: string) {
   };
 }
 
-/** A SELF Description list on dl, whose values the page fills by id. */
 export function descriptionList(rows: readonly { label: string; id: string }[]) {
   return el(
     "dl",
@@ -331,7 +302,6 @@ export function emptyState(glyph: Glyph, title: string, message?: string) {
   );
 }
 
-/** A SELF Table's header: an empty lead, the name column, the value columns and the end. */
 export function tableHead(name: string, columns: readonly string[]) {
   return el(
     "div",
@@ -357,7 +327,6 @@ export function tableHead(name: string, columns: readonly string[]) {
   );
 }
 
-/** One row of a SELF Table: the name (with an optional detail line), cells and end actions. */
 export function tableRow(
   name: Child,
   options: { kind?: "group"; detail?: string; cells?: Node[]; end?: Child } = {},

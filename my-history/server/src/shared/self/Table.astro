@@ -1,25 +1,12 @@
 ---
-/**
- * A SELF Table (29.0.0 anatomy): an optional toolbar, a grid holding the header and the rows,
- * and an optional footer. Rows are the default slot; the header is built from `columns`. Divs
- * carry ARIA table roles, since SELF lays the header and rows in one CSS grid.
- */
 type Props = {
-  /** The name column's heading. */
   name: string;
-  /** The headings of the value columns, in order; `end` aligns a column of numbers. */
   columns: readonly { label: string; align?: "start" | "end" }[];
   look?: "ledger" | "grid" | "desk";
-  /** "tile" when each row leads with a Category tile. */
   lead?: "none" | "tile";
-  /** "in-panel" inside a Panel's body, which frames it. */
   frame?: "framed" | "in-panel";
-  /** "actions" when rows end with buttons. */
   end?: "none" | "actions";
-  /** The id of the heading that names the table. */
   labelledby: string;
-  /** "truncate" lets a long name (an address) shrink and end in an ellipsis instead of widening
-   * its column until the other columns leave the view. */
   nameFit?: "content" | "truncate";
 };
 const { name, columns, look, lead, frame, end, labelledby, nameFit } = Astro.props;

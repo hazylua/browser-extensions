@@ -1,8 +1,3 @@
-/**
- * The Lucide glyphs the app draws, as SELF's icon catalog (designs systems/self/icons/catalog.json)
- * gives them, ISC license (MIT for the icons derived from Feather). Each glyph is a list of SVG
- * elements on a 24 grid; SELF sets the stroke width with --size-icon-stroke.
- */
 export const GLYPHS = {
   "chevron-left": [["path", { d: "m15 18-6-6 6-6" }]],
   "chevron-right": [["path", { d: "m9 18 6-6-6-6" }]],
@@ -97,10 +92,6 @@ export type Glyph = keyof typeof GLYPHS;
 
 const ATTRIBUTE_NAME = /^[a-z][a-z0-9-]*$/;
 
-/**
- * A glyph's elements as SVG markup, stroked in the current color. The catalog is the app's own
- * data, but names and values are still checked and escaped so the markup can't break out.
- */
 export function glyphMarkup(glyph: Glyph): string {
   const elements: readonly (readonly [string, Record<string, string | number>])[] = GLYPHS[glyph];
   return elements

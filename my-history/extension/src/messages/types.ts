@@ -1,7 +1,6 @@
 import type { PairingStatus } from "../device";
 import type { ConnectError, Outcome } from "../sync";
 
-/** What the extension's pages ask the background for. */
 export type Request =
   | { type: "connect"; serverUrl: string }
   | { type: "sync-now" }
