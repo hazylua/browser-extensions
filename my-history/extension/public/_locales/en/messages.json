@@ -3,7 +3,7 @@
     "message": "myHistory"
   },
   "extensionDescription": {
-    "message": "A log of visited pages, apart from the browser's history, with optional sync to a backend."
+    "message": "A log of visited pages, with optional sync to a backend."
   },
   "optionsTitle": {
     "message": "Settings"
@@ -32,10 +32,7 @@
     }
   },
   "followAccountLabel": {
-    "message": "Use these settings in my other browsers"
-  },
-  "followAccountHint": {
-    "message": "Synced through the browser account, without the log."
+    "message": "Sync these settings through the browser account"
   },
   "saveButton": {
     "message": "Save settings"

@@ -97,7 +97,6 @@ const maxVisits = textInput({
 });
 const followAccount = checkbox(message("followAccountLabel"), {
   id: "follow-account",
-  "aria-describedby": "follow-account-hint",
 });
 const logResult = noticeSlot("log-result");
 const logForm = el(
@@ -128,12 +127,7 @@ const logForm = el(
       maxVisits.container,
     ),
   ),
-  el(
-    "div",
-    { class: "choice" },
-    followAccount.container,
-    el("span", { class: "hint", id: "follow-account-hint" }, message("followAccountHint")),
-  ),
+  followAccount.container,
   button(message("saveButton"), { type: "submit", variant: "primary" }),
   logResult.element,
   descriptionList([
