@@ -38,10 +38,10 @@
     "message": "Use these settings in my other browsers"
   },
   "followAccountHint": {
-    "message": "Through Firefox Sync or Chrome sync. The log itself never goes there."
+    "message": "Syncs through your browser account, without the log."
   },
   "saveButton": {
-    "message": "Save"
+    "message": "Save settings"
   },
   "statusStored": {
     "message": "Visits stored"
@@ -92,10 +92,10 @@
     "message": "Account"
   },
   "accountHintChrome": {
-    "message": "Empty uses this profile's Google account."
+    "message": "Leave empty to use this profile's Google account."
   },
   "accountHintFirefox": {
-    "message": "Firefox doesn't share its signed-in account, so name it here."
+    "message": "Shown beside this browser's visits on the backend."
   },
   "keepLocalLabel": {
     "message": "Keep visits here after the backend has them"
@@ -131,31 +131,31 @@
     "message": "Use https. Plain http is only allowed for localhost."
   },
   "errorPermission": {
-    "message": "Allow access to the backend to connect."
+    "message": "Access to the backend was denied. Connect again and allow it."
   },
   "errorRetention": {
     "message": "Enter whole numbers within the limits."
   },
   "errorUnreachable": {
-    "message": "No answer from that address."
+    "message": "No answer from that address. Check it and try again."
   },
   "errorNotBackend": {
-    "message": "No sync API at that address."
+    "message": "No sync API at that address. Check the full path."
   },
   "resultSaved": {
-    "message": "Saved."
+    "message": "Saved"
   },
   "resultConnecting": {
     "message": "Connecting…"
   },
   "resultSent": {
-    "message": "Synced."
+    "message": "Synced"
   },
   "resultPending": {
     "message": "Connected. Add the code below on the backend."
   },
   "resultRefused": {
-    "message": "The backend refused this browser."
+    "message": "The backend refused this browser. Connect it again."
   },
   "resultRejected": {
     "message": "The backend couldn't read the visits. Update the extension or the backend."
@@ -199,25 +199,25 @@
     "message": "Show older"
   },
   "historyEmpty": {
-    "message": "No visits stored."
+    "message": "No visits yet"
   },
   "historyNoMatch": {
-    "message": "No visits match."
+    "message": "No visits match"
   },
   "historyExport": {
     "message": "Export as JSON"
   },
   "historyClear": {
-    "message": "Delete everything"
+    "message": "Delete all visits"
   },
   "historyClearConfirm": {
-    "message": "Deletes every visit on this computer. A backend's copy stays."
+    "message": "This can't be undone. A backend's copy stays."
   },
   "historyCleared": {
-    "message": "Deleted."
+    "message": "Deleted"
   },
   "historyOffloaded": {
-    "message": "Synced visits are deleted here, so older ones are only on the backend."
+    "message": "Older visits are only on the backend."
   },
   "cancelButton": {
     "message": "Cancel"
@@ -278,7 +278,7 @@
     "message": "Change or clear the search."
   },
   "historyClearTitle": {
-    "message": "Delete every visit?"
+    "message": "Delete all visits?"
   },
   "statusNotConnected": {
     "message": "Not connected"

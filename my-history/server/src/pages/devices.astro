@@ -101,24 +101,13 @@ const nameOf = (device: Device) =>
           content="technical"
           autocomplete="off"
           spellcheck="false"
-          placeholder="7F3K-Q2MD-9XAB"
           maxlength={40}
           aria-describedby={codeError === undefined ? "code-hint" : "code-hint code-error"}
           aria-invalid={codeError === undefined ? undefined : "true"}
         />
       </Field>
-      <Field
-        for="label"
-        label={t("devices.label")}
-        description={t("devices.labelHint")}
-        descriptionId="label-hint"
-      >
-        <TextInput
-          id="label"
-          name="label"
-          maxlength={MAX_LABEL_LENGTH}
-          aria-describedby="label-hint"
-        />
+      <Field for="label" label={t("devices.label")}>
+        <TextInput id="label" name="label" maxlength={MAX_LABEL_LENGTH} />
       </Field>
       <Button type="submit" variant="primary">
         {t("devices.add")}
