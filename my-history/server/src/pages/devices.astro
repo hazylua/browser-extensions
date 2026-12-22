@@ -73,9 +73,7 @@ const nameOf = (device: Device) =>
 
 <AppLayout title={t("devices.title")} current="/devices">
   {added === undefined ? null : (
-    <Notice tone="success" title={t("devices.addedTitle")}>
-      {t("devices.addedMessage", { name: nameOf(added) })}
-    </Notice>
+    <Notice tone="success">{t("devices.addedNotice", { name: nameOf(added) })}</Notice>
   )}
   {revoked ? <Notice tone="neutral">{t("devices.revokedNotice")}</Notice> : null}
 
