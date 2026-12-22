@@ -116,6 +116,7 @@ const confirmButton = button(message("historyClear"), {
   value: "confirm",
   held: "dialog.primary",
 });
+const confirmText = el("div", part("dialog", "content"));
 const dialog = el(
   "dialog",
   part("dialog", "container", { "data-surface": "desk", "aria-labelledby": "clear-title" }),
@@ -127,11 +128,7 @@ const dialog = el(
       part("dialog", "head"),
       el("span", part("dialog", "title", { id: "clear-title" }), message("historyClearTitle")),
     ),
-    el(
-      "div",
-      part("dialog", "body"),
-      el("div", part("dialog", "content"), message("historyClearConfirm")),
-    ),
+    el("div", part("dialog", "body"), confirmText),
     el(
       "div",
       part("dialog", "actions"),
@@ -219,7 +216,9 @@ function visitRow(visit: StoredVisit): HTMLElement {
 }
 
 async function showTotal(): Promise<void> {
-  description.textContent = message("historyDescription", numbers.format(await countVisits()));
+  const total = await countVisits();
+  description.textContent = message("historyDescription", numbers.format(total));
+  clearButton.disabled = total === 0;
 }
 
 async function load(reset: boolean): Promise<void> {
@@ -291,7 +290,15 @@ exportButton.addEventListener("click", () => {
   })();
 });
 
-clearButton.addEventListener("click", () => dialog.showModal());
+clearButton.addEventListener("click", () => {
+  void countVisits().then((total) => {
+    confirmText.textContent =
+      total === 1
+        ? message("historyClearConfirmOne")
+        : message("historyClearConfirm", numbers.format(total));
+    dialog.showModal();
+  });
+});
 dialog.addEventListener("close", () => {
   if (dialog.returnValue === "confirm") {
     void clearVisits().then(async () => {
