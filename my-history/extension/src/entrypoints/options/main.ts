@@ -154,12 +154,7 @@ const serverField = field(
   {
     for: "server",
     label: message("serverLabel"),
-    description: el(
-      "span",
-      {},
-      `${message("serverHint")} `,
-      link(message("serverGuide"), browser.runtime.getURL("/guide.html"), true),
-    ),
+    description: link(message("serverGuide"), browser.runtime.getURL("/guide.html"), true),
     descriptionId: "server-hint",
   },
   server.container,
@@ -239,7 +234,6 @@ const browserForm = el(
 mountPage({
   current: "/options.html",
   title: message("optionsTitle"),
-  description: message("optionsIntro"),
   content: [
     panel({ title: message("logHeading"), id: "log-heading" }, logForm),
     panel(

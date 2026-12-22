@@ -3,13 +3,10 @@
     "message": "myHistory"
   },
   "extensionDescription": {
-    "message": "Keeps its own log of the pages you visit, apart from the browser's history, and can sync it to a backend you choose."
+    "message": "A log of visited pages, apart from the browser's history, with optional sync to a backend."
   },
   "optionsTitle": {
     "message": "Settings"
-  },
-  "optionsIntro": {
-    "message": "Your log stays on this computer unless you connect a backend."
   },
   "logHeading": {
     "message": "Log on this computer"
@@ -38,7 +35,7 @@
     "message": "Use these settings in my other browsers"
   },
   "followAccountHint": {
-    "message": "Syncs through your browser account, without the log."
+    "message": "Synced through the browser account, without the log."
   },
   "saveButton": {
     "message": "Save settings"
@@ -58,9 +55,6 @@
   "serverLabel": {
     "message": "Backend address"
   },
-  "serverHint": {
-    "message": "A server you run."
-  },
   "connectButton": {
     "message": "Connect"
   },
@@ -71,7 +65,7 @@
     "message": "State"
   },
   "pairingPending": {
-    "message": "Waiting for you to add this browser on the backend"
+    "message": "Not approved on the backend"
   },
   "pairingApproved": {
     "message": "Syncing"
@@ -92,16 +86,16 @@
     "message": "Account"
   },
   "accountHintChrome": {
-    "message": "Leave empty to use this profile's Google account."
+    "message": "Default: this profile's Google account"
   },
   "accountHintFirefox": {
     "message": "Shown beside this browser's visits on the backend."
   },
   "keepLocalLabel": {
-    "message": "Keep visits here after the backend has them"
+    "message": "Keep synced visits in this browser"
   },
   "keepLocalHint": {
-    "message": "When off, visits are deleted here once synced."
+    "message": "When off, synced visits are deleted from this browser."
   },
   "statusHeading": {
     "message": "This browser"
@@ -131,16 +125,16 @@
     "message": "Use https. Plain http is only allowed for localhost."
   },
   "errorPermission": {
-    "message": "Access to the backend was denied. Connect again and allow it."
+    "message": "Not connected: access to the backend was denied."
   },
   "errorRetention": {
     "message": "Enter whole numbers within the limits."
   },
   "errorUnreachable": {
-    "message": "No answer from that address. Check it and try again."
+    "message": "Not connected: no answer from that address."
   },
   "errorNotBackend": {
-    "message": "No sync API at that address. Check the full path."
+    "message": "Not connected: no sync API at that address. Check the full path."
   },
   "resultSaved": {
     "message": "Saved"
@@ -152,7 +146,7 @@
     "message": "Synced"
   },
   "resultPending": {
-    "message": "Connected. Add the code below on the backend."
+    "message": "Connected"
   },
   "resultRefused": {
     "message": "The backend refused this browser. Connect it again."
@@ -161,10 +155,10 @@
     "message": "The backend couldn't read the visits. Update the extension or the backend."
   },
   "resultRetry": {
-    "message": "Backend unreachable. Visits wait here until it answers."
+    "message": "Not synced: the backend is unreachable."
   },
   "resultNothingToSend": {
-    "message": "Nothing to sync."
+    "message": "Nothing to sync"
   },
   "resultDisconnected": {
     "message": "Disconnected. Both copies of the log stay."
@@ -199,7 +193,7 @@
     "message": "Show older"
   },
   "historyEmpty": {
-    "message": "No visits yet"
+    "message": "No visits"
   },
   "historyNoMatch": {
     "message": "No visits match"
@@ -271,20 +265,14 @@
   "historyMatches": {
     "message": "Matching visits, newest first"
   },
-  "historyEmptyMessage": {
-    "message": "Pages you open show up here."
-  },
-  "historyNoMatchMessage": {
-    "message": "Change or clear the search."
-  },
   "historyClearTitle": {
-    "message": "Delete all visits?"
+    "message": "Delete all visits"
   },
   "statusNotConnected": {
     "message": "Not connected"
   },
   "serverGuide": {
-    "message": "How to build one"
+    "message": "How to set up a backend"
   },
   "copyButton": {
     "message": "Copy"
