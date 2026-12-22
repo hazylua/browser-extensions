@@ -161,7 +161,7 @@
     "message": "Nothing to sync"
   },
   "resultDisconnected": {
-    "message": "Disconnected. Both copies of the log stay."
+    "message": "Disconnected"
   },
   "historyTitle": {
     "message": "Log"
@@ -204,8 +204,16 @@
   "historyClear": {
     "message": "Delete all visits"
   },
+  "historyClearConfirmOne": {
+    "message": "This will permanently delete 1 visit from this browser."
+  },
   "historyClearConfirm": {
-    "message": "This can't be undone. A backend's copy stays."
+    "message": "This will permanently delete $COUNT$ visits from this browser.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "historyCleared": {
     "message": "Deleted"

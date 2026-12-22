@@ -82,7 +82,7 @@
     "revoked": "Removed",
     "revoke": "Remove",
     "revokeLabel": "Remove {{name}}",
-    "revokedNotice": "Removed. The visits it already synced stay.",
+    "revokedNotice": "Removed",
     "emptyTitle": "No browsers",
     "count_one": "{{count}} browser",
     "count_other": "{{count}} browsers",
