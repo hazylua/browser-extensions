@@ -71,7 +71,7 @@ const nameOf = (device: Device) =>
   device.label ?? `${device.browser} ${device.browserVersion}`.trim();
 ---
 
-<AppLayout title={t("devices.title")} description={t("devices.description")} current="/devices">
+<AppLayout title={t("devices.title")} current="/devices">
   {added === undefined ? null : (
     <Notice tone="success" title={t("devices.addedTitle")}>
       {t("devices.addedMessage", { name: nameOf(added) })}
@@ -122,7 +122,7 @@ const nameOf = (device: Device) =>
     body="flush"
   >
     {devices.length === 0 ? (
-      <EmptyState icon="info" title={t("devices.emptyTitle")} message={t("devices.emptyMessage")} />
+      <EmptyState icon="info" title={t("devices.emptyTitle")} />
     ) : (
       <Table
         name={t("devices.name")}

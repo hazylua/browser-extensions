@@ -252,8 +252,8 @@ async function load(reset: boolean): Promise<void> {
     listed > 0
       ? ""
       : query === ""
-        ? emptyState("history", message("historyEmpty"), message("historyEmptyMessage"))
-        : emptyState("search", message("historyNoMatch"), message("historyNoMatchMessage")),
+        ? emptyState("history", message("historyEmpty"))
+        : emptyState("search", message("historyNoMatch")),
   );
 }
 
