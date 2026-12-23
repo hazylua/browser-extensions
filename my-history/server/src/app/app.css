@@ -11,6 +11,23 @@ input[data-scope="prompt"][data-part="value"] {
   outline: none;
 }
 
+dialog[data-scope="dialog"][data-part="container"]:not([open]) {
+  display: none;
+}
+dialog[data-scope="dialog"][data-part="container"]:modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  block-size: fit-content;
+  max-inline-size: min(32rem, 100vw - 2rem);
+}
+dialog[data-scope="dialog"][data-part="container"]::backdrop {
+  background: color-mix(in srgb, var(--color-text) 40%, transparent);
+}
+.dialog-form {
+  display: contents;
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;

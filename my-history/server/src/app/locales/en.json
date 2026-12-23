@@ -9,6 +9,7 @@
     "signOut": "Sign out",
     "places": "Places",
     "close": "Close",
+    "cancel": "Cancel",
     "more": "More",
     "home": "Log, home"
   },
@@ -77,6 +78,8 @@
     "revoked": "Removed",
     "revoke": "Remove",
     "revokeLabel": "Remove {{name}}",
+    "revokeEffect": "It will stop syncing until you add it again with a new code from the extension.",
+    "revokeConfirm": "Remove browser",
     "emptyTitle": "No browsers"
   },
   "errors": {

@@ -1,0 +1,30 @@
+---
+type Props = { id: string; title: string };
+
+const { id, title } = Astro.props;
+const titleId = `${id}-title`;
+---
+
+<dialog
+  data-scope="dialog"
+  data-part="container"
+  data-surface="desk"
+  id={id}
+  aria-labelledby={titleId}
+>
+  <form method="post" class="dialog-form">
+    <div data-scope="dialog" data-part="head">
+      <span data-scope="dialog" data-part="title" id={titleId}>
+        {title}
+      </span>
+    </div>
+    <div data-scope="dialog" data-part="body">
+      <div data-scope="dialog" data-part="content">
+        <slot />
+      </div>
+    </div>
+    <div data-scope="dialog" data-part="actions">
+      <slot name="actions" />
+    </div>
+  </form>
+</dialog>
