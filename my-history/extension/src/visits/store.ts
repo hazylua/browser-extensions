@@ -116,6 +116,12 @@ export async function deleteVisit(id: number): Promise<void> {
   await done;
 }
 
+export async function restoreVisit(visit: StoredVisit): Promise<void> {
+  const { visits, done } = await store("readwrite");
+  visits.put({ ...visit });
+  await done;
+}
+
 export async function clearVisits(): Promise<void> {
   const { visits, done } = await store("readwrite");
   visits.clear();

@@ -4,8 +4,9 @@ import { fakeBrowser } from "../shared/fake-browser";
 
 vi.mock("wxt/browser", () => ({ browser: fakeBrowser() }));
 
-const { connect, syncNow } = await import("./flows");
-const { addVisits, clearVisits, countVisits } = await import("../visits");
+const { connect, resendFrom, syncNow } = await import("./flows");
+const { addVisits, clearVisits, countVisits, deleteVisit, listVisits, restoreVisit } =
+  await import("../visits");
 const { readPairing } = await import("../device");
 const { readStatus } = await import("./store");
 const { browser } = await import("wxt/browser");
@@ -143,6 +144,26 @@ test("moves the log to the backend when local copies aren't kept", async () => {
   expect(await countVisits()).toBe(3);
   expect(await syncNow(device, { keepLocal: false }, now)).toBe("sent");
   expect(await countVisits()).toBe(0);
+});
+
+test("sends a visit that was restored after a sync had passed it", async () => {
+  const backend = fakeBackend();
+  backend.state.status = "approved";
+  vi.stubGlobal("fetch", backend.fetch);
+  await connect(SERVER, device, now);
+  await addVisits(visits(3));
+  const deleted = (await listVisits({ limit: 10 }))[1];
+  if (deleted === undefined) {
+    throw new Error("expected three visits");
+  }
+  await deleteVisit(deleted.id);
+  await syncNow(device, { keepLocal: true }, now);
+  expect(backend.state.stored).not.toContainEqual(expect.objectContaining({ url: deleted.url }));
+
+  await restoreVisit(deleted);
+  await resendFrom(deleted.id);
+  expect(await syncNow(device, { keepLocal: true }, now)).toBe("sent");
+  expect(backend.state.stored).toContainEqual(expect.objectContaining({ url: deleted.url }));
 });
 
 test("refuses an address that isn't a backend", async () => {

@@ -127,6 +127,14 @@ async function checkPending(pairing: Pairing, keys: CryptoKeyPair, now: () => nu
   return outcome;
 }
 
+export function resendFrom(visitId: number): Promise<void> {
+  return serialized(async () => {
+    if ((await readSentThrough()) >= visitId) {
+      await writeSentThrough(visitId - 1);
+    }
+  });
+}
+
 export function syncNow(
   device: DeviceInfo,
   options: { keepLocal: boolean },

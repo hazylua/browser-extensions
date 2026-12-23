@@ -13,6 +13,7 @@ import {
   tableRow,
   textInput,
 } from "../../shared/self";
+import { readSentThrough, resendFrom } from "../../sync";
 import { message, mountPage } from "../../ui";
 import {
   clearVisits,
@@ -20,6 +21,7 @@ import {
   deleteVisit,
   groupByDay,
   listVisits,
+  restoreVisit,
   type StoredVisit,
 } from "../../visits";
 
@@ -205,12 +207,42 @@ function visitRow(visit: StoredVisit): HTMLElement {
     { cells: [timeCell(visit)], end: remove },
   );
   remove.addEventListener("click", () => {
-    void deleteVisit(visit.id).then(async () => {
-      row.remove();
+    void (async () => {
+      const wasSent = visit.id <= (await readSentThrough());
+      await deleteVisit(visit.id);
+      replaceRow(row, deletedVisitRow(visit, wasSent));
       await updateClearButton();
-    });
+    })();
   });
   return row;
+}
+
+function deletedVisitRow(visit: StoredVisit, wasSent: boolean): HTMLElement {
+  const undo = button(message("historyUndo"), {
+    variant: "secondary",
+    size: "sm",
+    "aria-label": message("historyUndoLabel", visit.url),
+  });
+  const row = tableRow(
+    el("del", { class: "visit-url deleted", title: visit.url, dir: "ltr" }, visit.url),
+    { cells: [timeCell(visit)], end: undo },
+  );
+  undo.addEventListener("click", () => {
+    void (async () => {
+      await restoreVisit(visit);
+      if (!wasSent) {
+        await resendFrom(visit.id);
+      }
+      replaceRow(row, visitRow(visit));
+      await updateClearButton();
+    })();
+  });
+  return row;
+}
+
+function replaceRow(row: HTMLElement, next: HTMLElement): void {
+  row.replaceWith(next);
+  next.querySelector("button")?.focus();
 }
 
 async function updateClearButton(): Promise<void> {
