@@ -35,7 +35,31 @@ import {
 } from "../../settings";
 import { readSentThrough, readStatus, type ConnectError, type Outcome } from "../../sync";
 import { message, mountPage, type MessageName } from "../../ui";
-import { countVisits, countVisitsAfter, RETENTION_LIMITS } from "../../visits";
+import {
+  countVisits,
+  countVisitsAfter,
+  isWithinLimits,
+  RETENTION_LIMITS,
+  type Retention,
+} from "../../visits";
+
+function outcomeText(outcome: Outcome, httpStatus: number | undefined): string {
+  if (outcome !== "retry") {
+    return message(OUTCOMES[outcome]);
+  }
+  return httpStatus === undefined
+    ? message("resultRetry")
+    : message("resultRetryStatus", String(httpStatus));
+}
+
+function connectErrorText(error: ConnectError, httpStatus: number | undefined): string {
+  if (error === "not_a_backend") {
+    return message("errorNotBackend");
+  }
+  return error === "unreachable" || httpStatus === undefined
+    ? message("errorUnreachable")
+    : message("errorConnectStatus", String(httpStatus));
+}
 
 function ask(request: Request): Promise<Response> {
   return browser.runtime.sendMessage(request) as Promise<Response>;
@@ -56,23 +80,29 @@ const SERVER_ERRORS: Record<ServerUrlError, MessageName> = {
   invalid: "errorServerInvalid",
   insecure: "errorServerInsecure",
 };
-const OUTCOMES: Record<Outcome, [Tone, MessageName]> = {
-  sent: ["success", "resultSent"],
-  pending: ["neutral", "resultPending"],
-  refused: ["danger", "resultRefused"],
-  rejected: ["danger", "resultRejected"],
-  retry: ["warning", "resultRetry"],
+const OUTCOME_TONES: Record<Outcome, Tone> = {
+  sent: "success",
+  pending: "neutral",
+  refused: "danger",
+  rejected: "danger",
+  retry: "warning",
 };
-const CONNECT_ERRORS: Record<ConnectError, [Tone, MessageName]> = {
-  ...OUTCOMES,
-  unreachable: ["danger", "errorUnreachable"],
-  not_a_backend: ["danger", "errorNotBackend"],
+const OUTCOMES: Record<Exclude<Outcome, "retry">, MessageName> = {
+  sent: "resultSent",
+  pending: "resultPending",
+  refused: "resultRefused",
+  rejected: "resultRejected",
 };
 const PAIRING: Record<PairingStatus, MessageName> = {
   pending: "pairingPending",
   approved: "pairingApproved",
   revoked: "pairingRevoked",
 };
+
+function limitsOf(key: keyof Retention): [string, string] {
+  const { min, max } = RETENTION_LIMITS[key];
+  return [numbers.format(min), numbers.format(max)];
+}
 
 const days = textInput({
   id: "days",
@@ -99,34 +129,30 @@ const followAccount = checkbox(message("followAccountLabel"), {
   id: "follow-account",
 });
 const logResult = noticeSlot("log-result");
+const retentionFields = {
+  days: field(
+    {
+      for: "days",
+      label: message("daysLabel"),
+      description: message("daysHint"),
+      descriptionId: "days-hint",
+    },
+    days.container,
+  ),
+  maxVisits: field(
+    {
+      for: "max-visits",
+      label: message("maxVisitsLabel"),
+      description: message("maxVisitsHint", limitsOf("maxVisits")),
+      descriptionId: "max-visits-hint",
+    },
+    maxVisits.container,
+  ),
+};
 const logForm = el(
   "form",
   { class: "stack", id: "log", novalidate: true },
-  el(
-    "div",
-    { class: "fields" },
-    field(
-      {
-        for: "days",
-        label: message("daysLabel"),
-        description: message("daysHint"),
-        descriptionId: "days-hint",
-      },
-      days.container,
-    ),
-    field(
-      {
-        for: "max-visits",
-        label: message("maxVisitsLabel"),
-        description: message("maxVisitsHint", [
-          numbers.format(RETENTION_LIMITS.maxVisits.min),
-          numbers.format(RETENTION_LIMITS.maxVisits.max),
-        ]),
-        descriptionId: "max-visits-hint",
-      },
-      maxVisits.container,
-    ),
-  ),
+  el("div", { class: "fields" }, retentionFields.days, retentionFields.maxVisits),
   followAccount.container,
   button(message("saveButton"), { type: "submit", variant: "primary" }),
   logResult.element,
@@ -288,20 +314,34 @@ async function showSync(): Promise<void> {
   byId("status-last-sent").textContent =
     status.lastSentAt === null ? message("statusNever") : dateTime.format(status.lastSentAt);
   byId("status-last-result").textContent =
-    status.lastOutcome === null ? message("statusNever") : message(OUTCOMES[status.lastOutcome][1]);
+    status.lastOutcome === null
+      ? message("statusNever")
+      : outcomeText(status.lastOutcome, status.lastHttpStatus);
 }
 
 logForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  if (!days.input.checkValidity() || !maxVisits.input.checkValidity()) {
-    logResult.show("danger", message("errorRetention"));
+  logResult.clear();
+  const retention: Retention = {
+    days: days.input.valueAsNumber,
+    maxVisits: maxVisits.input.valueAsNumber,
+  };
+  const invalid = (["days", "maxVisits"] as const).filter((key) => {
+    const valid = isWithinLimits(retention[key], key);
+    setFieldError(
+      retentionFields[key],
+      valid ? undefined : message("errorRetention", limitsOf(key)),
+    );
+    return !valid;
+  });
+  if (invalid.length > 0) {
     return;
   }
   void (async () => {
     const settings = await readSettings();
     await writeSettings({
       ...settings,
-      retention: { days: days.input.valueAsNumber, maxVisits: maxVisits.input.valueAsNumber },
+      retention,
       followAccount: followAccount.input.checked,
     });
     await ask({ type: "settings-changed" });
@@ -342,12 +382,13 @@ connectForm.addEventListener("submit", (event) => {
     }
     syncResult.show("neutral", message("resultConnecting"));
     const response = (await ask({ type: "connect", serverUrl: parsed.value })) as ConnectResponse;
-    const [tone, text] = response.ok
-      ? response.status === "approved"
-        ? OUTCOMES.sent
-        : OUTCOMES.pending
-      : CONNECT_ERRORS[response.error];
-    syncResult.show(tone, message(text));
+    if (response.ok) {
+      const outcome = response.status === "approved" ? "sent" : "pending";
+      syncResult.show(OUTCOME_TONES[outcome], message(OUTCOMES[outcome]));
+    } else {
+      const { lastHttpStatus } = await readStatus();
+      syncResult.show("danger", connectErrorText(response.error, lastHttpStatus));
+    }
     await showSync();
   });
 });
@@ -359,8 +400,8 @@ syncNowButton.addEventListener("click", () => {
     if (outcome === null) {
       syncResult.show("neutral", message("resultNothingToSend"));
     } else {
-      const [tone, text] = OUTCOMES[outcome];
-      syncResult.show(tone, message(text));
+      const { lastHttpStatus } = await readStatus();
+      syncResult.show(OUTCOME_TONES[outcome], outcomeText(outcome, lastHttpStatus));
     }
     await Promise.all([showSync(), showLog()]);
   })();

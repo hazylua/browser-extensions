@@ -3,7 +3,7 @@ import AppLayout from "../app/AppLayout.astro";
 import { database } from "../app/database";
 import { LOCALE, t } from "../app/i18n";
 import { passwordHash, SESSION_COOKIE, setSessionCookie } from "../app/session";
-import { authenticate, redirectAfterSignIn, signIn, SIGN_IN_LIMITS } from "../auth";
+import { authenticate, redirectAfterSignIn, signIn } from "../auth";
 import { appUrl } from "../shared/app-url";
 import { readBodyWithLimit } from "../shared/http";
 import Icon from "../shared/self/Icon.astro";
@@ -62,8 +62,6 @@ if (Astro.request.method === "POST") {
     return Astro.redirect(appUrl(destination), 303);
   }
 }
-const { failures, windowMs } = SIGN_IN_LIMITS.perAddress;
-const hint = t("auth.hint", { failures, minutes: windowMs / 60_000 });
 const now = new Date();
 const nowText = new Intl.DateTimeFormat(LOCALE, {
   dateStyle: "medium",
@@ -95,9 +93,6 @@ const nowText = new Intl.DateTimeFormat(LOCALE, {
       autofocus
     />
     {message === undefined ? null : <Notice kind="failure">{message}</Notice>}
-    <p data-scope="sign-in-prompt" data-part="hint">
-      {hint}
-    </p>
   </form>
   <footer
     slot="foot"

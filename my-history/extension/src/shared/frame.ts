@@ -18,10 +18,9 @@ export function mountFrame(options: {
   description?: Child;
   actions?: Child;
   content: Child[];
-}): { description: HTMLElement } {
+}): void {
   const { labels, places } = options;
   const home = places[0]?.href ?? "#";
-  const description = el("p", part("workbench-frame", "description"), options.description);
   const frame = el(
     "div",
     part("workbench-frame", "frame"),
@@ -81,7 +80,9 @@ export function mountFrame(options: {
           "div",
           part("workbench-frame", "heading"),
           el("h1", part("workbench-frame", "title"), options.title),
-          description,
+          options.description
+            ? el("p", part("workbench-frame", "description"), options.description)
+            : null,
         ),
         options.actions
           ? el("div", part("workbench-frame", "page-actions"), options.actions)
@@ -106,5 +107,4 @@ export function mountFrame(options: {
     ),
   );
   document.body.replaceChildren(frame);
-  return { description };
 }

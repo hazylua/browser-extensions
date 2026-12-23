@@ -3,6 +3,7 @@ export type Outcome = "sent" | "pending" | "refused" | "rejected" | "retry";
 export type SyncStatus = {
   lastSentAt: number | null;
   lastOutcome: Outcome | null;
+  lastHttpStatus?: number;
   lastAttemptAt: number | null;
 };
 

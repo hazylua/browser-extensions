@@ -30,11 +30,13 @@ export const RETENTION_LIMITS = {
   maxVisits: { min: 1000, max: 1_000_000 },
 } as const;
 
-function retentionValue(value: unknown, key: keyof Retention): number {
+export function isWithinLimits(value: unknown, key: keyof Retention): value is number {
   const { min, max } = RETENTION_LIMITS[key];
-  return typeof value === "number" && Number.isInteger(value) && value >= min && value <= max
-    ? value
-    : DEFAULT_RETENTION[key];
+  return typeof value === "number" && Number.isInteger(value) && value >= min && value <= max;
+}
+
+function retentionValue(value: unknown, key: keyof Retention): number {
+  return isWithinLimits(value, key) ? value : DEFAULT_RETENTION[key];
 }
 
 export function normalizeRetention(stored: Partial<Retention> | undefined): Retention {

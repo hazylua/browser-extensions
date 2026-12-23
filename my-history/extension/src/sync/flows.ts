@@ -54,11 +54,12 @@ function pairingAfter(pairing: Pairing, outcome: Outcome): Pairing {
   }
 }
 
-async function note(outcome: Outcome, now: number): Promise<void> {
+async function note(outcome: Outcome, answer: Answer, now: number): Promise<void> {
   const previous = await readStatus();
   await writeStatus({
     lastAttemptAt: now,
     lastOutcome: outcome,
+    ...(answer.kind === "answered" ? { lastHttpStatus: answer.status } : {}),
     lastSentAt: outcome === "sent" ? now : previous.lastSentAt,
   });
 }
@@ -86,7 +87,7 @@ export function connect(
       now,
     );
     const outcome = outcomeOfAnswer(answer);
-    await note(outcome, now());
+    await note(outcome, answer, now());
     if (outcome !== "sent" && outcome !== "pending") {
       return err(outcome);
     }
@@ -122,7 +123,7 @@ async function checkPending(pairing: Pairing, keys: CryptoKeyPair, now: () => nu
     outcome = "pending";
   }
   await writePairing(pairingAfter(pairing, outcome));
-  await note(outcome, now());
+  await note(outcome, answer, now());
   return outcome;
 }
 
@@ -162,7 +163,7 @@ export function syncNow(
         now,
       );
       outcome = outcomeOfAnswer(answer);
-      await note(outcome, now());
+      await note(outcome, answer, now());
       if (outcome !== "sent" && outcome !== "rejected") {
         await writePairing(pairingAfter(pairing, outcome));
         return outcome;

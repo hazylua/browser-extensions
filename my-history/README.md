@@ -29,7 +29,7 @@ Visits go into the extension's own IndexedDB database, not the browser's history
 
 Two limits in the settings keep it from growing without end: how many days to keep visits (365 by default, 0 for no age limit) and how many visits to keep (100,000 by default, about 20 MB). Once an hour the extension deletes the oldest visits past either limit, whether or not a backend has them yet. Chrome and Firefox let an extension store far more than that (a share of the free disk), so the limits are about your disk, not a browser quota.
 
-**Use these settings in my other browsers** puts the limits, the account name and the local copy choice in the browser account's sync storage (Firefox Sync or Chrome sync). The log itself never goes there: that storage holds about 100 KB.
+**Use these settings in your other browsers on the same account** puts the limits, the account name and the local copy choice in the browser account's sync storage (Firefox Sync or Chrome sync). The log itself never goes there: that storage holds about 100 KB.
 
 ## Sync to a backend
 
@@ -42,7 +42,7 @@ A backend is any server that implements the [sync API](api/sync.md); [api/backen
 
 The extension trusts the backend for being the https address you typed. The backend trusts a browser once you add its code; it doesn't try to tell a Mozilla-signed build from a copy, which no server can. Removing a browser on the backend refuses its new visits and keeps the old ones. Disconnecting in the extension drops its key, so connecting again shows a new code.
 
-Turn off **Keep visits here after the backend has them** to move the log to the backend: each visit is deleted locally once the backend has it.
+Turn off **Keep synced visits in this browser** to move the log to the backend: each visit is deleted locally once the backend has it.
 
 In Firefox, the add-on asks for no data collection at install. Connecting a backend asks for consent to send browsing activity and the account label, with Firefox's built-in data consent prompt.
 

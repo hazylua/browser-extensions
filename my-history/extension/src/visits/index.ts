@@ -5,6 +5,7 @@ export {
   type DayGroup,
   isLoggableUrl,
   isNewVisit,
+  isWithinLimits,
   normalizeRetention,
   RETENTION_LIMITS,
   toVisit,

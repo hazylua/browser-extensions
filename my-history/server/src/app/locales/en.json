@@ -18,7 +18,6 @@
     "submit": "Sign in",
     "command": "unlock logs",
     "reveal": "Show password",
-    "hint": "{{failures}} wrong tries pause sign-in for {{minutes}} minutes.",
     "signedOut": "Signed out",
     "missingPassword": "Enter the password.",
     "wrongPassword": "Wrong password",
@@ -49,8 +48,6 @@
     "columnBrowser": "Browser",
     "columnAccount": "Account",
     "columnIp": "IP",
-    "shown": "{{count}} on this page",
-    "order": "Newest first",
     "pages": "Pages",
     "previous": "Newest visits",
     "next": "Older visits",
@@ -66,10 +63,9 @@
     "code": "Code",
     "codeHint": "Format: 7F3K-Q2MD-9XAB",
     "badCode": "Enter all 12 letters and digits of the code.",
-    "unknownCode": "No browser is waiting with that code. Codes expire after 7 days: copy a new one from the extension.",
+    "unknownCode": "No browser is waiting with that code. If it's more than 7 days old, copy a new one from the extension.",
     "label": "Name (optional)",
     "add": "Add browser",
-    "addedNotice": "Added {{name}}",
     "listTitle": "Added browsers",
     "name": "Browser",
     "account": "Account",
@@ -81,11 +77,7 @@
     "revoked": "Removed",
     "revoke": "Remove",
     "revokeLabel": "Remove {{name}}",
-    "revokedNotice": "Removed",
-    "emptyTitle": "No browsers",
-    "count_one": "{{count}} browser",
-    "count_other": "{{count}} browsers",
-    "activeCount": "{{count}} syncing"
+    "emptyTitle": "No browsers"
   },
   "errors": {
     "notFound": "Page not found."

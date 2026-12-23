@@ -20,9 +20,9 @@ export function mountPage(options: {
   description?: Child;
   actions?: Child;
   content: Child[];
-}) {
+}): void {
   document.title = `${options.title} · ${message("extensionName")}`;
-  return mountFrame({
+  mountFrame({
     labels: {
       name: message("wordmarkName"),
       places: message("framePlaces"),

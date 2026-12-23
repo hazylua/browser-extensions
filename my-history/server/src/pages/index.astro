@@ -163,11 +163,6 @@ const columns = [
               ]}
             />
           </div>
-          <div data-scope="table-toolbar" data-part="end">
-            <span data-scope="table-toolbar" data-part="count">
-              {t("visits.shown", { count: visits.length })}
-            </span>
-          </div>
         </div>
         {isFiltered ? (
           <div data-scope="table-toolbar" data-part="filters">
@@ -241,11 +236,6 @@ const columns = [
       ))}
 
       <div data-scope="table-footer" data-part="container" role="group" slot="footer">
-        <div data-scope="table-footer" data-part="start">
-          <div data-scope="table-footer" data-part="start-content">
-            {t("visits.order")}
-          </div>
-        </div>
         <div data-scope="table-footer" data-part="end">
           <div data-scope="table-footer" data-part="end-content">
             <Pagination
