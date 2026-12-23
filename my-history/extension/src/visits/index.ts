@@ -19,5 +19,6 @@ export {
   deleteVisitsThrough,
   listVisits,
   listVisitsAfter,
+  restoreVisit,
 } from "./store";
 export type { Navigation, Retention, StoredVisit, Visit, VisitQuery } from "./types";

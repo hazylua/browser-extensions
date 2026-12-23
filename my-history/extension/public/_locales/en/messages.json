@@ -202,6 +202,17 @@
   "historyDelete": {
     "message": "Delete"
   },
+  "historyUndo": {
+    "message": "Undo"
+  },
+  "historyUndoLabel": {
+    "message": "Undo deleting the visit to $URL$",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
   "historyDeleteLabel": {
     "message": "Delete the visit to $URL$",
     "placeholders": {

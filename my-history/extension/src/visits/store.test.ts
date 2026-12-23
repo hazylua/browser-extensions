@@ -58,3 +58,16 @@ test("deletes through an id", async () => {
   await store.deleteVisitsThrough(second?.id ?? 0);
   expect((await store.listVisits({ limit: 10 })).map((v) => v.url)).toEqual(["https://e.com/3"]);
 });
+
+test("a restored visit goes back to its place in the list", async () => {
+  await store.addVisits([1, 2, 3].map((n) => visit(n)));
+  const before = await store.listVisits({ limit: 10 });
+  const deleted = before[1];
+  if (deleted === undefined) {
+    throw new Error("expected three visits");
+  }
+  await store.deleteVisit(deleted.id);
+  expect(await store.countVisits()).toBe(2);
+  await store.restoreVisit(deleted);
+  expect(await store.listVisits({ limit: 10 })).toEqual(before);
+});

@@ -96,6 +96,11 @@ main :where(p) {
   text-decoration: underline;
 }
 
+.visit-url.deleted {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
 .visually-hidden {
   position: absolute;
   inline-size: 1px;
