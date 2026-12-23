@@ -15,6 +15,7 @@ import {
 import { formatSince, seriesFor } from "../shared/format";
 import { readBodyWithLimit } from "../shared/http";
 import Button from "../shared/self/Button.astro";
+import Dialog from "../shared/self/Dialog.astro";
 import Dot from "../shared/self/Dot.astro";
 import EmptyState from "../shared/self/EmptyState.astro";
 import Field from "../shared/self/Field.astro";
@@ -63,6 +64,7 @@ const [devices, pending] = await Promise.all([listDevices(database), countPendin
 const columns = [{ label: t("devices.status") }, { label: t("devices.lastUsed") }];
 const dateTime = new Intl.DateTimeFormat(LOCALE, { dateStyle: "medium", timeStyle: "short" });
 const now = new Date();
+const removalId = (device: Device) => `remove-device-${device.id}`;
 const nameOf = (device: Device) =>
   device.label ?? `${device.browser} ${device.browserVersion}`.trim();
 ---
@@ -158,23 +160,45 @@ const nameOf = (device: Device) =>
               )}
             </TableCell>
             {device.status === "approved" ? (
-              <form method="post" slot="end">
-                <input type="hidden" name="action" value="revoke" />
-                <input type="hidden" name="id" value={device.id} />
-                <Button
-                  type="submit"
-                  variant="ghost"
-                  size="sm"
-                  icon="trash-2"
-                  aria-label={t("devices.revokeLabel", { name: nameOf(device) })}
-                >
-                  {t("devices.revoke")}
-                </Button>
-              </form>
+              <Button
+                slot="end"
+                variant="ghost"
+                size="sm"
+                icon="trash-2"
+                command="show-modal"
+                commandfor={removalId(device)}
+                aria-label={t("devices.revokeLabel", { name: nameOf(device) })}
+              >
+                {t("devices.revoke")}
+              </Button>
             ) : null}
           </TableRow>
         ))}
       </Table>
     )}
   </Panel>
+
+  {devices
+    .filter((device) => device.status === "approved")
+    .map((device) => (
+      <Dialog id={removalId(device)} title={t("devices.revokeLabel", { name: nameOf(device) })}>
+        {t("devices.revokeEffect")}
+        <Fragment slot="actions">
+          <input type="hidden" name="action" value="revoke" />
+          <input type="hidden" name="id" value={device.id} />
+          <Button
+            variant="secondary"
+            held="dialog.secondary"
+            command="close"
+            commandfor={removalId(device)}
+            autofocus
+          >
+            {t("app.cancel")}
+          </Button>
+          <Button type="submit" variant="danger" held="dialog.primary">
+            {t("devices.revokeConfirm")}
+          </Button>
+        </Fragment>
+      </Dialog>
+    ))}
 </AppLayout>
