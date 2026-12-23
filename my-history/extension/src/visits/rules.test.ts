@@ -7,6 +7,7 @@ import {
   groupByDay,
   isLoggableUrl,
   isNewVisit,
+  isWithinLimits,
   matchesSearch,
   normalizeRetention,
   toVisit,
@@ -77,6 +78,15 @@ describe("retention", () => {
   test("excess is what passes the count", () => {
     expect(excessCount(1500, { days: 0, maxVisits: 1000 })).toBe(500);
     expect(excessCount(10, { days: 0, maxVisits: 1000 })).toBe(0);
+  });
+  test.each([
+    [0, true],
+    [3650, true],
+    [3651, false],
+    [1.5, false],
+    [Number.NaN, false],
+  ])("isWithinLimits checks %s days", (days, expected) => {
+    expect(isWithinLimits(days, "days")).toBe(expected);
   });
   test("normalizeRetention replaces out-of-bounds values", () => {
     expect(normalizeRetention({ days: -1, maxVisits: 2000 })).toEqual({

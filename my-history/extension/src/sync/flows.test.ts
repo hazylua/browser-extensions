@@ -7,6 +7,7 @@ vi.mock("wxt/browser", () => ({ browser: fakeBrowser() }));
 const { connect, syncNow } = await import("./flows");
 const { addVisits, clearVisits, countVisits } = await import("../visits");
 const { readPairing } = await import("../device");
+const { readStatus } = await import("./store");
 const { browser } = await import("wxt/browser");
 
 const SERVER = "https://backend.test/logs";
@@ -151,4 +152,22 @@ test("refuses an address that isn't a backend", async () => {
     throw new TypeError("offline");
   });
   expect(await connect(SERVER, device, now)).toEqual({ ok: false, error: "unreachable" });
+});
+
+test("keeps the status a failed sync got, and none when nothing answered", async () => {
+  const backend = fakeBackend();
+  backend.state.status = "approved";
+  vi.stubGlobal("fetch", backend.fetch);
+  await connect(SERVER, device, now);
+  await addVisits(visits(1));
+
+  vi.stubGlobal("fetch", async () => new Response("", { status: 503 }));
+  expect(await syncNow(device, { keepLocal: true }, now)).toBe("retry");
+  expect((await readStatus()).lastHttpStatus).toBe(503);
+
+  vi.stubGlobal("fetch", async () => {
+    throw new TypeError("offline");
+  });
+  expect(await syncNow(device, { keepLocal: true }, now)).toBe("retry");
+  expect((await readStatus()).lastHttpStatus).toBeUndefined();
 });

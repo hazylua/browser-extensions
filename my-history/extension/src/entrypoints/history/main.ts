@@ -36,18 +36,26 @@ const search = textInput(
   },
   { kind: "search", held: "table-toolbar.search" },
 );
-const count = el("span", part("table-toolbar", "count"));
 const grid = el(
   "div",
   part("table", "grid"),
   tableHead(message("historyAddress"), [message("historyTime")]),
 );
-const more = button(message("historyMore"), { variant: "secondary", size: "sm", hidden: true });
-const showing = el("div", part("table-footer", "start-content"));
+const more = button(message("historyMore"), { variant: "secondary", size: "sm" });
 const empty = el("div");
 const exportButton = button(message("historyExport"), { variant: "secondary", icon: "download" });
 const clearButton = button(message("historyClear"), { variant: "danger", icon: "trash-2" });
-const noticeArea = el("div");
+const offloaded = el("div", { hidden: true }, notice("neutral", message("historyOffloaded")));
+
+const footer = el(
+  "div",
+  part("table", "footer", { hidden: true }),
+  el(
+    "div",
+    part("table-footer", "container", { role: "group" }),
+    el("div", part("table-footer", "end"), el("div", part("table-footer", "end-content"), more)),
+  ),
+);
 
 const table = el(
   "div",
@@ -78,21 +86,11 @@ const table = el(
             variant: "secondary",
           }),
         ),
-        el("div", part("table-toolbar", "end"), count),
       ),
     ),
   ),
   grid,
-  el(
-    "div",
-    part("table", "footer"),
-    el(
-      "div",
-      part("table-footer", "container", { role: "group" }),
-      el("div", part("table-footer", "start"), showing),
-      el("div", part("table-footer", "end"), el("div", part("table-footer", "end-content"), more)),
-    ),
-  ),
+  footer,
 );
 
 const panelSection = el(
@@ -144,11 +142,11 @@ const dialog = el(
   ),
 );
 
-const { description } = mountPage({
+mountPage({
   current: "/history.html",
   title: message("historyTitle"),
   actions: el("div", { class: "row" }, exportButton, clearButton),
-  content: [noticeArea, panelSection, dialog],
+  content: [offloaded, panelSection, dialog],
 });
 
 let lastId: number | undefined;
@@ -209,16 +207,14 @@ function visitRow(visit: StoredVisit): HTMLElement {
   remove.addEventListener("click", () => {
     void deleteVisit(visit.id).then(async () => {
       row.remove();
-      await showTotal();
+      await updateClearButton();
     });
   });
   return row;
 }
 
-async function showTotal(): Promise<void> {
-  const total = await countVisits();
-  description.textContent = message("historyDescription", numbers.format(total));
-  clearButton.disabled = total === 0;
+async function updateClearButton(): Promise<void> {
+  clearButton.disabled = (await countVisits()) === 0;
 }
 
 async function load(reset: boolean): Promise<void> {
@@ -243,9 +239,7 @@ async function load(reset: boolean): Promise<void> {
   }
   listed += page.length;
   lastId = page.at(-1)?.id ?? lastId;
-  more.hidden = page.length < PAGE_SIZE;
-  count.textContent = message("historyShown", numbers.format(listed));
-  showing.textContent = message(query === "" ? "historyNewestFirst" : "historyMatches");
+  footer.hidden = page.length < PAGE_SIZE;
   table.hidden = listed === 0;
   empty.replaceChildren(
     listed > 0
@@ -301,15 +295,10 @@ clearButton.addEventListener("click", () => {
 });
 dialog.addEventListener("close", () => {
   if (dialog.returnValue === "confirm") {
-    void clearVisits().then(async () => {
-      noticeArea.replaceChildren(notice("success", message("historyCleared")));
-      await Promise.all([showTotal(), load(true)]);
-    });
+    void clearVisits().then(() => Promise.all([updateClearButton(), load(true)]));
   }
 });
 
 const [settings, pairing] = await Promise.all([readSettings(), readPairing()]);
-if (!settings.keepSentLocally && pairing !== undefined) {
-  noticeArea.replaceChildren(notice("neutral", message("historyOffloaded")));
-}
-await Promise.all([showTotal(), load(true)]);
+offloaded.hidden = settings.keepSentLocally || pairing === undefined;
+await Promise.all([updateClearButton(), load(true)]);

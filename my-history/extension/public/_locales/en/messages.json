@@ -3,7 +3,7 @@
     "message": "myHistory"
   },
   "extensionDescription": {
-    "message": "A log of visited pages, with optional sync to a backend."
+    "message": "Keeps a log of the pages you visit, and can sync it to a server you run."
   },
   "optionsTitle": {
     "message": "Settings"
@@ -32,7 +32,7 @@
     }
   },
   "followAccountLabel": {
-    "message": "Sync these settings through the browser account"
+    "message": "Use these settings in your other browsers on the same account"
   },
   "saveButton": {
     "message": "Save settings"
@@ -125,10 +125,26 @@
     "message": "Not connected: access to the backend was denied."
   },
   "errorRetention": {
-    "message": "Enter whole numbers within the limits."
+    "message": "Enter a whole number from $MIN$ to $MAX$.",
+    "placeholders": {
+      "min": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
   },
   "errorUnreachable": {
     "message": "Not connected: no answer from that address."
+  },
+  "errorConnectStatus": {
+    "message": "Not connected: HTTP $STATUS$.",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
   },
   "errorNotBackend": {
     "message": "Not connected: no sync API at that address. Check the full path."
@@ -146,13 +162,21 @@
     "message": "Connected"
   },
   "resultRefused": {
-    "message": "The backend refused this browser. Connect it again."
+    "message": "Not synced: the backend refused this browser. Disconnect and connect again."
   },
   "resultRejected": {
-    "message": "The backend couldn't read the visits. Update the extension or the backend."
+    "message": "Not synced: the backend couldn't read the visits. Update the extension or the backend."
   },
   "resultRetry": {
-    "message": "Not synced: the backend is unreachable."
+    "message": "Not synced: no answer from the backend."
+  },
+  "resultRetryStatus": {
+    "message": "Not synced: HTTP $STATUS$.",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
   },
   "resultNothingToSend": {
     "message": "Nothing to sync"
@@ -212,9 +236,6 @@
       }
     }
   },
-  "historyCleared": {
-    "message": "Deleted"
-  },
   "historyOffloaded": {
     "message": "Older visits are only on the backend."
   },
@@ -245,30 +266,8 @@
   "navSettings": {
     "message": "Settings"
   },
-  "historyDescription": {
-    "message": "Visits stored here: $COUNT$",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
   "historyTableTitle": {
     "message": "Visits"
-  },
-  "historyShown": {
-    "message": "$COUNT$ shown",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "historyNewestFirst": {
-    "message": "Newest first"
-  },
-  "historyMatches": {
-    "message": "Matching visits, newest first"
   },
   "historyClearTitle": {
     "message": "Delete all visits"
