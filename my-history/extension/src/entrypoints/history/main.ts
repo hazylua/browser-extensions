@@ -2,11 +2,13 @@ import "../../shared/self.css";
 
 import { readPairing } from "../../device";
 import { readSettings } from "../../settings";
+import { PAGE_TITLE_ID } from "../../shared/frame";
 import {
   button,
   el,
   emptyState,
   notice,
+  pageLead,
   part,
   tableCell,
   tableHead,
@@ -47,7 +49,7 @@ const more = button(message("historyMore"), { variant: "secondary", size: "sm" }
 const empty = el("div");
 const exportButton = button(message("historyExport"), { variant: "secondary", icon: "download" });
 const clearButton = button(message("historyClear"), { variant: "danger", icon: "trash-2" });
-const offloaded = el("div", { hidden: true }, notice("neutral", message("historyOffloaded")));
+const offloaded = pageLead({ hidden: true }, notice("neutral", message("historyOffloaded")));
 
 const footer = el(
   "div",
@@ -66,7 +68,7 @@ const table = el(
     "data-end": "actions",
     "data-name-fit": "truncate",
     role: "table",
-    "aria-labelledby": "visits-heading",
+    "aria-labelledby": PAGE_TITLE_ID,
     style: "--columns-count: 1",
   }),
   el(
@@ -93,21 +95,6 @@ const table = el(
   ),
   grid,
   footer,
-);
-
-const panelSection = el(
-  "section",
-  part("panel", "container", { "data-body": "flush", "aria-labelledby": "visits-heading" }),
-  el(
-    "div",
-    part("panel", "head"),
-    el(
-      "div",
-      part("panel", "heading"),
-      el("h2", part("panel", "title", { id: "visits-heading" }), message("historyTableTitle")),
-    ),
-  ),
-  el("div", part("panel", "body"), el("div", part("panel", "content"), table, empty)),
 );
 
 const confirmButton = button(message("historyClear"), {
@@ -148,7 +135,8 @@ mountPage({
   current: "/history.html",
   title: message("historyTitle"),
   actions: el("div", { class: "row" }, exportButton, clearButton),
-  content: [offloaded, panelSection, dialog],
+  lead: offloaded,
+  content: [table, empty, dialog],
 });
 
 let lastId: number | undefined;

@@ -135,27 +135,35 @@ export function tabBarItem(
   );
 }
 
-export function panel(
+export function section(
   options: { title: string; id: string; description?: string; body?: "flush"; actions?: Child },
   ...children: Child[]
 ) {
   return el(
     "section",
-    part("panel", "container", { "data-body": options.body, "aria-labelledby": options.id }),
+    part("section", "container", { "data-body": options.body, "aria-labelledby": options.id }),
     el(
       "div",
-      part("panel", "head"),
+      part("section", "head"),
       el(
         "div",
-        part("panel", "heading"),
-        el("h2", part("panel", "title", { id: options.id }), options.title),
+        part("section", "heading"),
+        el("h2", part("section", "title", { id: options.id }), options.title),
         options.description === undefined
           ? null
-          : el("p", part("panel", "description"), options.description),
+          : el("p", part("section", "description"), options.description),
       ),
-      options.actions ? el("div", part("panel", "actions"), options.actions) : null,
+      options.actions ? el("div", part("section", "actions"), options.actions) : null,
     ),
-    el("div", part("panel", "body"), el("div", part("panel", "content"), ...children)),
+    el("div", part("section", "body"), el("div", part("section", "content"), ...children)),
+  );
+}
+
+export function pageLead(attributes: Attributes, ...children: Child[]) {
+  return el(
+    "div",
+    part("page", "lead", attributes),
+    el("div", part("page", "lead-content"), ...children),
   );
 }
 

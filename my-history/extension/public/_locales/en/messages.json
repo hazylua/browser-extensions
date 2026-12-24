@@ -277,9 +277,6 @@
   "navSettings": {
     "message": "Settings"
   },
-  "historyTableTitle": {
-    "message": "Visits"
-  },
   "historyClearTitle": {
     "message": "Delete all visits"
   },

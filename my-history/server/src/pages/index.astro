@@ -8,7 +8,6 @@ import EmptyState from "../shared/self/EmptyState.astro";
 import FilterChip from "../shared/self/FilterChip.astro";
 import MenuSelect from "../shared/self/MenuSelect.astro";
 import Pagination from "../shared/self/Pagination.astro";
-import Panel from "../shared/self/Panel.astro";
 import Table from "../shared/self/Table.astro";
 import TableCell from "../shared/self/TableCell.astro";
 import TableRow from "../shared/self/TableRow.astro";
@@ -98,162 +97,160 @@ const columns = [
   description={t("visits.description", { count: total })}
   current="/"
 >
-  <Panel title={t("visits.tableTitle")} titleId="visits-heading" body="flush">
-    <Table
-      name={t("visits.columnAddress")}
-      columns={columns}
-      frame="in-panel"
-      nameFit="truncate"
-      labelledby="visits-heading"
-    >
-      <div data-scope="table-toolbar" data-part="container" role="group" slot="toolbar">
-        <div data-scope="table-toolbar" data-part="main">
-          <div data-scope="table-toolbar" data-part="start">
-            <form class="toolbar-search" method="get" action={appUrl("/")} role="search">
-              <TextInput
-                kind="search"
-                held="table-toolbar.search"
-                name="q"
-                type="search"
-                value={filter.search ?? ""}
-                maxlength={200}
-                placeholder={t("visits.searchPlaceholder")}
-                aria-label={t("visits.searchLabel")}
+  <Table
+    name={t("visits.columnAddress")}
+    columns={columns}
+    frame="in-panel"
+    nameFit="truncate"
+    labelledby="page-title"
+  >
+    <div data-scope="table-toolbar" data-part="container" role="group" slot="toolbar">
+      <div data-scope="table-toolbar" data-part="main">
+        <div data-scope="table-toolbar" data-part="start">
+          <form class="toolbar-search" method="get" action={appUrl("/")} role="search">
+            <TextInput
+              kind="search"
+              held="table-toolbar.search"
+              name="q"
+              type="search"
+              value={filter.search ?? ""}
+              maxlength={200}
+              placeholder={t("visits.searchPlaceholder")}
+              aria-label={t("visits.searchLabel")}
+            />
+            {filter.account === undefined ? null : (
+              <input type="hidden" name="account" value={filter.account} />
+            )}
+            {filter.deviceId === undefined ? null : (
+              <input type="hidden" name="device" value={filter.deviceId} />
+            )}
+            <Button type="submit" variant="secondary">
+              {t("visits.searchButton")}
+            </Button>
+          </form>
+          <MenuSelect
+            held="table-toolbar.filter"
+            label={t("visits.account")}
+            options={[
+              {
+                label: t("visits.anyAccount"),
+                href: logUrl({ account: "" }),
+                chosen: filter.account === undefined,
+              },
+              ...options.accounts.map((account) => ({
+                label: account,
+                href: logUrl({ account }),
+                chosen: account === filter.account,
+              })),
+            ]}
+          />
+          <MenuSelect
+            held="table-toolbar.filter"
+            label={t("visits.device")}
+            options={[
+              {
+                label: t("visits.anyDevice"),
+                href: logUrl({ device: "" }),
+                chosen: filter.deviceId === undefined,
+              },
+              ...options.devices.map((option) => ({
+                label: `${option.browser} · ${option.deviceId.slice(0, 8)}`,
+                href: logUrl({ device: option.deviceId }),
+                chosen: option.deviceId === filter.deviceId,
+              })),
+            ]}
+          />
+        </div>
+      </div>
+      {isFiltered ? (
+        <div data-scope="table-toolbar" data-part="filters">
+          <div data-scope="table-toolbar" data-part="filters-content">
+            {filter.search === undefined ? null : (
+              <FilterChip
+                href={logUrl({ q: "" })}
+                name={t("visits.columnAddress")}
+                value={filter.search}
+                removeWord={t("visits.removeFilter")}
               />
-              {filter.account === undefined ? null : (
-                <input type="hidden" name="account" value={filter.account} />
-              )}
-              {filter.deviceId === undefined ? null : (
-                <input type="hidden" name="device" value={filter.deviceId} />
-              )}
-              <Button type="submit" variant="secondary">
-                {t("visits.searchButton")}
-              </Button>
-            </form>
-            <MenuSelect
-              held="table-toolbar.filter"
-              label={t("visits.account")}
-              options={[
-                {
-                  label: t("visits.anyAccount"),
-                  href: logUrl({ account: "" }),
-                  chosen: filter.account === undefined,
-                },
-                ...options.accounts.map((account) => ({
-                  label: account,
-                  href: logUrl({ account }),
-                  chosen: account === filter.account,
-                })),
-              ]}
-            />
-            <MenuSelect
-              held="table-toolbar.filter"
-              label={t("visits.device")}
-              options={[
-                {
-                  label: t("visits.anyDevice"),
-                  href: logUrl({ device: "" }),
-                  chosen: filter.deviceId === undefined,
-                },
-                ...options.devices.map((option) => ({
-                  label: `${option.browser} · ${option.deviceId.slice(0, 8)}`,
-                  href: logUrl({ device: option.deviceId }),
-                  chosen: option.deviceId === filter.deviceId,
-                })),
-              ]}
-            />
+            )}
+            {filter.account === undefined ? null : (
+              <FilterChip
+                href={logUrl({ account: "" })}
+                name={t("visits.account")}
+                value={filter.account}
+                removeWord={t("visits.removeFilter")}
+              />
+            )}
+            {filter.deviceId === undefined ? null : (
+              <FilterChip
+                href={logUrl({ device: "" })}
+                name={t("visits.device")}
+                value={
+                  device === undefined
+                    ? filter.deviceId.slice(0, 8)
+                    : `${device.browser} · ${device.deviceId.slice(0, 8)}`
+                }
+                removeWord={t("visits.removeFilter")}
+              />
+            )}
+            <Button href={appUrl("/")} size="sm" variant="ghost">
+              {t("visits.clear")}
+            </Button>
           </div>
         </div>
-        {isFiltered ? (
-          <div data-scope="table-toolbar" data-part="filters">
-            <div data-scope="table-toolbar" data-part="filters-content">
-              {filter.search === undefined ? null : (
-                <FilterChip
-                  href={logUrl({ q: "" })}
-                  name={t("visits.columnAddress")}
-                  value={filter.search}
-                  removeWord={t("visits.removeFilter")}
-                />
-              )}
-              {filter.account === undefined ? null : (
-                <FilterChip
-                  href={logUrl({ account: "" })}
-                  name={t("visits.account")}
-                  value={filter.account}
-                  removeWord={t("visits.removeFilter")}
-                />
-              )}
-              {filter.deviceId === undefined ? null : (
-                <FilterChip
-                  href={logUrl({ device: "" })}
-                  name={t("visits.device")}
-                  value={
-                    device === undefined
-                      ? filter.deviceId.slice(0, 8)
-                      : `${device.browser} · ${device.deviceId.slice(0, 8)}`
-                  }
-                  removeWord={t("visits.removeFilter")}
-                />
-              )}
-              <Button href={appUrl("/")} size="sm" variant="ghost">
-                {t("visits.clear")}
-              </Button>
-            </div>
-          </div>
-        ) : null}
-      </div>
+      ) : null}
+    </div>
 
-      {groupByDay(visits).map((group) => (
-        <>
-          <TableRow kind="group">
-            <Fragment slot="name">{dayHeading(group.day)}</Fragment>
+    {groupByDay(visits).map((group) => (
+      <>
+        <TableRow kind="group">
+          <Fragment slot="name">{dayHeading(group.day)}</Fragment>
+        </TableRow>
+        {group.visits.map((visit) => (
+          <TableRow detail={t("visits.deviceShort", { id: visit.deviceId.slice(0, 8) })}>
+            <a
+              slot="name"
+              class="visit-url"
+              href={visit.url}
+              title={visit.url}
+              rel="noreferrer noopener"
+              target="_blank"
+              dir="ltr"
+              data-visit
+            >
+              {visit.url}
+            </a>
+            <TableCell content="technical">
+              <time datetime={visit.visitedAt.toISOString()}>{localTime(visit)}</time>
+            </TableCell>
+            <TableCell>{`${visit.browser} ${visit.browserVersion}`.trim()}</TableCell>
+            <TableCell content="secondary">{visit.account ?? t("visits.noAccount")}</TableCell>
+            <TableCell align="end" content="technical">
+              {visit.ip ?? t("visits.noIp")}
+            </TableCell>
           </TableRow>
-          {group.visits.map((visit) => (
-            <TableRow detail={t("visits.deviceShort", { id: visit.deviceId.slice(0, 8) })}>
-              <a
-                slot="name"
-                class="visit-url"
-                href={visit.url}
-                title={visit.url}
-                rel="noreferrer noopener"
-                target="_blank"
-                dir="ltr"
-                data-visit
-              >
-                {visit.url}
-              </a>
-              <TableCell content="technical">
-                <time datetime={visit.visitedAt.toISOString()}>{localTime(visit)}</time>
-              </TableCell>
-              <TableCell>{`${visit.browser} ${visit.browserVersion}`.trim()}</TableCell>
-              <TableCell content="secondary">{visit.account ?? t("visits.noAccount")}</TableCell>
-              <TableCell align="end" content="technical">
-                {visit.ip ?? t("visits.noIp")}
-              </TableCell>
-            </TableRow>
-          ))}
-        </>
-      ))}
+        ))}
+      </>
+    ))}
 
-      <div data-scope="table-footer" data-part="container" role="group" slot="footer">
-        <div data-scope="table-footer" data-part="end">
-          <div data-scope="table-footer" data-part="end-content">
-            <Pagination
-              label={t("visits.pages")}
-              previous={query.before === undefined ? undefined : logUrl({})}
-              next={olderId === undefined ? undefined : logUrl({ before: olderId })}
-              previousLabel={t("visits.previous")}
-              nextLabel={t("visits.next")}
-            />
-          </div>
+    <div data-scope="table-footer" data-part="container" role="group" slot="footer">
+      <div data-scope="table-footer" data-part="end">
+        <div data-scope="table-footer" data-part="end-content">
+          <Pagination
+            label={t("visits.pages")}
+            previous={query.before === undefined ? undefined : logUrl({})}
+            next={olderId === undefined ? undefined : logUrl({ before: olderId })}
+            previousLabel={t("visits.previous")}
+            nextLabel={t("visits.next")}
+          />
         </div>
       </div>
-    </Table>
-    {visits.length === 0 ? (
-      <EmptyState
-        icon="info"
-        title={isFiltered ? t("visits.noMatchTitle") : t("visits.emptyTitle")}
-      />
-    ) : null}
-  </Panel>
+    </div>
+  </Table>
+  {visits.length === 0 ? (
+    <EmptyState
+      icon="info"
+      title={isFiltered ? t("visits.noMatchTitle") : t("visits.emptyTitle")}
+    />
+  ) : null}
 </AppLayout>

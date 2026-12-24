@@ -19,6 +19,7 @@ export function mountPage(options: {
   title: string;
   description?: Child;
   actions?: Child;
+  lead?: HTMLElement;
   content: Child[];
 }): void {
   document.title = `${options.title} · ${message("extensionName")}`;

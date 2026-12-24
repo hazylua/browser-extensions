@@ -1,6 +1,8 @@
 import type { Glyph } from "./icons";
 import { button, el, navItem, part, tabBarItem, wordmark, type Child } from "./self";
 
+export const PAGE_TITLE_ID = "page-title";
+
 export type Place = { href: string; label: string; icon: Glyph; current: boolean };
 
 export type FrameLabels = {
@@ -17,6 +19,7 @@ export function mountFrame(options: {
   title: string;
   description?: Child;
   actions?: Child;
+  lead?: HTMLElement;
   content: Child[];
 }): void {
   const { labels, places } = options;
@@ -75,20 +78,21 @@ export function mountFrame(options: {
       part("workbench-frame", "main"),
       el(
         "div",
-        part("workbench-frame", "page-head"),
+        part("page", "container"),
         el(
           "div",
-          part("workbench-frame", "heading"),
-          el("h1", part("workbench-frame", "title"), options.title),
-          options.description
-            ? el("p", part("workbench-frame", "description"), options.description)
-            : null,
+          part("page", "head"),
+          el(
+            "div",
+            part("page", "heading"),
+            el("h1", part("page", "title", { id: PAGE_TITLE_ID }), options.title),
+            options.description ? el("p", part("page", "description"), options.description) : null,
+          ),
+          options.actions ? el("div", part("page", "actions"), options.actions) : null,
         ),
-        options.actions
-          ? el("div", part("workbench-frame", "page-actions"), options.actions)
-          : null,
+        options.lead,
+        el("div", part("page", "sheet"), ...options.content),
       ),
-      ...options.content,
     ),
     el(
       "nav",
