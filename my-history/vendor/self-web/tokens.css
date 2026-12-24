@@ -1,4 +1,4 @@
-/* SELF 31.0.0: its tokens as custom properties
+/* SELF 32.0.0: its tokens as custom properties
    Written by tools/generate.mjs from SELF's definition. Do not edit: change the definition and write it again. */
 /* Set a context on any element, and everything inside follows it:
    data-mode="light" | "dark" | "system" (default light)
@@ -519,6 +519,11 @@
   inherits: true;
   initial-value: transparent;
 }
+@property --color-brand-name {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
 @property --color-brand {
   syntax: "<color>";
   inherits: true;
@@ -712,6 +717,7 @@
     --color-warning: var(--color-palette-warning-40);
     --color-danger: var(--color-palette-danger-38);
     --color-brand-haze: var(--color-palette-neutral-30);
+    --color-brand-name: var(--color-palette-neutral-variant-40);
     --color-brand: var(--color-palette-brand-53);
     --color-brand-tint: var(--color-palette-brand-93);
     --color-series-1: var(--color-palette-series-1-55);
@@ -748,6 +754,7 @@
     --color-warning: var(--color-palette-warning-40);
     --color-danger: var(--color-palette-danger-38);
     --color-brand-haze: var(--color-palette-neutral-30);
+    --color-brand-name: var(--color-palette-neutral-variant-40);
     --color-brand: var(--color-palette-brand-53);
     --color-brand-tint: var(--color-palette-brand-93);
     --color-series-1: var(--color-palette-series-1-55);
@@ -780,6 +787,7 @@
     --color-warning: var(--color-palette-warning-84);
     --color-danger: var(--color-palette-danger-72);
     --color-brand-haze: var(--color-palette-neutral-variant-67);
+    --color-brand-name: var(--color-palette-neutral-variant-56);
     --color-brand: var(--color-palette-brand-55);
     --color-brand-tint: var(--color-palette-neutral-13);
     --color-series-1: var(--color-palette-series-1-67);
@@ -832,6 +840,7 @@
     --color-warning: var(--color-palette-warning-40);
     --color-danger: var(--color-palette-danger-38);
     --color-brand-haze: var(--color-palette-neutral-30);
+    --color-brand-name: var(--color-palette-neutral-variant-40);
     --color-brand: var(--color-palette-brand-53);
     --color-brand-tint: var(--color-palette-brand-93);
     --color-series-1: var(--color-palette-series-1-55);
@@ -865,6 +874,7 @@
       --color-warning: var(--color-palette-warning-84);
       --color-danger: var(--color-palette-danger-72);
       --color-brand-haze: var(--color-palette-neutral-variant-67);
+      --color-brand-name: var(--color-palette-neutral-variant-56);
       --color-brand: var(--color-palette-brand-55);
       --color-brand-tint: var(--color-palette-neutral-13);
       --color-series-1: var(--color-palette-series-1-67);

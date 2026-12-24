@@ -1,8 +1,11 @@
-/* SELF 31.0.0: its components and patterns
+/* SELF 32.0.0: its components and patterns
    Written by tools/generate.mjs from SELF's definition. Do not edit: change the definition and write it again. */
 @keyframes self-pulse {
   from { box-shadow: 0 0 0 0 var(--fx-color); }
   to { box-shadow: 0 0 0 var(--fx-spread, 6px) transparent; }
+}
+@keyframes self-blink {
+  50% { opacity: 0; }
 }
 @keyframes self-spin {
   to { transform: rotate(1turn); }
@@ -11803,6 +11806,9 @@
 
   /* wordmark */
   :where([data-scope="wordmark"][data-part="container"]) {
+    --wordmark-caret-mark-font-size: initial;
+    --wordmark-caret-animation: none;
+    --wordmark-caret-opacity: 0;
     --wordmark-hazy-font-size: initial;
     --wordmark-lua-font-size: initial;
     --wordmark-name-font-size: initial;
@@ -11877,7 +11883,7 @@
   :where([data-scope="wordmark"][data-part="name"]) {
     font-family: var(--font-brand);
     font-weight: 500;
-    color: inherit;
+    color: var(--color-brand-name);
     line-height: 1;
     white-space: nowrap;
     overflow: visible;
@@ -11888,23 +11894,77 @@
     unicode-bidi: isolate;
     font-size: var(--wordmark-name-font-size);
   }
+  :where([data-scope="wordmark"][data-part="caret"]) {
+    display: flex;
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    flex: none;
+    inline-size: fit-content;
+    block-size: auto;
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    border-block-start-width: 0;
+    border-block-start-style: none;
+    border-block-start-color: transparent;
+    border-block-end-width: 0;
+    border-block-end-style: none;
+    border-block-end-color: transparent;
+    border-inline-start-width: 0;
+    border-inline-start-style: none;
+    border-inline-start-color: transparent;
+    border-inline-end-width: 0;
+    border-inline-end-style: none;
+    border-inline-end-color: transparent;
+    opacity: var(--wordmark-caret-opacity);
+    transition-property: background-color, border-color, color, outline-color, box-shadow, opacity;
+    transition-duration: var(--duration-fast);
+    animation: var(--wordmark-caret-animation);
+  }
+  :where([data-scope="wordmark"][data-part="caret-mark"]) {
+    font-family: var(--font-brand);
+    font-weight: 500;
+    color: var(--color-brand);
+    line-height: 1;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+    letter-spacing: 0em;
+    font-variant-ligatures: normal;
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-size: var(--wordmark-caret-mark-font-size);
+  }
   :where([data-scope="wordmark"][data-part="container"]:is([data-size="title"], :not([data-size]))) {
     --wordmark-hazy-font-size: var(--size-type-title);
     --wordmark-lua-font-size: var(--size-type-title);
     --wordmark-scheme-font-size: var(--size-type-title);
     --wordmark-name-font-size: var(--size-type-title);
+    --wordmark-caret-mark-font-size: var(--size-type-title);
   }
   :where([data-scope="wordmark"][data-part="container"][data-size="display"]) {
     --wordmark-hazy-font-size: var(--size-type-display);
     --wordmark-lua-font-size: var(--size-type-display);
     --wordmark-scheme-font-size: var(--size-type-display);
     --wordmark-name-font-size: var(--size-type-display);
+    --wordmark-caret-mark-font-size: var(--size-type-display);
   }
   :where([data-scope="wordmark"][data-part="container"][data-size="meta"]) {
     --wordmark-hazy-font-size: var(--size-type-meta);
     --wordmark-lua-font-size: var(--size-type-meta);
     --wordmark-scheme-font-size: var(--size-type-meta);
     --wordmark-name-font-size: var(--size-type-meta);
+    --wordmark-caret-mark-font-size: var(--size-type-meta);
+  }
+  :where([data-scope="wordmark"][data-part="container"]:is(:hover, [data-hover])) {
+    --wordmark-caret-opacity: 1;
+    --wordmark-caret-animation: self-blink 1.1s steps(1) infinite;
+  }
+  :where([data-scope="wordmark"][data-part="container"]:is(:focus-visible, :has(:focus-visible), [data-focus])) {
+    --wordmark-caret-opacity: 1;
+    --wordmark-caret-animation: self-blink 1.1s steps(1) infinite;
   }
 
   /* work-area */

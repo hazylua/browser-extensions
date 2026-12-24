@@ -29,4 +29,9 @@ const { href, name, held, label, size = "title" } = Astro.props;
   <span data-scope="wordmark" data-part="name" dir="ltr">
     {name}
   </span>
+  <span data-scope="wordmark" data-part="caret" aria-hidden="true">
+    <span data-scope="wordmark" data-part="caret-mark" dir="ltr">
+      _
+    </span>
+  </span>
 </a>

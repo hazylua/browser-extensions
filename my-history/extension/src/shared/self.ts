@@ -59,6 +59,11 @@ export function wordmark(href: string, name: string, held?: string, label?: stri
     }),
     el("span", part("wordmark", "scheme", { dir: "ltr" }), "://"),
     el("span", part("wordmark", "name", { dir: "ltr" }), name),
+    el(
+      "span",
+      part("wordmark", "caret", { "aria-hidden": "true" }),
+      el("span", part("wordmark", "caret-mark", { dir: "ltr" }), "_"),
+    ),
   );
 }
 
