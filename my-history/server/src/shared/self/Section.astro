@@ -12,31 +12,31 @@ const Heading = level === 1 ? "h1" : level === 2 ? "h2" : "h3";
 ---
 
 <section
-  data-scope="panel"
+  data-scope="section"
   data-part="container"
   data-body={body}
   aria-labelledby={titleId}
   class={className}
 >
-  <div data-scope="panel" data-part="head">
-    <div data-scope="panel" data-part="heading">
-      <Heading data-scope="panel" data-part="title" id={titleId}>
+  <div data-scope="section" data-part="head">
+    <div data-scope="section" data-part="heading">
+      <Heading data-scope="section" data-part="title" id={titleId}>
         {title}
       </Heading>
       {description === undefined ? null : (
-        <p data-scope="panel" data-part="description">
+        <p data-scope="section" data-part="description">
           {description}
         </p>
       )}
     </div>
     {Astro.slots.has("actions") ? (
-      <div data-scope="panel" data-part="actions">
+      <div data-scope="section" data-part="actions">
         <slot name="actions" />
       </div>
     ) : null}
   </div>
-  <div data-scope="panel" data-part="body">
-    <div data-scope="panel" data-part="content">
+  <div data-scope="section" data-part="body">
+    <div data-scope="section" data-part="content">
       <slot />
     </div>
   </div>

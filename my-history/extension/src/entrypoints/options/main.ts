@@ -20,7 +20,7 @@ import {
   field,
   link,
   noticeSlot,
-  panel,
+  section,
   setFieldError,
   textInput,
   type Tone,
@@ -255,8 +255,8 @@ mountPage({
   current: "/options.html",
   title: message("optionsTitle"),
   content: [
-    panel({ title: message("logHeading"), id: "log-heading" }, logForm),
-    panel(
+    section({ title: message("logHeading"), id: "log-heading" }, logForm),
+    section(
       { title: message("syncHeading"), id: "sync-heading" },
       el(
         "div",
@@ -271,7 +271,7 @@ mountPage({
         ]),
       ),
     ),
-    panel({ title: message("statusHeading"), id: "browser-heading" }, browserForm),
+    section({ title: message("statusHeading"), id: "browser-heading" }, browserForm),
   ],
 });
 

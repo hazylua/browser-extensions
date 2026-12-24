@@ -78,7 +78,7 @@ dialog[data-scope="dialog"][data-part="container"]::backdrop {
   display: none;
 }
 
-[data-scope="panel"] [data-scope="empty-state"][data-part="container"] {
+[data-scope="page"] [data-scope="empty-state"][data-part="container"] {
   block-size: auto;
 }
 

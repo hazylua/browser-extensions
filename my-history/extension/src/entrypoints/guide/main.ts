@@ -9,7 +9,7 @@ import {
   sections,
   type Block,
 } from "../../shared/markdown";
-import { el, panel } from "../../shared/self";
+import { el, section } from "../../shared/self";
 import { message, mountPage } from "../../ui";
 
 function titled(blocks: readonly Block[]): { title: string; id: string; rest: Block[] } {
@@ -35,12 +35,12 @@ mountPage({
   ),
   content: [
     ...guideParts.sections.map(({ heading, blocks }) =>
-      panel(
+      section(
         { title: plainText(heading.c), id: heading.id },
         el("div", { class: "prose" }, ...renderBlocks(blocks, labels)),
       ),
     ),
-    panel(
+    section(
       { title: api.title, id: api.id },
       el(
         "div",

@@ -100,24 +100,28 @@ const name = t("app.name");
           />
         </header>
         <main data-scope="workbench-frame" data-part="main">
-          <div data-scope="workbench-frame" data-part="page-head">
-            <div data-scope="workbench-frame" data-part="heading">
-              <h1 data-scope="workbench-frame" data-part="title">
-                {title}
-              </h1>
-              {description === undefined ? null : (
-                <p data-scope="workbench-frame" data-part="description">
-                  {description}
-                </p>
-              )}
-            </div>
-            {Astro.slots.has("actions") ? (
-              <div data-scope="workbench-frame" data-part="page-actions">
-                <slot name="actions" />
+          <div data-scope="page" data-part="container">
+            <div data-scope="page" data-part="head">
+              <div data-scope="page" data-part="heading">
+                <h1 data-scope="page" data-part="title" id="page-title">
+                  {title}
+                </h1>
+                {description === undefined ? null : (
+                  <p data-scope="page" data-part="description">
+                    {description}
+                  </p>
+                )}
               </div>
-            ) : null}
+              {Astro.slots.has("actions") ? (
+                <div data-scope="page" data-part="actions">
+                  <slot name="actions" />
+                </div>
+              ) : null}
+            </div>
+            <div data-scope="page" data-part="sheet">
+              <slot />
+            </div>
           </div>
-          <slot />
         </main>
         <nav
           data-scope="tab-bar"

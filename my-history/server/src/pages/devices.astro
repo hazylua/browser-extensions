@@ -20,7 +20,7 @@ import Dot from "../shared/self/Dot.astro";
 import EmptyState from "../shared/self/EmptyState.astro";
 import Field from "../shared/self/Field.astro";
 import Icon from "../shared/self/Icon.astro";
-import Panel from "../shared/self/Panel.astro";
+import Section from "../shared/self/Section.astro";
 import Table from "../shared/self/Table.astro";
 import TableCell from "../shared/self/TableCell.astro";
 import TableRow from "../shared/self/TableRow.astro";
@@ -70,7 +70,7 @@ const nameOf = (device: Device) =>
 ---
 
 <AppLayout title={t("devices.title")} current="/devices">
-  <Panel
+  <Section
     title={t("devices.addTitle")}
     titleId="add-heading"
     description={pending === 0 ? t("devices.addHint") : t("devices.waiting", { count: pending })}
@@ -104,9 +104,9 @@ const nameOf = (device: Device) =>
         {t("devices.add")}
       </Button>
     </form>
-  </Panel>
+  </Section>
 
-  <Panel title={t("devices.listTitle")} titleId="devices-heading" body="flush">
+  <Section title={t("devices.listTitle")} titleId="devices-heading" body="flush">
     {devices.length === 0 ? (
       <EmptyState icon="info" title={t("devices.emptyTitle")} />
     ) : (
@@ -176,7 +176,7 @@ const nameOf = (device: Device) =>
         ))}
       </Table>
     )}
-  </Panel>
+  </Section>
 
   {devices
     .filter((device) => device.status === "approved")

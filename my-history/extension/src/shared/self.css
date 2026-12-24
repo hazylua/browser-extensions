@@ -126,7 +126,7 @@ main :where(p) {
   gap: var(--size-space);
 }
 
-[data-scope="workbench-frame"][data-part="heading"] {
+[data-scope="page"][data-part="heading"] {
   flex: 1 1 16rem;
 }
 [data-scope="table-toolbar"][data-part="end"] {
