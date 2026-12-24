@@ -1,4 +1,6 @@
 ---
+import { wordmarkMarkup } from "../../../../vendor/self-web/wordmark.js";
+
 type Props = {
   href: string;
   name: string;
@@ -16,22 +18,5 @@ const { href, name, held, label, size = "title" } = Astro.props;
   data-held={held}
   href={href}
   aria-label={label}
->
-  <span data-scope="wordmark" data-part="hazy" dir="ltr">
-    hazy
-  </span>
-  <span data-scope="wordmark" data-part="lua" dir="ltr">
-    lua
-  </span>
-  <span data-scope="wordmark" data-part="scheme" dir="ltr">
-    ://
-  </span>
-  <span data-scope="wordmark" data-part="name" dir="ltr">
-    {name}
-  </span>
-  <span data-scope="wordmark" data-part="caret" aria-hidden="true">
-    <span data-scope="wordmark" data-part="caret-mark" dir="ltr">
-      _
-    </span>
-  </span>
-</a>
+  set:html={wordmarkMarkup(`hazylua://${name}`)}
+/>
