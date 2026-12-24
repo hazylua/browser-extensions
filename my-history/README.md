@@ -89,4 +89,4 @@ Bump `extension/package.json`'s version, then publish a release on the repositor
 
 ## License
 
-The code is [MIT](../LICENSE). `vendor/self-web/` is a copy of SELF Web, the design system's stylesheets, and keeps its own licenses (PolyForm Noncommercial 1.0.0 for code, CC BY-NC 4.0 for content, in that folder); its fonts keep theirs. The server and the extension's pages both use it; `scripts/update-self-web.sh <designs checkout>` refreshes it.
+The code is [MIT](../LICENSE). `vendor/self-web/` is a copy of SELF Web, the design system's stylesheets, fonts and wordmark, and keeps its own licenses (PolyForm Noncommercial 1.0.0 for code, CC BY-NC 4.0 for content, in that folder); its fonts and the wordmark's letters keep theirs. The server and the extension's pages both use it; `scripts/update-self-web.sh <designs checkout>` refreshes it.

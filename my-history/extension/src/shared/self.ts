@@ -1,3 +1,4 @@
+import { composeWordmark } from "../../../vendor/self-web/wordmark.js";
 import { GLYPHS, type Glyph } from "./icons";
 
 export type Child = Node | string | null | undefined | false;
@@ -48,6 +49,24 @@ export function icon(scope: string, name: string, glyph: Glyph): SVGSVGElement {
   return svg;
 }
 
+function wordmarkImage(address: string): SVGSVGElement {
+  const { viewBox, shapes } = composeWordmark(address);
+  const svg = document.createElementNS(SVG, "svg");
+  svg.setAttribute("data-scope", "wordmark");
+  svg.setAttribute("data-part", "mark");
+  svg.setAttribute("viewBox", viewBox);
+  svg.setAttribute("aria-hidden", "true");
+  for (const shape of shapes) {
+    const path = document.createElementNS(SVG, "path");
+    path.setAttribute("data-scope", "wordmark");
+    path.setAttribute("data-part", shape.part);
+    path.setAttribute("fill", "currentColor");
+    path.setAttribute("d", shape.d);
+    svg.append(path);
+  }
+  return svg;
+}
+
 export function wordmark(href: string, name: string, held?: string, label?: string) {
   return el(
     "a",
@@ -57,13 +76,8 @@ export function wordmark(href: string, name: string, held?: string, label?: stri
       href,
       "aria-label": label,
     }),
-    el("span", part("wordmark", "scheme", { dir: "ltr" }), "://"),
-    el("span", part("wordmark", "name", { dir: "ltr" }), name),
-    el(
-      "span",
-      part("wordmark", "caret", { "aria-hidden": "true" }),
-      el("span", part("wordmark", "caret-mark", { dir: "ltr" }), "_"),
-    ),
+    wordmarkImage(`://${name}`),
+    el("span", part("wordmark", "name", { dir: "ltr" }), `://${name}`),
   );
 }
 
