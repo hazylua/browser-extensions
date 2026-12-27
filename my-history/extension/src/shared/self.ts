@@ -35,11 +35,11 @@ export function icon(scope: string, name: string, glyph: Glyph): SVGSVGElement {
   svg.setAttribute("aria-hidden", "true");
   for (const [tag, attributes] of GLYPHS[glyph]) {
     const shape = document.createElementNS(SVG, tag);
+    shape.setAttribute("fill", "none");
+    shape.setAttribute("stroke", "currentColor");
     for (const [key, value] of Object.entries(attributes)) {
       shape.setAttribute(key, String(value));
     }
-    shape.setAttribute("fill", "none");
-    shape.setAttribute("stroke", "currentColor");
     shape.setAttribute("stroke-linecap", "round");
     shape.setAttribute("stroke-linejoin", "round");
     shape.setAttribute("vector-effect", "non-scaling-stroke");
@@ -253,7 +253,7 @@ export function checkbox(label: string, attributes: Attributes) {
   const container = el(
     "label",
     part("checkbox", "container"),
-    el("span", part("checkbox", "box"), input, icon("checkbox", "mark", "check")),
+    el("span", part("checkbox", "box"), input, icon("checkbox", "mark", "square-filled")),
     el("span", part("checkbox", "label"), label),
   );
   return { container, input };
