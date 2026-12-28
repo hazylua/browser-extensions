@@ -13,8 +13,8 @@ import plexSans500 from "../../../vendor/self-web/fonts/ibm-plex-sans-latin-500-
 import plexSans600 from "../../../vendor/self-web/fonts/ibm-plex-sans-latin-600-normal.woff2?url";
 import plexSerif400 from "../../../vendor/self-web/fonts/ibm-plex-serif-latin-400-normal.woff2?url";
 import lilex400 from "../../../vendor/self-web/fonts/lilex-latin-400-normal.woff2?url";
-import moonIcon from "../../../vendor/self-web/hazylua-icon.svg?url&no-inline";
 import homeScreenIcon from "./home-screen-icon.png?url&no-inline";
+import icon from "./icon.svg?url&no-inline";
 
 type Props = {
   title: string;
@@ -42,7 +42,7 @@ const name = t("app.name");
     {fonts.map((href) => (
       <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
     ))}
-    <link rel="icon" type="image/svg+xml" href={moonIcon} />
+    <link rel="icon" type="image/svg+xml" href={icon} />
     <link rel="apple-touch-icon" href={homeScreenIcon} />
     <title>{`${title} · ${t("app.title")}`}</title>
   </head>

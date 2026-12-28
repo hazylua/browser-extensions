@@ -18,5 +18,5 @@ const { href, name, held, label, size = "title" } = Astro.props;
   data-held={held}
   href={href}
   aria-label={label}
-  set:html={wordmarkMarkup(`hazylua://${name}`)}
+  set:html={wordmarkMarkup(`://${name}`)}
 />
