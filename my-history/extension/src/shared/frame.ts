@@ -1,5 +1,5 @@
 import type { Glyph } from "./icons";
-import { button, el, navItem, part, tabBarItem, wordmark, type Child } from "./self";
+import { button, el, navItem, part, tabBarItem, toolIcon, wordmark, type Child } from "./self";
 
 export const PAGE_TITLE_ID = "page-title";
 
@@ -46,7 +46,8 @@ export function mountFrame(options: {
           el(
             "div",
             part("sidebar", "head-content"),
-            wordmark(home, labels.name),
+            wordmark(home, labels.name, { size: "sidebar" }),
+            toolIcon(),
             button(labels.close, {
               variant: "icon",
               icon: "x",
@@ -71,7 +72,10 @@ export function mountFrame(options: {
     el(
       "header",
       part("workbench-frame", "phone-bar"),
-      wordmark(home, labels.name, "workbench-frame.phone-wordmark", labels.home),
+      wordmark(home, labels.name, {
+        held: "workbench-frame.phone-wordmark",
+        label: labels.home,
+      }),
     ),
     el(
       "main",

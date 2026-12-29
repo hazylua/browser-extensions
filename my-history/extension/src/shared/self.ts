@@ -1,4 +1,5 @@
 import { composeWordmark } from "../../../vendor/self-web/wordmark.js";
+import toolIconFile from "../../../icon.svg?raw";
 import { GLYPHS, type Glyph } from "./icons";
 
 export type Child = Node | string | null | undefined | false;
@@ -67,18 +68,40 @@ function wordmarkImage(address: string): SVGSVGElement {
   return svg;
 }
 
-export function wordmark(href: string, name: string, held?: string, label?: string) {
+export function wordmark(
+  href: string,
+  name: string,
+  options: { size?: "title" | "sidebar"; held?: string; label?: string } = {},
+) {
   return el(
     "a",
     part("wordmark", "container", {
-      "data-size": "title",
-      "data-held": held,
+      "data-size": options.size ?? "title",
+      "data-held": options.held,
       href,
-      "aria-label": label,
+      "aria-label": options.label,
     }),
     wordmarkImage(`://${name}`),
     el("span", part("wordmark", "name", { dir: "ltr" }), `://${name}`),
   );
+}
+
+export function toolIcon() {
+  const svg = document.createElementNS(SVG, "svg");
+  svg.setAttribute("data-scope", "tool-icon");
+  svg.setAttribute("data-part", "mark");
+  svg.setAttribute("viewBox", "1 1 46 46");
+  svg.setAttribute("aria-hidden", "true");
+  const parts = ["ground", "figure"];
+  for (const [, d = ""] of toolIconFile.matchAll(/ d="([^"]+)"/g)) {
+    const path = document.createElementNS(SVG, "path");
+    path.setAttribute("data-scope", "tool-icon");
+    path.setAttribute("data-part", parts.shift() ?? "");
+    path.setAttribute("fill", "currentColor");
+    path.setAttribute("d", d);
+    svg.append(path);
+  }
+  return el("div", part("tool-icon", "container", { "aria-hidden": "true" }), svg);
 }
 
 export type ButtonOptions = {

@@ -6,7 +6,7 @@ type Props = {
   name: string;
   held?: string;
   label?: string;
-  size?: "title" | "display";
+  size?: "title" | "sidebar" | "display";
 };
 const { href, name, held, label, size = "title" } = Astro.props;
 ---
