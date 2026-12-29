@@ -1,0 +1,12 @@
+---
+import svg from "../../../../icon.svg?raw";
+
+const [ground, figure] = Array.from(svg.matchAll(/ d="([^"]+)"/g), ([, d]) => d);
+---
+
+<div data-scope="tool-icon" data-part="container" aria-hidden="true">
+  <svg data-scope="tool-icon" data-part="mark" viewBox="1 1 46 46" aria-hidden="true">
+    <path data-scope="tool-icon" data-part="ground" fill="currentColor" d={ground}></path>
+    <path data-scope="tool-icon" data-part="figure" fill="currentColor" d={figure}></path>
+  </svg>
+</div>

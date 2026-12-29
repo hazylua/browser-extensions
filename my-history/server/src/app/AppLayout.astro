@@ -4,6 +4,7 @@ import type { Glyph } from "../shared/icons";
 import Button from "../shared/self/Button.astro";
 import NavItem from "../shared/self/NavItem.astro";
 import TabBarItem from "../shared/self/TabBarItem.astro";
+import ToolIcon from "../shared/self/ToolIcon.astro";
 import Wordmark from "../shared/self/Wordmark.astro";
 import { t } from "./i18n";
 import "../../../vendor/self-web/self-web.css";
@@ -14,7 +15,7 @@ import plexSans600 from "../../../vendor/self-web/fonts/ibm-plex-sans-latin-600-
 import plexSerif400 from "../../../vendor/self-web/fonts/ibm-plex-serif-latin-400-normal.woff2?url";
 import lilex400 from "../../../vendor/self-web/fonts/lilex-latin-400-normal.woff2?url";
 import homeScreenIcon from "./home-screen-icon.png?url&no-inline";
-import icon from "./icon.svg?url&no-inline";
+import icon from "../../../icon.svg?url&no-inline";
 
 type Props = {
   title: string;
@@ -62,7 +63,8 @@ const name = t("app.name");
           <div data-scope="sidebar" data-part="panel">
             <div data-scope="sidebar" data-part="head">
               <div data-scope="sidebar" data-part="head-content">
-                <Wordmark href={appUrl("/")} name={name} />
+                <Wordmark href={appUrl("/")} name={name} size="sidebar" />
+                <ToolIcon />
                 <Button
                   variant="icon"
                   popovertarget="frame-sidebar"
