@@ -2944,6 +2944,7 @@
   }
   :where([data-scope="drawing-button"][data-part="frame"]) {
     display: flex;
+    pointer-events: none;
     position: absolute;
     inset-block-start: 0;
     inset-inline-start: 0;
@@ -4437,6 +4438,7 @@
   }
   :where([data-scope="island"][data-part="lines"]) {
     display: flex;
+    pointer-events: none;
     position: absolute;
     inset-block-start: 0;
     inset-block-end: 0;
@@ -4466,6 +4468,7 @@
   }
   :where([data-scope="island"][data-part="down"]) {
     display: flex;
+    pointer-events: none;
     position: absolute;
     inset-block-start: var(--island-down-inset-block-start);
     inset-block-end: 0;
@@ -4494,6 +4497,7 @@
   }
   :where([data-scope="island"][data-part="across"]) {
     display: flex;
+    pointer-events: none;
     position: absolute;
     inset-block-start: 0;
     inset-block-end: 0;
@@ -4522,6 +4526,7 @@
   }
   :where([data-scope="island"][data-part="joint"]) {
     display: flex;
+    pointer-events: none;
     position: absolute;
     inset-block-end: -16px;
     inset-inline-start: var(--island-joint-inset-inline-start);
@@ -5905,6 +5910,7 @@
   }
   :where([data-scope="nav-item"][data-part="node"]) {
     display: flex;
+    pointer-events: none;
     position: absolute;
     inset-block-start: 8px;
     inset-inline-start: -31px;
@@ -9481,6 +9487,7 @@
   }
   :where([data-scope="sidebar"][data-part="divider"]) {
     display: flex;
+    pointer-events: none;
     position: absolute;
     inset-block-end: -4px;
     inset-inline-start: 16px;
@@ -9604,6 +9611,7 @@
   }
   :where([data-scope="sidebar"][data-part="lines"]) {
     display: flex;
+    pointer-events: none;
     position: absolute;
     inset-block-start: 28px;
     inset-block-end: -1400px;
@@ -9634,6 +9642,7 @@
   }
   :where([data-scope="sidebar"][data-part="faint"]) {
     display: flex;
+    pointer-events: none;
     position: absolute;
     inset-block-start: 28px;
     inset-block-end: -1400px;
@@ -9752,6 +9761,7 @@
   }
   :where([data-scope="sidebar"][data-part="shadow"]) {
     display: flex;
+    pointer-events: none;
     position: absolute;
     inset-block-start: 0;
     inset-block-end: 0;
@@ -9781,6 +9791,7 @@
   }
   :where([data-scope="sidebar"][data-part="edge"]) {
     display: flex;
+    pointer-events: none;
     position: absolute;
     inset-block-start: 0;
     inset-block-end: 0;
