@@ -16,6 +16,7 @@ import { formatSince, seriesFor } from "../shared/format";
 import { readBodyWithLimit } from "../shared/http";
 import Button from "../shared/self/Button.astro";
 import Dialog from "../shared/self/Dialog.astro";
+import DialogSection from "../shared/self/DialogSection.astro";
 import Dot from "../shared/self/Dot.astro";
 import EmptyState from "../shared/self/EmptyState.astro";
 import Field from "../shared/self/Field.astro";
@@ -181,8 +182,13 @@ const nameOf = (device: Device) =>
   {devices
     .filter((device) => device.status === "approved")
     .map((device) => (
-      <Dialog id={removalId(device)} title={t("devices.revokeLabel", { name: nameOf(device) })}>
-        {t("devices.revokeEffect")}
+      <Dialog
+        id={removalId(device)}
+        title={t("devices.revokeLabel", { name: nameOf(device) })}
+        glyph="trash-2"
+        tone="danger"
+      >
+        <DialogSection>{t("devices.revokeEffect")}</DialogSection>
         <Fragment slot="actions">
           <input type="hidden" name="action" value="revoke" />
           <input type="hidden" name="id" value={device.id} />

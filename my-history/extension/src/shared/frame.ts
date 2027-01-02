@@ -57,6 +57,7 @@ export function mountFrame(options: {
               title: labels.close,
             }),
           ),
+          el("div", part("sidebar", "divider", { "aria-hidden": "true" })),
         ),
         el(
           "div",
@@ -68,6 +69,8 @@ export function mountFrame(options: {
           ),
         ),
       ),
+      el("div", part("sidebar", "shadow", { "aria-hidden": "true" })),
+      el("div", part("sidebar", "edge", { "aria-hidden": "true" })),
     ),
     el(
       "header",
