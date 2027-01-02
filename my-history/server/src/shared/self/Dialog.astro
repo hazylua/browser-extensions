@@ -1,22 +1,40 @@
 ---
-type Props = { id: string; title: string };
+import { t } from "../../app/i18n";
+import type { Glyph } from "../icons";
+import Button from "./Button.astro";
+import Icon from "./Icon.astro";
 
-const { id, title } = Astro.props;
+type Props = {
+  id: string;
+  title: string;
+  glyph: Glyph;
+  tone?: "neutral" | "success" | "warning" | "danger";
+};
+
+const { id, title, glyph, tone = "neutral" } = Astro.props;
 const titleId = `${id}-title`;
 ---
 
-<dialog
-  data-scope="dialog"
-  data-part="container"
-  data-surface="desk"
-  id={id}
-  aria-labelledby={titleId}
->
-  <form method="post" class="dialog-form">
+<dialog data-scope="dialog" data-part="page" data-tone={tone} id={id} aria-labelledby={titleId}>
+  <form method="post" data-scope="dialog" data-part="container" data-surface="sheet">
     <div data-scope="dialog" data-part="head">
-      <span data-scope="dialog" data-part="title" id={titleId}>
-        {title}
-      </span>
+      <div data-scope="dialog" data-part="mark" aria-hidden="true">
+        <Icon scope="dialog" name="glyph" glyph={glyph} />
+      </div>
+      <div data-scope="dialog" data-part="heading">
+        <span data-scope="dialog" data-part="title" id={titleId}>
+          {title}
+        </span>
+      </div>
+      <Button
+        variant="icon"
+        held="dialog.close"
+        icon="x"
+        command="close"
+        commandfor={id}
+        aria-label={t("app.close")}
+        title={t("app.close")}
+      />
     </div>
     <div data-scope="dialog" data-part="body">
       <div data-scope="dialog" data-part="content">

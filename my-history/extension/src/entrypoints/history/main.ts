@@ -7,6 +7,7 @@ import {
   button,
   el,
   emptyState,
+  icon,
   notice,
   pageLead,
   part,
@@ -103,19 +104,45 @@ const confirmButton = button(message("historyClear"), {
   value: "confirm",
   held: "dialog.primary",
 });
-const confirmText = el("div", part("dialog", "content"));
+const confirmText = el("div", part("dialog-section", "content"));
 const dialog = el(
   "dialog",
-  part("dialog", "container", { "data-surface": "desk", "aria-labelledby": "clear-title" }),
+  part("dialog", "page", { "data-tone": "danger", "aria-labelledby": "clear-title" }),
   el(
     "form",
-    { method: "dialog", class: "dialog-form" },
+    part("dialog", "container", { "data-surface": "sheet", method: "dialog" }),
     el(
       "div",
       part("dialog", "head"),
-      el("span", part("dialog", "title", { id: "clear-title" }), message("historyClearTitle")),
+      el(
+        "div",
+        part("dialog", "mark", { "aria-hidden": "true" }),
+        icon("dialog", "glyph", "trash-2"),
+      ),
+      el(
+        "div",
+        part("dialog", "heading"),
+        el("span", part("dialog", "title", { id: "clear-title" }), message("historyClearTitle")),
+      ),
+      button(message("frameClose"), {
+        variant: "icon",
+        icon: "x",
+        type: "submit",
+        value: "cancel",
+        held: "dialog.close",
+        "aria-label": message("frameClose"),
+        title: message("frameClose"),
+      }),
     ),
-    el("div", part("dialog", "body"), confirmText),
+    el(
+      "div",
+      part("dialog", "body"),
+      el(
+        "div",
+        part("dialog", "content"),
+        el("div", part("dialog-section", "container"), confirmText),
+      ),
+    ),
     el(
       "div",
       part("dialog", "actions"),
